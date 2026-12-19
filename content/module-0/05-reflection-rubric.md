@@ -14,8 +14,6 @@ written_by: "tools/import_c5.py, word for word from C5F2. Edit C5F2 and run the 
 
 Each objective criterion matches against one prompt. The instructor scores each criterion separately so that the comments show the learner exactly which part of the reflection needs more work. Grading rubrics are an evolving toolset and are informed by the class and learner outcomes over the longevity of the course.
 
-**Table 10**
-
 *Reflection Activity 1.E Rubric*
 
 | Criterion | Accuracy rating and evidence (Question 1) |

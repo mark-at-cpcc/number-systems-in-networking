@@ -29,7 +29,7 @@ The quizzes are not in this repository. They run in Canvas, and their answer key
 | Link | What it shows |
 |---|---|
 | `https://ACCOUNT.github.io/REPOSITORY/` | The Course Index |
-| `https://ACCOUNT.github.io/REPOSITORY/index.html?page=module-0/course-orientation-page` | `content/module-0/01-course-orientation-page.md` |
+| `https://ACCOUNT.github.io/REPOSITORY/index.html?page=module-0/how-to-use-this-course` | `content/module-0/01-how-to-use-this-course.md` |
 | `https://ACCOUNT.github.io/REPOSITORY/games/binary-byte-challenge.html` | The Binary Byte Challenge |
 
 The page name in a link is the file name without its order number and without `.md`. A link keeps working when a file is given a different order number.
@@ -62,6 +62,7 @@ Then open `http://localhost:8000/`.
 
 - **Change the wording of a page:** edit its Markdown file and commit. The site shows the change after the workflow finishes.
 - **Add, remove, rename, or reorder a file:** make the change, and then run `python3 tools/make_index.py`. It rewrites the course map in `content/index.md`.
+- **Leave an item off the Course Index:** add `course_index: "hidden"` to the item's header, and run `python3 tools/make_index.py`. The item stays in its module's Module Index bar and in the "Next" line. The Pre-Test is set this way.
 - **Add a video:** open the video's file (for example `content/module-0/04-digital-tool-video-tutorials.md`), put the address in `url`, change `status` to `"ready"`, and run `python3 tools/make_index.py`. The video then appears in the Course Index and the Module Index.
 - **Check before you commit:** run `python3 tools/check_course.py`. A finding marked High means a page cannot be displayed correctly.
 
@@ -170,7 +171,7 @@ The text of the second question.
 
 - A page needs JavaScript to display. A browser with JavaScript turned off shows a short message instead.
 - A self-check question set cannot record a score or limit attempts. It is for practice only.
-- The Markdown files are public. Anyone can read a file, including its review notes, at `.../content/module-0/01-course-orientation-page.md`.
+- The Markdown files are public. Anyone can read a file, including its review notes, at `.../content/module-0/01-how-to-use-this-course.md`.
 - The pages were tested in Chrome, at desktop and phone widths. Other browsers and the Canvas mobile app were not tested.
 
 © 2026 Central Piedmont Community College | Information Technology Division

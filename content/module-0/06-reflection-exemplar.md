@@ -4,7 +4,7 @@ type: "page"
 module: "Module 0"
 label: "Module 0 - Course Orientation"
 title: "Reflection Exemplar"
-subtitle: "Not graded. A worked model reflection scored against the four-level reflection rubric, so learners see what a strong reflection looks like before the first attempt."
+subtitle: "A worked model reflection scored against the four-level reflection rubric, so learners see what a strong reflection looks like before the first attempt."
 canvas: "External URL"
 source: "C5F2, Formative Assessment: Reflection Exemplar; prompts and rubric from Reflection Activity (ALO 1.E)"
 c5f2_aligned_learning_objectives: "The exemplar has no objective of its own. It prepares the learner for the four reflection activities, which measure MLOs 1.6, 2.5, 3.5, and 4.5 and support CLO 5. Many students do not understand how to complete reflection activities. Including this activity would provide the required knowledge to create an effective reflection."
@@ -12,15 +12,15 @@ c5f2_table_6_note: "Note. Questions 1 through 4 address rubric Levels 4, 3, 2, a
 written_by: "tools/import_c5.py, word for word from C5F2. Edit C5F2 and run the import again."
 ---
 
-**Grading:** Ungraded; Unlimited attempts<br>**Location:** Module 0, before Module 1
+**Grading:** Ungraded; Unlimited attempts<br>**Location:** {==Module 0, before the course modules==}{>>C5F2: "Module 0, before Module 1" Changed so that the page stands on its own. (Instructor errata, December 19, 2026)<<}
 
-## Student Directions
+## Directions
 
-Complete this activity before you begin module 1. First, read the module 1 reflection prompts and the four-level rubric. Next, read the sample reflection. It was written for this course as a model, and it earned level 4 on every criterion. Then answer four multiple-choice questions about how the rubric works. Each question has one correct answer. This activity is ungraded and allows for unlimited attempts. {==After you select Check My Answers, this page displays the correct answer and explains it.==}{>>C5F2: "After you submit, Canvas displays the correct answer and explains it." Changed because the four questions run on this page, not in Canvas (instructor ruling, December 14, 2026).<<} You will use the same kind of rubric for the reflection activity at the end of every module.
+{==Complete this activity before you begin the course modules.==}{>>C5F2: "Complete this activity before you begin module 1." Changed so that the page stands on its own. (Instructor errata, December 19, 2026)<<} {==First, read the reflection prompts and the four-level rubric on this page.==}{>>C5F2: "First, read the module 1 reflection prompts and the four-level rubric." Changed so that the page stands on its own. (Instructor errata, December 19, 2026)<<} Next, read the sample reflection. It was written for this course as a model, and it earned level 4 on every criterion. Then answer four multiple-choice questions about how the rubric works. Each question has one correct answer. This activity is ungraded and allows for unlimited attempts. {==After you select Check My Answers, this page displays the correct answer and explains it.==}{>>C5F2: "After you submit, Canvas displays the correct answer and explains it." Changed because the four questions run on this page, not in Canvas (instructor ruling, December 14, 2026).<<} You will use the same kind of rubric for the reflection activity at the end of every module.
 
 ## Reflection Prompts
 
-{==These are the Module 1 reflection prompts, from the 1.E Reflection Activity.==}{>>New. Added by the import so that the page can be read on its own<<}
+{==These are the reflection prompts that the sample reflection answers.==}{>>New. The prompts are those of the 1.E Reflection Activity. (Instructor errata, December 19, 2026)<<}
 
 **Question 1:** Rate the accuracy of your binary and decimal conversions from 1 to 10. Support your rating with your binary byte challenge and competency exam results. Describe what those results taught you. Include discoveries you made about the mathematical relationships between binary and decimal conversions.
 
@@ -34,9 +34,9 @@ d. Explain what these results taught you about how you work. For example, did yo
 a. Name the exact step. For example: recalling the eight placeholders, deciding whether a placeholder fits into the number that is left, keeping the leading zeros, or adding the placeholders.
 b. Show one problem you answered incorrectly. Write the problem, the answer you gave, and the correct answer.
 c. Explain why the error happened. Describe what you were thinking when you made it.
-d. Describe what you did to learn the step. Name the resource you used, such as a module section, the guided practice answer key, or Practice mode in the Binary Byte Challenge. Explain how you know the step is now learned.
+d. Describe what you did to learn the step. Name the resource you used, such as a module section, the guided practice answer key, or Practice mode in the Binary Byte Challenge. {==Explain how you understand and how you are sure you learned this step.==}{>>C5F2: "Explain how you know the step is now learned." Changed. (Instructor errata, December 19, 2026)<<}
 
-**Question 3:** Select a strategy that will improve your accuracy and explain how you will use this skill later in the course. Effective reflections involve understanding the struggles to learn the concept. Discovering how this strategy could be used as a learning tool for other courses can add to your learning toolbox.
+**Question 3:** Select a strategy that will improve your accuracy and explain how you will use this skill later in the course. {==Effective reflections involve understanding your struggles to learn the concept.==}{>>C5F2: "Effective reflections involve understanding the struggles to learn the concept." Changed. (Instructor errata, December 19, 2026)<<} Discovering how this strategy could be used as a learning tool for other courses can add to your learning toolbox.
 
 a. Name one specific strategy. For example: write the eight placeholders at the top of the page before every conversion, or check every answer by converting it back.
 b. Explain how this strategy prevents the error you described in Question 2.
@@ -48,9 +48,7 @@ d. Name one task in your later coursework or your job that uses binary and decim
 
 ## Grading Rubric
 
-**Table 10**
-
-*Reflection Activity 1.E Rubric*
+*{==Reflection Rubric==}{>>C5F2 caption: "Reflection Activity 1.E Rubric". Changed so that the page stands on its own. (Instructor errata, December 19, 2026)<<}*
 
 | Criterion | Accuracy rating and evidence (Question 1) |
 |---|---|
@@ -78,15 +76,13 @@ d. Name one task in your later coursework or your job that uses binary and decim
 
 ## Sample Reflection
 
-The sample answers the Module 1 reflection prompts (ALO 1.E). It is scored with the Module 1 rubric (Table 10). Table 5 shows how the sample was scored.
+{==The sample answers the reflection prompts on this page.==}{>>C5F2: "The sample answers the Module 1 reflection prompts (ALO 1.E)." Changed so that the page stands on its own. (Instructor errata, December 19, 2026)<<} {==It is scored with the rubric on this page.==}{>>C5F2: "It is scored with the Module 1 rubric (Table 10)." Changed so that the page stands on its own and names no table number. (Instructor errata, December 19, 2026)<<} {==The table after the sample shows how it was scored.==}{>>C5F2: "Table 5 shows how the sample was scored." Changed so that the page names no table number. (Instructor errata, December 19, 2026)<<}
 
 **Question 1.** I rate my accuracy 8 out of 10. (a) In the Binary Byte Challenge I played Challenge mode and reached Level 4 with a best score of 1,180. My summary listed 37 and 180 as numbers to review. (b) I used two attempts on the competency exam. I scored 4 of 5 on the first attempt and 5 of 5 on the second. On the first attempt I missed Question 4, which measures objective 1.4, converting decimal to binary. (c) I was more accurate converting binary to decimal. In the game I cleared every binary-to-decimal row on the first try, but I missed three decimal-to-binary rows. (d) These results taught me that I add placeholders well, but I rush when I have to choose the bits myself. I also discovered that each placeholder is worth twice the placeholder to its right, so I can rebuild all eight placeholders by starting at 1 and doubling.
 
 **Question 2.** (a) The step that gave me the most difficulty was deciding whether a placeholder fits into the number that is left. (b) On one practice problem I converted 180 and answered 10110010. The correct answer is 10110100. (c) After I subtracted 128, 32, and 16, I had 4 left. I put the 1 under the 2 placeholder because I counted the columns in my head and did not write them down. (d) I went back to Section 3 and worked the placeholder method on paper, and I wrote the number that was left after every subtraction. Then I played four Practice mode games with decimal-to-binary rows only. I know the step is learned because my accuracy in the last two games was 100 percent. My recommendation for another learner is to write the number that is left after every subtraction. A trick that helps is to test the placeholders in order from 128 down to 1 and never skip one.
 
 **Question 3.** (a) My strategy is to write the eight placeholders, 128 through 1, at the top of my paper before every conversion, and to check each answer by adding the placeholders back to decimal. (b) This prevents the error in Question 2 because every bit sits under a written placeholder, so I cannot put a bit in the wrong column. (c) I will play two Practice mode games each day this week. My goal is 95 percent accuracy or higher. (d) I will use this skill in my networking course when I read IPv4 addresses and subnet masks. One wrong bit in a subnet mask changes which devices can reach each other, so the conversion has to be exact. Writing each step and then checking the answer is a tool I can use in other courses as well, such as when I check calculations in a math course.
-
-**Table 5**
 
 *How the Sample Reflection Was Scored*
 

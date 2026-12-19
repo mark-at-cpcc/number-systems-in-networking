@@ -594,7 +594,7 @@ LABEL_SOURCES = {
     'q_incorrect': 'New. Shown on an incorrect answer.',
     'q_all_correct': 'New. Shown when every answer is correct.',
     'q_some_wrong': 'New. Shown when an answer is incorrect.',
-    'q_self_check_note': 'C5F2, Reflection Exemplar, Student Directions (word for word).',
+    'q_self_check_note': 'C5F2, Reflection Exemplar, Directions (word for word).',
     'review_banner': 'New. Shown only in review mode.',
 }
 
@@ -689,9 +689,18 @@ def module_index(course, item):
     return '\n'.join(rows)
 
 
-def render_module_map(course, mod, current=None, prefix='', heading_level=3):
+# An item whose header has course_index: "hidden" is left off the Course Index. It still appears in its
+# module's Module Index bar and in the "Next" line (instructor errata, December 19, 2026: the Pre-Test).
+HIDDEN_MARK = ' {not on the Course Index}'
+
+
+def on_course_index(item):
+    return item.get('course_index') != 'hidden'
+
+
+def render_module_map(course, mod, current=None, prefix='', heading_level=3, course_index=False):
     """The items of one module in order, under Learn, Apply, Assess and Reflect where the module has parts."""
-    items = [it for it in mod['items'] if visible(it)]
+    items = [it for it in mod['items'] if visible(it) and (on_course_index(it) or not course_index)]
     out = []
     if any(it.get('part') for it in items):
         for part in PART_ORDER:
@@ -774,7 +783,7 @@ def render_all(repo, review=False, base='../'):
         out = []
         for mod in course['modules']:
             out.append('<h2 id="%s">%s</h2>' % (anchor(mod['name']), html.escape(mod['name'], quote=False)))
-            out.append(render_module_map(course, mod, None, '', 3))
+            out.append(render_module_map(course, mod, None, '', 3, course_index=True))
         page.level = 3
         return '\n'.join(out)
 
@@ -836,6 +845,8 @@ def course_map_lines(course):
                     out.append('- [%s](%s)' % (it['item'], it['url']))
                 else:
                     out.append('- %s (%s)' % (it['item'], L['in_canvas']))
+                if not on_course_index(it):
+                    out[-1] += HIDDEN_MARK
             out.append('')
     return out[:-1]
 

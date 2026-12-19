@@ -459,7 +459,7 @@
             var out = [], course = this.course;
             course.modules.forEach(function (mod) {
                 out.push('<h2 id="' + anchor(mod.name) + '">' + esc(mod.name, false) + '</h2>');
-                out.push(moduleMap(course, mod, null, 3));
+                out.push(moduleMap(course, mod, null, 3, true));
             });
             this.level = 3;
             return out.join('\n');
@@ -532,6 +532,11 @@
             if ((m = /^### +(.*)$/.exec(line))) { part = m[1].trim(); return; }
             if (!mod || !(m = /^- +(.*)$/.exec(line))) return;
             var text = m[1].trim(), item = { part: part, module: mod };
+            /* " {not on the Course Index}": listed in the Module Index bar and the Next line only */
+            if (/ \{not on the Course Index\}$/.test(text)) {
+                item.hidden = true;
+                text = text.replace(/ \{not on the Course Index\}$/, '');
+            }
             var link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(text);
             if (link) {
                 item.name = link[1];
@@ -561,20 +566,20 @@
         return esc(item.text, false);
     }
 
-    function moduleMap(course, mod, current, headingLevel) {
-        var out = [];
+    function moduleMap(course, mod, current, headingLevel, courseIndex) {
+        var out = [], items = mod.items.filter(function (it) { return !(courseIndex && it.hidden); });
         function list(items) {
             return '<ul>\n' + items.map(function (it) { return '    <li>' + itemEntry(course, it, current) + '</li>'; }).join('\n') + '\n</ul>';
         }
-        if (mod.items.some(function (it) { return it.part; })) {
+        if (items.some(function (it) { return it.part; })) {
             PART_ORDER.forEach(function (part) {
-                var group = mod.items.filter(function (it) { return it.part === part; });
+                var group = items.filter(function (it) { return it.part === part; });
                 if (!group.length) return;
                 out.push('<h' + headingLevel + '>' + part + '</h' + headingLevel + '>');
                 out.push(list(group));
             });
         } else {
-            out.push(list(mod.items));
+            out.push(list(items));
         }
         return out.join('\n');
     }

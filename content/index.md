@@ -41,8 +41,8 @@ label_q_self_check_note: "This activity is ungraded and allows for unlimited att
 ::: course-map
 ## Module 0: Course Orientation
 
-- [Course Orientation Page](module-0/01-course-orientation-page.md)
-- Pre-Test (Test-Out Option) (in Canvas)
+- [How to Use This Course](module-0/01-how-to-use-this-course.md)
+- Pre-Test (Test-Out Option) (in Canvas) {not on the Course Index}
 - [Course and Tool Orientation](module-0/03-course-and-tool-orientation.md)
 - [Reflection Rubric](module-0/05-reflection-rubric.md)
 - [Reflection Exemplar](module-0/06-reflection-exemplar.md)

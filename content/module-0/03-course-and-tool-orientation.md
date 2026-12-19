@@ -4,10 +4,10 @@ type: "page"
 module: "Module 0"
 label: "Module 0 - Course Orientation"
 title: "Course and Tool Orientation"
-subtitle: "Not graded. Tour of the Canvas course, the three digital tools, and accessibility options."
+subtitle: "Tour of the Canvas course, the three digital tools, and accessibility options."
 canvas: "External URL"
 source: "New writing. Tool facts from the three tool files; course facts from C5F1 (p. 3) and C5F2 (Table 1)"
-all_new: "Tool facts were read from the three tool files and confirmed by opening each tool. The page describes the Canvas course in general terms, because no screens of the Canvas course were supplied."
+all_new: "Tool facts were read from the three tool files and confirmed by opening each tool. The sections How to Submit Your Results and Check Your Readiness moved to How to Use This Course (instructor errata, December 19, 2026). The page describes the Canvas course in general terms, because no screens of the Canvas course were supplied."
 ---
 
 ::: plain-box What This Activity Does
@@ -70,23 +70,3 @@ Open each tool now. You are only looking, so do not work for a score. Each link 
 | Hex Byte Matching Game | Select the Practice Game. | Move to a tile with the arrow keys or Tab, press Enter, move to a box, and press Enter again. |
 
 Each tool also works on a touch screen.
-
-## How to Submit Your Results
-
-All three tools end the same way.
-
-1. Finish the game, and review your results.
-2. Type your name in the **Your name** box.
-3. Select **Download Summary (PDF)**.
-4. In Canvas, open the assignment for that activity, and submit the PDF.
-
-Open each tool in its own browser tab. A tool that is opened inside another page may block the PDF download.
-
-## Check Your Readiness
-
-You are ready to continue when you can answer yes to each question.
-
-- Can you find the Module Index bar and the Course Index?
-- Can you start the Binary Byte Challenge in Practice mode, with no timer?
-- Can you move a tile in the Hex Byte Matching Game with the keyboard?
-- Do you know where the Download Summary (PDF) button appears?

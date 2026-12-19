@@ -1,0 +1,2 @@
+# Python writes these folders when a tool in tools/ is run. They are not part of the course.
+__pycache__/

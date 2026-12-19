@@ -1,0 +1,3809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OUI Detective</title>
+
+
+<style>
+/* Embedded copy of cpcc-course-design.css (CPCC course design, gold and charcoal)
+   from the ACT CE Core 1 course site. To keep this page in step with the course
+   site, you can replace this block with
+   <link rel="stylesheet" href="_design/cpcc-course-design.css"> */
+/* ==========================================================================
+   CPCC COURSE DESIGN — gold and charcoal
+   cpcc-course-design.css
+
+   Extracted from the CompTIA A+ Core 2 course pages: 80 pages,
+   9 embedded stylesheets merged into one file. Regenerate with
+   build_cpcc_css.py whenever the course styles change.
+
+   HOW TO USE
+     <link rel="stylesheet" href="cpcc-course-design.css">
+     <script src="cpcc-course-design.js" defer></script>
+   Every component is shown, with its markup, in
+   cpcc-course-design-reference.html.
+
+   FONTS
+     System fonts only. No web fonts are downloaded, so pages render the
+     same offline and in any LMS. To change the look, edit --font-heading,
+     --font-body, and --font-code in section 1.
+
+   COLORS
+     Every color is a variable in section 1. The variable names come from
+     the CPCC course template; the values are this course's gold and
+     charcoal palette. Change the values, not the names, to re-theme.
+
+   NEEDS cpcc-course-design.js
+     Collapsible Table of Contents (nav.toc), collapsible solution
+     (.solution-toggle), section navigator (.sn-nav), self-check and
+     graded question sets (.question-block / .mc-option), and the
+     reflection word counter. Without the script these components still
+     display, but do not open, close, or grade.
+
+   LMS NOTES
+     Brightspace: works linked as a file, or pasted into a page's <style>.
+     Canvas: Canvas Pages remove <style> blocks and linked stylesheets from
+     page content. Use it with HTML uploaded as a file, or at the account
+     level through the theme editor (administrator access).
+
+   CONFLICTS RESOLVED (18 rules were styled two ways)
+     The version used by the most pages is the base rule. The other
+     version is kept as a named variant class:
+     .module-header                       Unit 0 uses taller padding                                     -> .module-header--hero
+     .module-label                        Unit 0 label has no underline                                  -> .module-label--plain
+     .module-footer / .footer-text        Quiz, test, and NETLAB pages use a light footer                -> .module-footer--light
+     .callout-title / .callout-content    Course Schedule and browser-cache pages indent text past an icon -> .callout--icon
+     .objectives-box                      NETLAB pages use a flat pale background                        -> .objectives-box--plain
+     .key-concept::before                 NETLAB pages omit the key emoji                                -> .key-concept--plain
+     .lab-section, .lab-header, .lab-title NETLAB pages use a white card with a charcoal border           -> .lab-section--plain
+     .question-block                      Pre-assessment and ticket pages add a border for answer-state highlighting -> .question-block--stateful (the script adds it)
+     .summary-box h3                      NETLAB pages set the heading as a plain block                  -> .summary-box--plain
+     page-specific rules                  Course Schedule icons; reflection print-only layout            -> .callout--icon, .objectives-box--icon, body.page--print-summary
+     print: body, .course-container       Reflection pages remove margins and widen the container when printed -> merged into the base print rules
+   ========================================================================== */
+
+/* ======================================================================
+   1. Design tokens
+   ====================================================================== */
+:root {
+    --primary-dark: #4A4A4A;
+    --primary-main: #B8962E;
+    --primary-light: #D4AF56;
+    --primary-pale: #FBF3DF;
+    --accent-teal: #8A6F1F;
+    --accent-teal-light: #F3E9CE;
+    --accent-orange: #A9642A;
+    --accent-orange-light: #F5E2CE;
+    --accent-purple: #6B5B3A;
+    --accent-purple-light: #EFE6D2;
+    --accent-green: #4E7A51;
+    --accent-green-light: #DCEBDD;
+    --alert-warning: #B8862E;
+    --alert-warning-bg: #FBF0D9;
+    --alert-danger: #A13A3A;
+    --alert-danger-bg: #F6DEDE;
+    --alert-success: #3F6E42;
+    --alert-success-bg: #DCEBDD;
+    --alert-info: #6E5B2E;
+    --alert-info-bg: #F1E9D4;
+    --text-black: #000000;
+    --neutral-900: #000000;
+    --neutral-700: #000000;
+    --neutral-500: #5A5A5A;
+    --neutral-300: #D9D3C4;
+    --neutral-100: #FAF8F3;
+    --white: #ffffff;
+    --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-code: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, "Liberation Mono", monospace;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 2px rgba(74, 74, 74, 0.08);
+    --shadow-md: 0 4px 6px rgba(74, 74, 74, 0.12);
+    --shadow-lg: 0 10px 20px rgba(74, 74, 74, 0.15);
+}
+
+/* ======================================================================
+   2. Base elements and typography
+   ====================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+    font-family: var(--font-body), 'Segoe UI', Tahoma, Verdana, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-black);
+    background: linear-gradient(135deg, var(--neutral-100) 0%, var(--white) 100%);
+    min-height: 100vh;
+    padding: var(--space-lg);
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-black);
+    line-height: 1.3;
+    margin-bottom: var(--space-md);
+}
+h1 { font-size: 2rem; font-weight: 800; }
+h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    padding-bottom: var(--space-sm);
+    border-bottom: 3px solid var(--primary-main);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-top: var(--space-lg);
+    padding-left: var(--space-sm);
+    border-left: 4px solid var(--primary-main);
+}
+h4 { font-size: 1.125rem; font-weight: 600; }
+p { margin-bottom: var(--space-md); }
+strong { font-weight: 700; color: var(--text-black); }
+em { font-style: italic; color: var(--text-black); }
+a {
+    color: var(--text-black);
+    text-decoration: none;
+    border-bottom: 2px solid var(--primary-main);
+    transition: all 0.2s ease;
+}
+a:hover { background: var(--primary-pale); border-bottom-color: var(--accent-teal); }
+ul, ol { margin-bottom: var(--space-md); padding-left: var(--space-lg); }
+li { margin-bottom: var(--space-sm); }
+ul li::marker { color: var(--accent-teal); }
+ol li::marker { color: var(--accent-teal); font-weight: 700; }
+code {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    background: var(--primary-pale);
+    color: var(--text-black);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+pre {
+    background: #2E2E2E;
+    color: #f1ece0;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: var(--space-lg) 0;
+    position: relative;
+}
+pre::before {
+    content: 'STEPS';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary-main);
+    color: var(--text-black);
+    font-family: var(--font-heading);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 0 var(--radius-md) 0 var(--radius-sm);
+}
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+thead { background: var(--primary-dark); color: var(--white); }
+th {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-align: left;
+    padding: var(--space-md) var(--space-lg);
+    color: var(--white);
+}
+td {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--neutral-300);
+    color: var(--text-black);
+}
+tbody tr:hover { background: var(--primary-pale); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ======================================================================
+   3. Page layout: container, header, content area, footer
+   ====================================================================== */
+.course-container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+.module-header {
+    background: var(--primary-main);
+    color: var(--text-black);
+    padding: var(--space-lg) var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+.module-label {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: underline;
+    margin-bottom: var(--space-sm);
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.module-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.module-subtitle {
+    font-size: 1.125rem;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.content-area { padding: var(--space-xl); }
+.module-footer {
+    background: var(--primary-dark);
+    padding: var(--space-lg) var(--space-xl);
+    text-align: center;
+    border-top: 4px solid var(--primary-main);
+}
+.footer-text { font-size: 0.875rem; color: var(--white); margin: 0; }
+
+/* Variants — page layout */
+.module-header--hero { padding: var(--space-2xl) var(--space-xl); }
+.module-label--plain { text-decoration: none; }
+.module-footer--light { background: var(--neutral-100); border-top: 1px solid var(--neutral-300); }
+.module-footer--light .footer-text { color: var(--neutral-500); margin: 0 0 var(--space-md); }
+
+/* ======================================================================
+   4. Table of Contents (collapsible)
+   ====================================================================== */
+.toc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--primary-pale);
+    border-bottom: 1px solid var(--neutral-300);
+}
+.toc-item {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+}
+.toc-item.current { background: var(--primary-main); }
+nav.toc.toc-collapsible { gap: 0; }
+nav.toc.toc-collapsible .toc-item {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                            padding-top 0.9s ease, padding-bottom 0.9s ease,
+                            border-width 0.9s ease, margin 0.9s ease;
+}
+nav.toc.toc-collapsible .toc-item.current {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    cursor: pointer;
+}
+nav.toc.toc-collapsible .toc-item.current::after {
+    content: ' \25BE Click to View';
+    font-size: 0.75em;
+}
+nav.toc.toc-collapsible.toc-expanded .toc-item {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    margin-bottom: var(--space-sm);
+}
+nav.toc.toc-collapsible.toc-expanded .toc-item.current::after { content: ' \25B4'; }
+nav.toc.toc-collapsible .toc-header {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--text-black);
+    text-decoration: underline;
+    background: var(--primary-main);
+    border-radius: var(--radius-md);
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                            padding-top 0.9s ease, padding-bottom 0.9s ease,
+                            border-width 0.9s ease, margin 0.9s ease;
+}
+nav.toc.toc-collapsible.toc-expanded .toc-header {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    padding-left: var(--space-md);
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--primary-main);
+    margin-bottom: var(--space-sm);
+}
+.solution-toggle.toc-expanded .solution-bar::after { content: ' \25B4'; }
+.solution-toggle.toc-expanded .solution-body { max-height: 4000px; opacity: 1; }
+
+/* The collapsible behavior applies once cpcc-course-design.js adds .toc-collapsible */
+
+/* ======================================================================
+   5. Content boxes, lists, tables, and code
+   ====================================================================== */
+.styled-list { list-style: none; padding-left: 0; }
+.styled-list li { position: relative; padding-left: var(--space-lg); margin-bottom: var(--space-sm); }
+.styled-list li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--accent-teal);
+    font-weight: bold;
+}
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { position: relative; padding-left: 2rem; margin-bottom: var(--space-sm); }
+.checklist li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--accent-green-light);
+    color: var(--accent-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.objectives-box {
+    background: linear-gradient(135deg, var(--primary-pale) 0%, var(--accent-teal-light) 100%);
+    border-left: 5px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.objectives-box h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    border-left: none;
+    padding-left: 0;
+}
+.objectives-box ol { margin-bottom: 0; }
+.tech-box {
+    background: var(--neutral-100);
+    border: 2px solid var(--neutral-500);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.tech-box .callout-title { padding-left: 0; color: var(--text-black); }
+.tech-box .callout-content { padding-left: 0; }
+.plain-box {
+    background: var(--primary-pale);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.plain-box .callout-title { padding-left: 0; color: var(--text-black); }
+.plain-box .callout-content { padding-left: 0; }
+.callout {
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+    position: relative;
+    overflow: hidden;
+}
+.callout::before {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    font-size: 1.5rem;
+}
+.callout-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+    color: var(--text-black);
+}
+.callout-content { ; }
+.callout-content p:last-child { margin-bottom: 0; }
+.callout-tip { background: var(--accent-green-light); border-left: 4px solid var(--accent-green); }
+.callout-warning { background: var(--alert-warning-bg); border-left: 4px solid var(--alert-warning); }
+.callout-danger { background: var(--alert-danger-bg); border-left: 4px solid var(--alert-danger); }
+.callout-info { background: var(--alert-info-bg); border-left: 4px solid var(--alert-info); }
+.key-concept {
+    background: linear-gradient(135deg, var(--accent-purple-light) 0%, var(--white) 100%);
+    border: 2px solid var(--accent-purple);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin: var(--space-xl) 0 var(--space-lg);
+    position: relative;
+}
+.key-concept::before {
+    content: 'KEY CONCEPT';
+    position: absolute;
+    top: -12px;
+    left: var(--space-lg);
+    background: var(--accent-purple);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+}
+.key-concept h4 { color: var(--text-black); margin-top: var(--space-sm); }
+.definition {
+    background: var(--neutral-100);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-md) 0;
+    border-left: 4px solid var(--accent-orange);
+}
+.definition-term {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text-black);
+    margin-bottom: var(--space-xs);
+}
+.definition-text { color: var(--text-black); margin-bottom: 0; }
+.table-container {
+    overflow-x: auto;
+    margin: var(--space-lg) 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.references-section {
+    background: var(--neutral-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-xl) 0;
+    border-top: 3px solid var(--primary-main);
+}
+.references-section h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.references-section ul { padding-left: var(--space-lg); }
+.highlight {
+    background: linear-gradient(180deg, transparent 50%, var(--primary-light) 50%);
+    padding: 0 2px;
+}
+.progress-bar {
+    background: var(--neutral-300);
+    border-radius: var(--radius-xl);
+    height: 8px;
+    overflow: hidden;
+    margin: var(--space-lg) 0;
+}
+.progress-fill { background: var(--primary-main); height: 100%; border-radius: var(--radius-xl); }
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin-bottom: var(--space-xs);
+}
+.objectives-box--icon h3::before { content: '\1F3AF'; font-size: 1.25rem; }
+.callout--icon.callout-tip::before { content: '\1F4A1'; }
+.callout--icon.callout-warning::before { content: '\26A0\FE0F'; }
+.callout--icon.callout-danger::before { content: '\1F6A8'; }
+.callout--icon.callout-info::before { content: '\2139\FE0F'; }
+
+/* Variants — content boxes */
+.callout--icon .callout-title, .callout--icon .callout-content { padding-left: 2.5rem; }
+.objectives-box--plain { background: var(--primary-pale); }
+.key-concept--plain::before { content: 'KEY CONCEPT'; }
+
+/* ======================================================================
+   6. Labs, activities, and summaries
+   ====================================================================== */
+.activity-section {
+    background: linear-gradient(135deg, var(--accent-orange-light) 0%, var(--white) 100%);
+    border: 2px dashed var(--accent-orange);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+.activity-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--accent-orange);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+.activity-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-black);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.activity-subtitle { font-size: 0.875rem; color: var(--neutral-500); margin: 0; }
+.lab-section {
+    background: linear-gradient(135deg, var(--accent-teal-light) 0%, var(--white) 100%);
+    border: 2px solid var(--accent-teal);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.lab-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 2px solid var(--accent-teal);
+}
+.lab-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-teal);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+}
+.lab-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--text-black);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.lab-time {
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.lab-time::before { content: '\23F1\FE0F'; }
+.lab-steps { counter-reset: lab-step; list-style: none; padding-left: 0; }
+.lab-steps li {
+    counter-increment: lab-step;
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: var(--space-lg);
+}
+.lab-steps li::before {
+    content: counter(lab-step);
+    position: absolute;
+    left: 0;
+    width: 2rem;
+    height: 2rem;
+    background: var(--accent-teal);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+.summary-box {
+    background: var(--primary-dark);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.summary-box h3 {
+    color: var(--white);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    border-left: none;
+    padding-left: 0;
+}
+.summary-box h3::before { content: '\1F4CB'; }
+.summary-box ul { margin-bottom: 0; }
+.summary-box li { color: var(--white); }
+.summary-box li::marker { color: var(--primary-light); }
+
+/* Variants — labs */
+.lab-section--plain { background: var(--white); border-color: var(--primary-dark); }
+.lab-section--plain .lab-header { border-bottom-color: var(--primary-dark); }
+.lab-section--plain .lab-header { display: block; }
+.lab-section--plain .lab-title { font-size: 1.25rem; margin: var(--space-lg) 0 var(--space-md); }
+.summary-box--plain h3 { display: block; }
+.summary-box--plain h3::before { content: none; }
+
+/* ======================================================================
+   7. Assessments: questions, answer options, results
+   ====================================================================== */
+.assessment-section {
+    background: var(--primary-pale);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.assessment-header { text-align: center; margin-bottom: var(--space-xl); }
+.assessment-header h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.question-block {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+.question-number {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-black);
+    background: var(--primary-main);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+.question-text { font-weight: 600; color: var(--text-black); margin-bottom: var(--space-md); }
+.answer-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    cursor: pointer;
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    color: var(--text-black);
+}
+.answer-option:hover { border-color: var(--primary-main); }
+.answer-option.selected { border-color: var(--primary-dark); background: var(--primary-pale); }
+.answer-option.correct { border-color: var(--accent-green); background: var(--accent-green-light); }
+.answer-option.incorrect { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.quiz-btn {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: var(--space-sm) var(--space-xl);
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--primary-dark);
+    background: var(--primary-dark);
+    color: var(--white);
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-right: var(--space-sm);
+}
+.quiz-btn:hover { background: #333333; }
+.quiz-btn.secondary { background: var(--white); color: var(--primary-dark); }
+.quiz-btn.secondary:hover { background: var(--neutral-100); }
+#quizResults {
+    display:none;
+    background: var(--primary-pale);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-top: var(--space-lg);
+    text-align: center;
+    font-family: var(--font-heading);
+}
+#quizResults .score { font-size: 2rem; font-weight: 800; color: var(--text-black); }
+.mc-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.mc-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--text-black);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.mc-option:hover { border-color: var(--primary-main); background: var(--primary-pale); }
+.mc-option .mc-letter {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--neutral-100);
+    border: 2px solid var(--neutral-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-black);
+}
+.mc-option.selected {
+    border-color: var(--primary-main);
+    background: var(--primary-pale);
+    font-weight: 700;
+}
+.mc-option.selected .mc-letter { background: var(--primary-main); border-color: var(--primary-main); }
+.mc-option.graded-correct {
+    border-color: var(--alert-success);
+    background: var(--alert-success-bg);
+    font-weight: 700;
+}
+.mc-option.graded-correct .mc-letter {
+    background: var(--alert-success);
+    border-color: var(--alert-success);
+    color: var(--white);
+}
+.mc-option.graded-incorrect { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.mc-option.graded-incorrect .mc-letter {
+    background: var(--alert-danger);
+    border-color: var(--alert-danger);
+    color: var(--white);
+}
+.mc-option.graded-missed { border-color: var(--alert-success); border-style: dashed; }
+.question-block.unanswered-flag { border-color: var(--alert-warning); }
+.unanswered-note {
+    display: none;
+    margin-top: var(--space-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--alert-warning);
+    font-family: var(--font-heading);
+}
+.question-block.unanswered-flag .unanswered-note { display: block; }
+.assessment-controls {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--neutral-300);
+}
+.btn-grade, .btn-reset {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 2px solid var(--primary-dark);
+}
+.btn-grade {
+    background: var(--primary-main);
+    color: var(--text-black);
+    border-color: var(--primary-main);
+    box-shadow: var(--shadow-sm);
+}
+.btn-grade:hover { background: var(--primary-light); }
+.btn-reset { background: var(--white); color: var(--text-black); }
+.btn-reset:hover { background: var(--neutral-100); }
+.results-summary {
+    display: none;
+    margin-top: var(--space-xl);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+}
+.results-summary.show { display: block; }
+.results-score {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: var(--space-sm);
+}
+.results-summary p { color: var(--white); margin-bottom: var(--space-sm); }
+.results-summary p:last-child { margin-bottom: 0; }
+
+/* Variant — questions whose answer state is shown by recoloring the border.
+   cpcc-course-design.js adds this class to every question it manages. */
+.question-block--stateful { border: 2px solid transparent; transition: border-color .15s ease; }
+
+/* ======================================================================
+   8. Forms and reflection fields
+   ====================================================================== */
+.reflection-form {
+    background: var(--primary-pale);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.field-group { margin-bottom: var(--space-lg); }
+.field-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-black);
+    margin-bottom: var(--space-xs);
+}
+.field-input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    color: var(--text-black);
+    background: var(--white);
+}
+.field-input:focus { outline: none; border-color: var(--primary-main); }
+.prompt-block {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+.prompt-stage {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-black);
+    background: var(--primary-main);
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+.prompt-text { font-weight: 600; color: var(--text-black); margin-bottom: var(--space-md); }
+.prompt-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-black);
+    background: var(--white);
+    resize: vertical;
+}
+.prompt-textarea:focus {
+    outline: none;
+    border-color: var(--primary-main);
+    background: var(--primary-pale);
+}
+.word-count {
+    font-size: 0.85rem;
+    color: var(--neutral-500);
+    margin-top: var(--space-xs);
+    text-align: right;
+}
+.form-controls {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--neutral-300);
+}
+.btn-print {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 2px solid var(--primary-main);
+    background: var(--primary-main);
+    color: var(--text-black);
+    box-shadow: var(--shadow-sm);
+}
+.btn-print:hover { background: var(--primary-light); }
+.print-instructions {
+    display: none;
+    margin-top: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--neutral-100);
+    border-left: 4px solid var(--primary-main);
+}
+.print-instructions.show { display: block; }
+.print-instructions p:last-child { margin-bottom: 0; }
+.empty-warning {
+    display: none;
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--alert-warning-bg);
+    border-left: 4px solid var(--alert-warning);
+    font-weight: 700;
+}
+.empty-warning.show { display: block; }
+
+/* ======================================================================
+   9. Tickets: instruction block, ticket cards, collapsible solution
+   ====================================================================== */
+.instructions-card {
+    background: var(--neutral-100);
+    border: 2px solid var(--primary-dark);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--space-xl) var(--space-lg);
+    margin: 0 0 var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.instructions-band, .ticket-band {
+    margin: 0 calc(-1 * var(--space-xl)) var(--space-lg);
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+.instructions-band {
+    background: var(--primary-dark);
+    color: var(--white);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.instructions-card h3 { margin-top: var(--space-lg); }
+.instructions-card ol, .instructions-card ul { margin-bottom: var(--space-md); }
+.instructions-card li { margin-bottom: var(--space-sm); }
+.ticket-card {
+    background: var(--white);
+    border: 3px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--space-xl) var(--space-lg);
+    margin: var(--space-xl) 0 calc(var(--space-xl) * 1.5);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+.ticket-band {
+    background: var(--primary-main);
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.ticket-count { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+.ticket-title { font-size: 1.4rem; line-height: 1.25; }
+.ticket-meta { font-size: 0.85rem; font-weight: 600; }
+.solution-toggle { margin: var(--space-lg) 0; }
+.solution-bar {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--primary-main);
+    border: 2px solid var(--primary-main);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+.solution-bar::after { content: ' \25BE Click to View'; font-size: 0.75em; }
+.solution-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease, opacity 0.9s ease;
+}
+.solution-body > h3 { margin-top: var(--space-lg); }
+
+/* ======================================================================
+   10. Section navigator (accordion of guides)
+   ====================================================================== */
+.sn-nav {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-pale);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    margin: var(--space-lg) 0 var(--space-md);
+}
+.sn-header, .sn-current, .sn-item {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+}
+.sn-current { background: var(--primary-main); cursor: pointer; }
+.sn-current::after { content: ' \25BE Click to View'; font-size: 0.75em; }
+.sn-nav.sn-expanded .sn-current::after { content: ' \25B4'; }
+.sn-header { background: var(--primary-main); text-decoration: underline; }
+.sn-item { cursor: pointer; }
+.sn-item:hover { background: var(--primary-pale); }
+.sn-item.sn-selected { background: var(--primary-main); }
+.sn-header, .sn-item {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                                    padding-top 0.9s ease, padding-bottom 0.9s ease,
+                                    border-width 0.9s ease, margin 0.9s ease;
+}
+.sn-nav.sn-expanded .sn-header, .sn-nav.sn-expanded .sn-item {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    margin-bottom: var(--space-sm);
+}
+.sn-nav.sn-expanded .sn-header { order: -1; }
+.sn-panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease, opacity 0.9s ease;
+}
+.sn-panel.sn-open { opacity: 1; }
+.sn-panel-inner {
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+.sn-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+.sn-btn {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-black);
+    background: var(--primary-main);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-lg);
+    cursor: pointer;
+}
+.sn-btn-secondary { background: var(--white); }
+
+/* ======================================================================
+   11. Utilities
+   ====================================================================== */
+.text-center { text-align: center; }
+.text-muted { color: var(--neutral-500); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.print-only { display: none; }
+
+/* ======================================================================
+   12. Other components from specialized pages
+   ====================================================================== */
+details.answer { margin-top: var(--space-sm); }
+details.answer summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-black);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    border-bottom: 2px solid var(--primary-main);
+    display: inline-block;
+}
+details.answer .reveal {
+    margin-top: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--accent-green-light);
+    border-radius: var(--radius-sm);
+    color: var(--text-black);
+}
+.section-divider {
+    border: none;
+    height: 6px;
+    margin: var(--space-2xl) 0;
+    background: linear-gradient(90deg, transparent 0%, var(--primary-main) 15%, var(--primary-light) 50%, var(--primary-main) 85%, transparent 100%);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+.pool-note {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin-top: -0.75rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* ======================================================================
+   13. Responsive and print
+   ====================================================================== */
+@media (max-width: 768px) {
+    body { padding: var(--space-sm); }
+    .module-header { padding: var(--space-xl) var(--space-lg); }
+    .module-title { font-size: 1.75rem; }
+    .content-area { padding: var(--space-lg); }
+    h2 { font-size: 1.375rem; }
+    .lab-header, .activity-header { flex-direction: column; align-items: flex-start; }
+    .activity-header { flex-direction: column; align-items: flex-start; }
+    .assessment-controls { flex-direction: column; }
+    .btn-grade, .btn-reset { width: 100%; }
+    .form-controls { flex-direction: column; }
+    .btn-print { width: 100%; }
+}
+@media print {
+    body { background: white; padding: 0; }
+    .course-container { box-shadow: none; }
+    .toc { display: none; }
+    details.answer { display: none; }
+    .assessment-controls { display: none; }
+    body.page--print-summary .toc, body.page--print-summary .reflection-form, body.page--print-summary .plain-box, body.page--print-summary .callout, body.page--print-summary .table-container, body.page--print-summary .summary-box, body.page--print-summary .module-footer, body.page--print-summary .module-header {
+        display: none !important;
+    }
+    .print-only { display: block !important; }
+    body.page--print-summary .content-area { padding: 0; }
+    .print-only h2 { color: black; border-bottom: 3px solid black; padding-bottom: var(--space-sm); }
+    .print-only h3 {
+        color: black;
+        border-left: none;
+        padding-left: 0;
+        font-size: 1.1rem;
+        margin-top: var(--space-lg);
+    }
+    .print-only p { color: black; white-space: pre-wrap; }
+    .sn-nav, .sn-buttons { display: none; }
+    .sn-panel { max-height: none !important; opacity: 1 !important; }
+}
+@media print {
+    body { margin: 0; }
+    .course-container { max-width: 100%; }
+    .sn-nav, .sn-buttons { display: none; }
+    .sn-panel, .solution-body { max-height: none !important; opacity: 1 !important; }
+}
+
+/* ==========================================================================
+   PAGE ADJUSTMENTS: OUI Detective
+   Additions on top of cpcc-course-design.css. Decorative icons are removed
+   per the course rule, and every color comes from the design tokens above.
+   ========================================================================== */
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+.lab-time::before { content: none; }
+.mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.footer-text + .footer-text { margin-top: var(--space-xs); }
+kbd {
+    font-family: var(--font-code); font-size: 0.85em;
+    background: var(--white); border: 1px solid var(--neutral-500); border-bottom-width: 2px;
+    border-radius: var(--radius-sm); padding: 0 5px; color: var(--text-black);
+}
+/* The OUI Lookup box stays in view while the page scrolls. "clip" keeps the rounded
+   corners of the page card without trapping that box, which "hidden" would do. */
+.course-container { overflow: clip; }
+
+/* ==========================================================================
+   OUI DETECTIVE: GAME COMPONENTS (gold and charcoal)
+   Text on gold is always black. Gold alone never carries text on white.
+   ========================================================================== */
+.game-shell {
+    position: relative;
+    container-type: inline-size;
+    container-name: shell;
+    margin: var(--space-xl) 0;
+    border: 3px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    overflow: clip;
+    scroll-margin-top: var(--space-md);
+}
+.game-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-dark);
+    color: var(--white);
+    border-bottom: 4px solid var(--primary-main);
+}
+h2.game-title { color: var(--white); margin: 0; padding: 0; border: 0; font-size: 1.375rem; }
+.game-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.game-badge {
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem;
+    background: var(--primary-main); color: var(--text-black);
+    padding: 2px 10px; border-radius: 999px;
+}
+.game-info { font-size: 0.875rem; color: var(--white); }
+.screen { padding: var(--space-lg); }
+
+/* Setup screen */
+.setup-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-bottom: var(--space-lg); }
+.setup-intro { margin: 0; }
+.setup-top .best-line { margin-left: auto; text-align: right; font-weight: 700; }
+.opt-group { border: 0; margin: 0 0 var(--space-lg); padding: 0; min-width: 0; }
+.opt-group legend {
+    font-family: var(--font-heading); font-weight: 700; color: var(--text-black);
+    font-size: 1.0625rem; margin-bottom: var(--space-sm); padding: 0;
+}
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-sm); }
+.opt-card {
+    display: flex; gap: 10px; align-items: flex-start;
+    border: 2px solid var(--neutral-300); border-radius: var(--radius-md);
+    padding: 10px 12px; cursor: pointer; background: var(--white);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.opt-card:hover { border-color: var(--primary-main); }
+.opt-card:has(input:checked) { border-color: var(--primary-dark); background: var(--primary-pale); }
+.opt-card:has(input:focus-visible) { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+.opt-card input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--primary-dark); }
+.opt-title { display: block; font-family: var(--font-heading); font-weight: 700; color: var(--text-black); line-height: 1.3; }
+.opt-desc { display: block; font-size: 0.9375rem; line-height: 1.45; color: var(--text-black); }
+.opt-note { font-size: 0.9375rem; color: var(--text-black); margin: var(--space-sm) 0 0; }
+/* Play Game sits on the right. While the game gets ready, a short status line sits to its left. */
+.setup-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
+.setup-launch > .list-status { flex: 1 1 320px; margin: 0; }
+.setup-actions { margin-left: auto; flex: 0 1 300px; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-sm); text-align: center; }
+.btn.btn-play { min-height: 64px; padding: 14px 32px; font-size: 1.375rem; font-weight: 800; }
+@media (max-width: 640px) { .setup-actions { flex-basis: 100%; } }
+.best-line, .link-note { margin: 0; font-size: 0.9375rem; color: var(--text-black); }
+.link-note {
+    margin-top: var(--space-md); background: var(--alert-info-bg); border-left: 4px solid var(--alert-info);
+    padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md);
+}
+.link-note.is-top { margin: 0 0 var(--space-lg); }
+.link-note .btn-row { margin-top: var(--space-sm); }
+/* "The game has not started": takes no space and stays hidden for six seconds. The game's script removes it
+   as soon as it starts, so it appears only where the script cannot run (a viewer that blocks scripts, or a
+   browser error). Without it, Play Game would stay switched off with no explanation. */
+.start-help {
+    background: var(--alert-danger-bg); border-left-color: var(--alert-danger); font-weight: 600;
+    visibility: hidden; max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0; overflow: hidden;
+    animation: start-help 0.01s linear 6s forwards;
+}
+.start-help.is-shown {
+    animation: none; visibility: visible; max-height: none;
+    margin-top: var(--space-md); padding-top: var(--space-sm); padding-bottom: var(--space-sm);
+}
+@keyframes start-help {
+    to { visibility: visible; max-height: 20em; margin-top: var(--space-md); padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+}
+.list-status {
+    border: 2px solid var(--neutral-300); border-radius: var(--radius-md); background: var(--white);
+    padding: 10px 14px; font-size: 0.9375rem; line-height: 1.45; color: var(--text-black);
+}
+.list-status.is-live { border-color: var(--primary-dark); background: var(--primary-pale); }
+.list-status.is-backup { border-color: var(--alert-info); background: var(--alert-info-bg); }
+.list-status strong { display: block; font-family: var(--font-heading); }
+.list-status .btn { margin-top: var(--space-sm); }
+
+/* Buttons: gold with black text for the main action, white with charcoal for the rest */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 8px 18px;
+    border-radius: var(--radius-md); border: 2px solid var(--primary-dark);
+    background: var(--white); color: var(--text-black);
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; line-height: 1.2;
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--neutral-100); }
+.btn-primary { background: var(--primary-main); border-color: var(--primary-main); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--primary-light); border-color: var(--primary-light); }
+.btn-small { min-height: 38px; padding: 6px 12px; font-size: 0.875rem; }
+.btn-quiet { border-color: var(--neutral-500); }
+.btn:disabled { cursor: not-allowed; background: var(--neutral-100); border-color: var(--neutral-300); color: var(--neutral-500); box-shadow: none; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* Heads-up display */
+.hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); }
+.hud-stats { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.stat { background: var(--primary-pale); border-bottom: 3px solid var(--primary-main); border-radius: var(--radius-md); padding: 4px 12px; min-width: 72px; }
+.stat-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-black); }
+.stat-value { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.stat-value.bump { animation: bump 0.3s ease; }
+.hud-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.level-progress { margin: var(--space-md) 0; }
+.level-progress .progress-bar { margin: 0; height: 10px; }
+.level-progress .progress-label { color: var(--text-black); }
+
+/* Play area: the round on the left, the OUI Lookup box on the right */
+.play-area { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: var(--space-lg); align-items: start; }
+.work { min-width: 0; }
+.round-head h3 { margin-top: 0; }
+.round-head h3:focus { outline: none; }
+.round-head p { margin-bottom: var(--space-md); }
+
+/* OUI Lookup box */
+.lookup {
+    position: sticky; top: var(--space-md);
+    background: var(--primary-pale); border: 2px solid var(--primary-main);
+    border-radius: var(--radius-lg); padding: var(--space-md);
+}
+.lookup-title { margin: 0 0 var(--space-xs); padding: 0; border: 0; font-size: 1.125rem; color: var(--text-black); }
+.lookup-label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--text-black); margin-bottom: 4px; }
+.lookup-row { display: flex; gap: 6px; }
+.lookup-input {
+    flex: 1 1 auto; min-width: 0; min-height: 44px;
+    border: 2px solid var(--primary-dark); border-radius: var(--radius-md);
+    padding: 6px 8px; font-family: var(--font-code); font-size: 0.875rem;
+    background: var(--white); color: var(--text-black);
+}
+.lookup-input::placeholder { color: var(--neutral-500); opacity: 1; }
+.lookup-result {
+    margin-top: var(--space-sm); background: var(--white); color: var(--text-black);
+    border-left: 4px solid var(--primary-dark); border-radius: var(--radius-md);
+    padding: 8px 10px; min-height: 3.5em; font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere;
+}
+.lr-line { display: block; }
+.lr-line + .lr-line { margin-top: 4px; }
+.lr-prefix { font-family: var(--font-code); font-weight: 700; }
+.lr-name { font-weight: 700; }
+.lr-none { font-family: var(--font-code); font-weight: 700; }
+.lr-note { display: block; margin-top: 4px; font-size: 0.875rem; }
+.lr-hint { color: var(--neutral-500); }
+.keys-help { margin-top: var(--space-sm); font-size: 0.875rem; }
+.keys-help summary { cursor: pointer; font-weight: 700; color: var(--text-black); }
+.keys-help ul { margin: var(--space-sm) 0 0; padding-left: 1.1rem; }
+.keys-help li { margin-bottom: 4px; }
+
+/* Item card, steps, and explanations */
+.item-card {
+    background: var(--neutral-100); border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-lg); padding: var(--space-md);
+}
+.item-count {
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem;
+    text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-black); margin: 0 0 var(--space-sm);
+}
+.step { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--neutral-300); }
+.step-text { font-weight: 600; color: var(--text-black); margin: 0 0 var(--space-sm); }
+.step-text:focus { outline: none; }
+.step-tag {
+    display: inline-block; font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700;
+    color: var(--text-black); background: var(--primary-main); padding: 2px 10px; border-radius: var(--radius-sm);
+    text-transform: uppercase; letter-spacing: 1px; margin-right: 6px;
+}
+.step-note { font-size: 0.9375rem; color: var(--text-black); margin: var(--space-sm) 0 0; }
+.step-warn { font-size: 0.9375rem; font-weight: 700; color: var(--alert-danger); margin: var(--space-sm) 0 0; }
+.explain {
+    background: var(--alert-info-bg); border-left: 4px solid var(--alert-info);
+    border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); margin: var(--space-md) 0 0; color: var(--text-black);
+}
+.explain.is-good { background: var(--alert-success-bg); border-left-color: var(--alert-success); }
+.explain p { margin: 0 0 var(--space-sm); }
+.explain p:last-child, .explain ol:last-child, .explain ul:last-child { margin-bottom: 0; }
+.explain:focus { outline: none; }
+.item-actions { margin-top: var(--space-md); }
+.feedback {
+    min-height: 2.9em; margin: var(--space-sm) 0 0; padding: 8px 12px;
+    border-radius: var(--radius-md); border-left: 4px solid var(--neutral-300);
+    background: var(--white); color: var(--text-black); font-weight: 600; line-height: 1.45;
+}
+.feedback:empty { background: transparent; border-left-color: transparent; }
+.feedback.is-good { background: var(--alert-success-bg); border-left-color: var(--alert-success); }
+.feedback.is-bad { background: var(--alert-danger-bg); border-left-color: var(--alert-danger); }
+.feedback.is-info { background: var(--alert-info-bg); border-left-color: var(--alert-info); }
+
+/* Where an address came from, shown the way the device prints it */
+.source-cap { font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; color: var(--text-black); margin: 0 0 4px; }
+.source-line {
+    background: #2E2E2E; color: #f1ece0; font-family: var(--font-code); font-size: 0.875rem; line-height: 1.5;
+    padding: 10px 12px; border-radius: var(--radius-md); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0;
+}
+.addr-mark { color: #ffffff; font-weight: 700; border-bottom: 2px solid var(--primary-light); }
+.addr-big {
+    font-family: var(--font-code); font-weight: 700; font-size: clamp(1.0625rem, 4.6cqi, 1.5rem);
+    color: var(--text-black); background: var(--white); border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md); padding: 8px 12px; margin: 0; display: inline-block; overflow-wrap: anywhere;
+}
+
+/* Byte buttons: select the three OUI bytes */
+.byte-wrap {
+    container-type: inline-size;
+    --bw: clamp(28px, calc((100cqi - 64px) / 6), 52px);
+}
+.byte-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
+.byte {
+    width: var(--bw); height: clamp(38px, var(--bw), 48px); flex: none; padding: 0;
+    border-radius: var(--radius-sm); border: 2px solid var(--neutral-500);
+    background: var(--white); color: var(--text-black);
+    font-family: var(--font-code); font-weight: 700; font-size: clamp(0.8125rem, calc(var(--bw) * 0.4), 1.1875rem); line-height: 1;
+    cursor: pointer; transition: background 0.12s ease, transform 0.08s ease; touch-action: manipulation;
+}
+.byte:hover { border-color: var(--primary-main); background: var(--primary-pale); }
+.byte:active { transform: scale(0.94); }
+.byte[aria-pressed="true"] { background: var(--primary-main); border-color: var(--primary-dark); }
+.byte.is-wrong { animation: shake 0.32s ease; border-color: var(--alert-danger); }
+.byte:disabled { cursor: default; color: var(--text-black); opacity: 1; }
+.byte:disabled:not([aria-pressed="true"]) { border-style: dashed; background: var(--neutral-100); }
+.byte:disabled:hover { transform: none; }
+.byte-sep { flex: none; width: 6px; text-align: center; font-family: var(--font-code); font-weight: 700; color: var(--text-black); }
+
+/* Answer choices use the course .mc-option buttons */
+.mc-option[aria-disabled="true"] { cursor: default; }
+.mc-option[aria-disabled="true"]:hover { border-color: var(--neutral-300); background: var(--white); }
+.mc-option.graded-correct, .mc-option.graded-correct:hover { border-color: var(--alert-success); background: var(--alert-success-bg); }
+.mc-option.graded-incorrect, .mc-option.graded-incorrect:hover { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+
+/* Tables inside a card (the Round 2 shortcut table) */
+.item-card .table-container { margin: var(--space-sm) 0 0; background: var(--white); }
+.item-card th, .item-card td { padding: 8px 14px; }
+/* Round 3: my own devices (device fields, the reflection box) */
+.item-card .prompt-block { margin: var(--space-md) 0 0; }
+.item-card .prompt-textarea { min-height: 110px; }
+.field-input.mono { font-family: var(--font-code); }
+select.field-input { min-height: 44px; }
+.own-device { border: 2px solid var(--neutral-300); }
+.own-device .field-group:last-child { margin-bottom: 0; }
+.own-device .explain { margin-bottom: var(--space-md); }
+
+/* Round 2: the first byte in binary, with the place values above the bits */
+.byte-board {
+    container-type: inline-size; max-width: 470px;
+    --gap: 6px;
+    --bit: clamp(22px, calc((100cqi - 7 * var(--gap) - 20px) / 8), 46px);
+}
+.pv-header, .row-grid { display: grid; grid-template-columns: repeat(8, var(--bit)); gap: var(--gap); align-items: center; }
+/* Each place value sits centered over its bit: row border 2px + row padding 8px */
+.pv-header { padding: 0 10px 6px; }
+.pv-cell {
+    display: flex; justify-content: center; white-space: nowrap; font-family: var(--font-heading); font-weight: 800;
+    color: var(--text-black); font-size: clamp(0.875rem, calc(var(--bit) * 0.56), 1.625rem); line-height: 1.1;
+}
+.row { background: var(--white); border: 2px solid var(--neutral-300); border-radius: var(--radius-md); padding: 8px; display: inline-block; }
+.row.is-solved { border-color: var(--accent-green); background: var(--accent-green-light); }
+.bit {
+    width: var(--bit); height: var(--bit);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; border-radius: var(--radius-sm);
+    font-family: var(--font-code); font-weight: 700; line-height: 1;
+    font-size: calc(var(--bit) * 0.46);
+}
+button.bit {
+    border: 2px solid var(--neutral-500); background: var(--white); color: var(--text-black);
+    cursor: pointer; transition: background 0.12s ease, transform 0.08s ease;
+    touch-action: manipulation;
+}
+button.bit:hover { border-color: var(--primary-main); background: var(--primary-pale); }
+button.bit:active { transform: scale(0.94); }
+button.bit[aria-pressed="true"] { background: var(--primary-main); border-color: var(--primary-dark); color: var(--text-black); }
+button.bit:disabled { cursor: default; color: var(--text-black); opacity: 1; }
+button.bit.is-flag { border-color: var(--text-black); border-width: 3px; }
+.row-cap { margin: 6px 2px 0; font-size: 0.875rem; line-height: 1.35; color: var(--text-black); min-height: 1.35em; }
+.row-cap .over { color: var(--alert-danger); font-weight: 700; }
+.row-cap .match { color: var(--alert-success); font-weight: 700; }
+.shortcut { margin: 0 0 var(--space-md); padding: var(--space-md); }
+.shortcut .callout-title { margin-bottom: var(--space-xs); }
+.shortcut .table-container { margin: var(--space-sm) 0 0; }
+
+/* Round finished */
+.round-done {
+    background: var(--primary-pale); border: 2px solid var(--primary-main);
+    border-radius: var(--radius-lg); padding: var(--space-lg); text-align: center;
+}
+.round-done h3 { margin-top: 0; border-left: none; padding-left: 0; color: var(--text-black); }
+.round-done h3:focus { outline: none; }
+.round-done .lvl-next { background: var(--white); border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); text-align: left; }
+.round-done .btn-row { justify-content: center; }
+
+/* End-of-game debrief */
+.sum-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+.sum-head h3 { margin: 0; color: var(--text-black); font-size: 1.625rem; }
+.sum-head h3:focus { outline: none; }
+.new-best { background: var(--primary-main); color: var(--text-black); border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 0.875rem; }
+.sum-reason { margin: var(--space-sm) 0 var(--space-md); color: var(--text-black); }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.sum-tile { background: var(--primary-pale); border-bottom: 3px solid var(--primary-main); border-radius: var(--radius-md); padding: 10px 12px; }
+.sum-tile .k { display: block; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; color: var(--text-black); }
+.sum-tile .v { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 1.375rem; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.sum-sub { color: var(--text-black); margin: var(--space-lg) 0 var(--space-sm); }
+.sum-none { background: var(--alert-success-bg); border-left: 4px solid var(--alert-success); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); color: var(--text-black); }
+.sum-meta { font-size: 0.875rem; color: var(--neutral-500); margin-top: var(--space-sm); }
+.sum-export { border-top: 2px solid var(--neutral-300); margin-top: var(--space-lg); padding-top: var(--space-sm); }
+.name-field { display: flex; flex-direction: column; gap: 4px; max-width: 360px; margin: 0 0 var(--space-md); }
+.name-field label { font-weight: 700; color: var(--text-black); }
+.name-field input { min-height: 42px; border: 2px solid var(--neutral-500); border-radius: var(--radius-md); padding: 6px 10px; font: inherit; color: var(--text-black); background: var(--white); }
+.export-note { min-height: 1.5em; margin: var(--space-sm) 0 0; font-size: 0.9375rem; color: var(--text-black); }
+.over-actions { margin-top: var(--space-lg); }
+.screen-over .table-container td { overflow-wrap: anywhere; }
+.table-container:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+
+/* Narrow game card: the round stacks above the lookup box, which stays at the bottom of the screen */
+@container shell (max-width: 760px) {
+    .play-area { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+    .screen { padding: var(--space-md) 10px; }
+    .lookup {
+        top: auto; bottom: 0; z-index: 3; padding: 10px 12px;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        box-shadow: 0 -4px 10px rgba(74, 74, 74, 0.2);
+    }
+    .lookup-title { font-size: 1rem; }
+    .lookup-result { min-height: 2.8em; }
+    /* The box is kept short here: the label stays for screen readers only */
+    .lookup-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .lookup .keys-help { display: none; }
+    .item-card { padding: 12px; }
+    .item-card th, .item-card td, .screen-over th, .screen-over td { padding: 6px 8px; font-size: 0.875rem; }
+}
+@media (max-width: 840px) {
+    /* Leaves room for the lookup box at the bottom of the screen when the page scrolls to a control */
+    html { scroll-padding-bottom: 190px; }
+}
+
+/* Motion */
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes bump { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@media (max-width: 600px) {
+    .game-shell { margin-left: calc(-1 * var(--space-lg) + 4px); margin-right: calc(-1 * var(--space-lg) + 4px); }
+    .lab-section { padding: var(--space-lg) var(--space-md); }
+    .lab-section th, .lab-section td { padding: 10px; }
+}
+@media print {
+    .lookup { position: static; }
+}
+</style>
+</head>
+<body>
+<div class="course-container">
+
+    <!-- MODULE HEADER -->
+    <header class="module-header">
+        <div class="module-label">Module 3.C - Digital Learning Activity</div>
+        <h1 class="module-title">OUI Detective</h1>
+        <p class="module-subtitle">Use the first half of a MAC address for a network device to identify who manufactured it. Network Technicians use this skill to identify devices on a network to create a baseline.</p>
+    </header>
+
+    <main class="content-area" id="top">
+
+        <!-- LEARNING OBJECTIVES -->
+        <div class="objectives-box">
+            <h3 role="heading" aria-level="2">Learning Objectives</h3>
+            <p>After completing this activity, you will be able to:</p>
+            <ol>
+                <li>Identify the organizationally unique identifier (OUI) in a 48-bit format MAC address written with colons, hyphens, or dots</li>
+                <li>Use an OUI lookup to find the manufacturer of a network adapter</li>
+                <li>Explain why private, multicast, and broadcast addresses return no manufacturer identifiers</li>
+            </ol>
+        </div>
+
+        <!-- HOW TO PLAY -->
+        <h2>How to Play</h2>
+        <div class="lab-section">
+            <div class="lab-header">
+                <div>
+                    <h3 class="lab-title">Game Instructions</h3>
+                    <p class="lab-time">Estimated Time: 15–20 minutes</p>
+                </div>
+            </div>
+
+            <p>The game gives you hands-on practice with an OUI lookup. A MAC address is 48 bits, written as 12 hexadecimal digits in 6 pairs. Each pair is one byte. The first three bytes are the OUI of the manufacturer, and the last three bytes identify the individual interface.</p>
+
+            <h4>Choose Your Interface</h4>
+            <ul class="checklist">
+                <li>Use a mouse, a touch screen, or a keyboard</li>
+                <li>Keep one or two of your own devices nearby for Round 3 (a computer, phone, or tablet)</li>
+            </ul>
+
+            <ol class="lab-steps">
+                <li><strong>Choose Your Setup</strong><br>Pick Full game to play all three rounds for completion credit, or pick Replay a single round to build one skill. Then select Play Game.</li>
+                <li><strong>Use the OUI Lookup</strong><br>The OUI Lookup box stays on the screen while you play. Select a Look Up button to send an address to it, or type an address yourself. It reads the same vendor list as the <a href="https://www.wireshark.org/tools/oui-lookup.html" target="_blank" rel="noopener noreferrer">Wireshark OUI Lookup Tool<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+                <li><strong>Round 1: Who Made This Device?</strong><br>Each address comes from a Mac or Linux computer, a Windows computer, or a Cisco switch, and each one writes the address a different way. Select the three bytes that make up the OUI, look up the address, and choose the manufacturer.</li>
+                <li><strong>Round 2: No Match</strong><br>Some addresses have no manufacturer to find. Highlight bits to turn the first byte into binary. Then sort addresses as factory-assigned, private, multicast, or broadcast.</li>
+                <li><strong>Round 3: My Own Devices</strong><br>Look up one or two devices you own and write a short reflection. Enter only the first three bytes of each address.</li>
+                <li><strong>Submit Your Results</strong><br>When the game ends, review your results. Then download your PDF results for submission to the appropriate link in Canvas.</li>
+            </ol>
+
+            <h4>Controls</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Action</th><th scope="col">Mouse or touch</th><th scope="col">Keyboard</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Select the OUI bytes</td><td>Click or tap a byte</td><td><kbd>←</kbd> and <kbd>→</kbd> move, <kbd>Enter</kbd> selects</td></tr>
+                        <tr><td>Look up an address</td><td>Look Up button</td><td><kbd>Tab</kbd> to the button, then <kbd>Enter</kbd></td></tr>
+                        <tr><td>Type your own lookup</td><td>Tap the OUI Lookup box</td><td>Type in the OUI Lookup box</td></tr>
+                        <tr><td>Choose an answer</td><td>Click or tap a choice</td><td><kbd>Tab</kbd> to a choice, then <kbd>Enter</kbd></td></tr>
+                        <tr><td>Highlight bits</td><td>Click or tap a bit</td><td><kbd>←</kbd> and <kbd>→</kbd> move, <kbd>Enter</kbd> highlights</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><kbd>Tab</kbd> also moves through every button, list, and text box on the page.</p>
+
+            <h4>Completion Credit</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th scope="col">What you do</th><th scope="col">What it counts for</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Finish all three rounds of a Full game</td><td>Completion credit</td></tr>
+                        <tr><td>Answer on the first try</td><td>A higher first-try accuracy</td></tr>
+                        <tr><td>Make a mistake</td><td>Nothing lost. You try again, and the item is listed for review</td></tr>
+                        <tr><td>Replay a single round</td><td>Skill building only, with no completion credit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>For example, a PDF that shows 3 of 3 rounds finished earns completion credit, even with a few misses. Most browsers save each finished round, so you can stop between rounds and resume on the same device.</p>
+
+        </div>
+
+        <!-- ================= THE GAME ================= -->
+        <section class="game-shell" id="game" aria-labelledby="game-title">
+            <div class="game-bar">
+                <h2 class="game-title" id="game-title">OUI Detective</h2>
+                <div class="game-meta">
+                    <span class="game-badge" id="mode-badge">Set up your game</span>
+                    <span class="game-info" id="game-info"></span>
+                </div>
+            </div>
+
+            <!-- SETUP SCREEN -->
+            <div class="screen screen-setup" id="screen-setup">
+                <!-- The setup choices are a plain block, not a form. Some viewers silently block every form
+                     submission, so Play Game is an ordinary button with its own click handler. -->
+                <div id="setup-form">
+                    <div class="setup-top">
+                        <p class="setup-intro">Choose how you want to play, then select <strong>Play Game</strong>.</p>
+                        <p class="best-line" id="best-line"></p>
+                    </div>
+
+                    <div class="link-note is-top" id="resume-note" hidden>
+                        <span id="resume-text"></span>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-small btn-primary" id="btn-resume">Resume Game</button>
+                            <button type="button" class="btn btn-small" id="btn-discard">Discard Saved Game</button>
+                        </div>
+                    </div>
+
+                    <fieldset class="opt-group">
+                        <legend>Play mode</legend>
+                        <div class="opt-grid">
+                            <label class="opt-card" for="play-full">
+                                <input type="radio" name="play" id="play-full" value="full" checked>
+                                <span><span class="opt-title">Full game</span><span class="opt-desc">All three rounds, about 15 to 20 minutes. Play this one for completion credit.</span></span>
+                            </label>
+                            <label class="opt-card" for="play-practice">
+                                <input type="radio" name="play" id="play-practice" value="practice">
+                                <span><span class="opt-title">Replay a single round to build your skills.</span><span class="opt-desc">It does not count for completion credit.</span></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="opt-group" id="round-group" hidden>
+                        <legend>Round to practice</legend>
+                        <div class="opt-grid">
+                            <label class="opt-card" for="round-1">
+                                <input type="radio" name="round" id="round-1" value="1" checked>
+                                <span><span class="opt-title">Round 1: Who Made This Device?</span><span class="opt-desc">Find the OUI and name the manufacturer.</span></span>
+                            </label>
+                            <label class="opt-card" for="round-2">
+                                <input type="radio" name="round" id="round-2" value="2">
+                                <span><span class="opt-title">Round 2: No Match</span><span class="opt-desc">Private, multicast, and broadcast addresses.</span></span>
+                            </label>
+                            <label class="opt-card" for="round-3">
+                                <input type="radio" name="round" id="round-3" value="3">
+                                <span><span class="opt-title">Round 3: My Own Devices</span><span class="opt-desc">Look up equipment you own.</span></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="setup-launch">
+                        <!-- Shown only while the game gets ready (or if it cannot start). It is hidden once Play Game is ready. -->
+                        <div class="list-status" id="list-status" role="status">Getting the game ready.</div>
+                        <div class="setup-actions">
+                            <button type="button" class="btn btn-primary btn-play" id="btn-play" disabled>Play Game</button>
+                        </div>
+                    </div>
+                    <p class="link-note" id="link-note" hidden>Your link chose these settings. You can still change them.</p>
+                    <p class="link-note" id="frame-note" hidden>This is a restricted preview. You can play every round here, but it may block saved progress, outside links, and the PDF download. For completion credit, open this activity in its own browser tab.</p>
+                    <!-- The game removes the next message as soon as its script starts. It appears only when the script cannot run. -->
+                    <p class="link-note start-help" id="start-help" role="alert">The game has not started. This viewer may be blocking the script that runs it. Open this file in a web browser, such as Chrome, Edge, Firefox, or Safari.</p>
+                </div>
+            </div>
+
+            <!-- PLAY SCREEN -->
+            <div class="screen screen-play" id="screen-play" hidden>
+                <div class="hud">
+                    <div class="hud-stats">
+                        <div class="stat"><span class="stat-label">Round</span><span class="stat-value" id="hud-round">1</span></div>
+                        <div class="stat"><span class="stat-label">First try</span><span class="stat-value" id="hud-acc">–</span></div>
+                        <div class="stat"><span class="stat-label">Misses</span><span class="stat-value" id="hud-misses">0</span></div>
+                        <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="hud-streak">0</span></div>
+                    </div>
+                    <div class="hud-actions">
+                        <button type="button" class="btn btn-small btn-quiet" id="btn-end">End Game</button>
+                    </div>
+                </div>
+
+                <div class="level-progress">
+                    <div class="progress-label"><span>Round progress</span><span id="prog-text">0 of 5 addresses</span></div>
+                    <div class="progress-bar" id="prog-bar" role="progressbar" aria-label="Progress in this round" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+                        <div class="progress-fill" id="prog-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="play-area">
+                    <div class="work">
+                        <div class="round-head" id="round-head"></div>
+                        <div id="stage"></div>
+                    </div>
+
+                    <section class="lookup" id="lookup" aria-labelledby="lookup-title">
+                        <h3 class="lookup-title" id="lookup-title">OUI Lookup</h3>
+                        <label class="lookup-label" for="lookup-input">MAC address or first three bytes</label>
+                        <div class="lookup-row">
+                            <input class="lookup-input" id="lookup-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="00:00:0C">
+                            <button type="button" class="btn btn-small" id="lookup-clear">Clear</button>
+                        </div>
+                        <div class="lookup-result" id="lookup-result" role="status" aria-atomic="true"><span class="lr-hint">Results appear here.</span></div>
+                        <details class="keys-help">
+                            <summary>Lookup tips</summary>
+                            <ul>
+                                <li>Type at least the first three bytes: six hex digits</li>
+                                <li>Colons, hyphens, dots, or no separators all work</li>
+                                <li>You can also type part of a company name</li>
+                                <li>Same vendor list as the <a href="https://www.wireshark.org/tools/oui-lookup.html" target="_blank" rel="noopener noreferrer">Wireshark OUI Lookup Tool<span class="sr-only"> (opens in a new tab)</span></a></li>
+                            </ul>
+                        </details>
+                    </section>
+                </div>
+            </div>
+
+            <!-- END-OF-GAME DEBRIEF -->
+            <div class="screen screen-over" id="screen-over" hidden>
+                <div class="sum-head">
+                    <h3 id="over-title" tabindex="-1">Game complete</h3>
+                    <span class="new-best" id="over-badge" hidden>Ready for completion credit</span>
+                </div>
+                <p class="sum-reason" id="over-reason"></p>
+                <div class="sum-grid" id="sum-grid"></div>
+
+                <h4 class="sum-sub">Items to Review</h4>
+                <div id="missed-wrap"></div>
+                <p class="sum-meta" id="sum-meta"></p>
+
+                <div class="sum-export">
+                    <h4 class="sum-sub">Game Summary</h4>
+                    <p>Add your name, then download your results as a PDF to submit in Canvas.</p>
+                    <div class="name-field">
+                        <label for="student-name">Your name</label>
+                        <input id="student-name" type="text" autocomplete="name" maxlength="80">
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="btn" id="btn-download">Download Summary (PDF)</button>
+                    </div>
+                    <p class="export-note" id="export-note" aria-live="polite"></p>
+                </div>
+
+                <div class="btn-row over-actions">
+                    <button type="button" class="btn btn-primary" id="btn-again">Play Again</button>
+                    <button type="button" class="btn" id="btn-settings">Change Settings</button>
+                </div>
+            </div>
+
+            <div class="sr-only" id="sr-live" aria-live="polite" aria-atomic="true"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="module-footer">
+        <p class="footer-text">© 2026 Central Piedmont Community College | Information Technology Division</p>
+    </footer>
+</div>
+
+<script id="oui-guard">
+/* =================================================================
+   OUI DETECTIVE: START-UP CHECK
+   If the game's script fails in this browser or viewer, say why on
+   the page. Without this, Play Game would stay switched off with no
+   explanation. The game removes the message as soon as it starts.
+   ================================================================= */
+window.addEventListener('error', function (e) {
+  var help = document.getElementById('start-help');
+  if (!help) return; // the game started and removed the message
+  if (help.className.indexOf('is-shown') !== -1) return; // keep the first error: it is the cause of any that follow
+  var why = e && e.message ? ' (' + String(e.message).slice(0, 140) + ')' : '';
+  help.textContent = 'The game could not start in this viewer' + why + '. Open this file in a current web browser, such as Chrome, Edge, Firefox, or Safari.';
+  help.className = 'link-note start-help is-shown';
+});
+</script>
+
+<script id="oui-core">
+/* =================================================================
+   OUI DETECTIVE: GAME LOGIC
+   Pure functions only. Nothing in this block touches the page.
+   ================================================================= */
+var OUICore = (function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     GAME SETTINGS: instructors can tune the game here.
+     Save the file and reload the page.
+     --------------------------------------------------------------- */
+  var SETTINGS = {
+    vendorListUrl: 'https://www.wireshark.org/assets/json/manuf.json', // Wireshark's vendor file, read each time the page opens
+    lookupToolUrl: 'https://www.wireshark.org/tools/oui-lookup.html',  // Wireshark's own lookup page, offered as a link
+    loadTimeoutSeconds: 10,       // wait this long for the vendor file, then use the built-in list
+    minimumListEntries: 1000,     // a vendor file with fewer entries than this is treated as broken
+    round1Addresses: 5,           // Round 1: addresses to solve; each of the three written formats appears at least once
+    missesBeforeHint: 2,          // misses on one item before a stronger hint appears
+    reflectionMinWords: 30,       // Round 3: shortest reflection
+    ownDevicesMax: 2              // Round 3: devices a student can enter (one is required)
+  };
+
+  /* ---------------------------------------------------------------
+     ADDRESS POOL
+     Every block below was checked against Wireshark's vendor list
+     dated November 18, 2026. The page checks them again each time it
+     opens and skips any block whose owner has changed. These same
+     blocks are the built-in list used when Wireshark's file cannot
+     be reached.
+
+     v(id, name shown to students, role, words the Wireshark name must
+       contain, [[Wireshark name, blocks]], note)
+     Roles say what kind of device uses each block: pc, printer, storage,
+     ap, camera, computer, gadget, or other. Round 1 shows the note for
+     computers and for Espressif, where the registered name is not the
+     brand on the box.
+     --------------------------------------------------------------- */
+  var POOL_CHECKED = '2026-11-18T21:49:01Z';
+  var VENDORS = [];
+  function v(id, label, role, match, blocks, note) {
+    var list = [];
+    blocks.forEach(function (b) {
+      b[1].split(' ').forEach(function (oui) { list.push({ oui: oui, name: b[0] }); });
+    });
+    VENDORS.push({ id: id, label: label, role: role, match: match, blocks: list, note: note || '' });
+  }
+  // Office equipment
+  v('dell', 'Dell', 'pc', ['dell'], [['Dell Inc.', '001422 f8bc12 b82a72 1866da d4bed9']]);
+  v('hp', 'HP', 'pc', ['hewlett', 'hp inc'], [['Hewlett Packard', '3cd92b 001e0b a0d3c1']]);
+  v('asus', 'ASUS', 'pc', ['asus'], [['ASUSTek COMPUTER INC.', '000c6e 000ea6 00112f']]);
+  v('brother', 'Brother', 'printer', ['brother'], [['Brother industries, LTD.', '001ba9 008077 30055c']]);
+  v('epson', 'Epson', 'printer', ['epson'], [['Seiko Epson Corporation', '000048 64eb8c 0026ab']]);
+  v('canon', 'Canon', 'printer', ['canon'], [['CANON INC.', '000085 001e8f']]);
+  v('lexmark', 'Lexmark', 'printer', ['lexmark'], [['LEXMARK INTERNATIONAL, INC.', '000400 002000 0021b7']]);
+  v('synology', 'Synology', 'storage', ['synology'], [['Synology Incorporated', '001132 9009d0']]);
+  v('qnap', 'QNAP', 'storage', ['qnap'], [['QNAP Systems, Inc.', '245ebe e843b6']]);
+  v('wd', 'Western Digital', 'storage', ['western digital'], [['WESTERN DIGITAL', '0090a9'], ['Western Digital Technologies, Inc.', '0014ee'], ['WESTERN DIGITAL CORPORATION', '0000c0']]);
+  v('ubiquiti', 'Ubiquiti', 'ap', ['ubiquiti'], [['Ubiquiti Inc', '24a43c fcecda 788a20 002722']]);
+  v('tplink', 'TP-Link', 'ap', ['tp-link', 'tplink'], [['TP-LINK TECHNOLOGIES CO.,LTD.', '14cc20 50c7bf 000aeb']]);
+  v('netgear', 'Netgear', 'ap', ['netgear'], [['NETGEAR', '00095b a040a0 00146c']]);
+  v('meraki', 'Cisco Meraki', 'ap', ['meraki'], [['Cisco Meraki', '00180a e0553d 00841e']]);
+  v('ruckus', 'Ruckus', 'ap', ['ruckus'], [['Ruckus Wireless', '001392 001d2e 001f41']]);
+  v('axis', 'Axis', 'camera', ['axis'], [['Axis Communications AB', '00408c accc8e b8a44f']]);
+  v('hikvision', 'Hikvision', 'camera', ['hikvision'], [['Hangzhou Hikvision Digital Technology Co.,Ltd.', '00bc99 040312']]);
+  v('arlo', 'Arlo', 'camera', ['arlo'], [['Arlo Technology', '486264 a41162 fc9c98']]);
+  // Computers and virtual machines
+  v('raspberry', 'Raspberry Pi', 'computer', ['raspberry pi'], [['Raspberry Pi Foundation', 'b827eb'], ['Raspberry Pi Trading Ltd', 'dca632 e45f01 d83add 28cdc1']],
+    'A Raspberry Pi is a credit-card-sized computer that can run almost any software.');
+  v('vmware', 'VMware', 'computer', ['vmware'], [['VMware, Inc.', '005056 000c29 000569']],
+    'VMware addresses belong to virtual machines: computers that run as software inside another computer.');
+  v('vbox', 'PCS Systemtechnik', 'computer', ['pcs systemtechnik'], [['PCS Systemtechnik GmbH', '080027']],
+    'This is the name that VirtualBox virtual machines report. A virtual machine is a computer that runs as software inside another computer.');
+  v('hyperv', 'Microsoft', 'computer', ['microsoft'], [['Microsoft Corporation', '00155d']],
+    'This Microsoft block is used by Hyper-V virtual machines: computers that run as software inside another computer.');
+  // Consumer devices
+  v('amazon', 'Amazon', 'gadget', ['amazon'], [['Amazon Technologies Inc.', '44650d fc65de 007147']],
+    'Most likely a consumer device such as a smart speaker, a streaming stick, or an e-reader.');
+  v('google', 'Google', 'gadget', ['google'], [['Google, Inc.', '3c5ab4 f4f5d8 7c2ebd']],
+    'Most likely a smart speaker, a streaming device, or a phone.');
+  v('nest', 'Nest Labs', 'gadget', ['nest labs'], [['Nest Labs Inc.', '18b430 641666']],
+    'Most likely a smart thermostat, smoke alarm, or camera.');
+  v('sonos', 'Sonos', 'gadget', ['sonos'], [['Sonos, Inc.', '000e58 b8e937 347e5c']],
+    'A wireless speaker.');
+  v('philips', 'Philips Lighting', 'gadget', ['philips lighting'], [['Philips Lighting BV', '001788 ecb5fa']],
+    'Smart lighting equipment, such as a bridge that controls smart bulbs.');
+  v('nintendo', 'Nintendo', 'gadget', ['nintendo'], [['Nintendo Co., Ltd.', '001f32 0009bf 001656']],
+    'A game console.');
+  v('sonyie', 'Sony Interactive Entertainment', 'gadget', ['sony interactive'], [['Sony Interactive Entertainment Inc.', '00041f 001315 0015c1']],
+    'A PlayStation game console.');
+  v('roku', 'Roku', 'gadget', ['roku'], [['Roku, Inc.', 'b0a737 dc3a5e 000d4b']],
+    'A TV streaming player or a smart TV.');
+  v('espressif', 'Espressif', 'gadget', ['espressif'], [['Espressif Inc.', '240ac4 30aea4']],
+    'Espressif makes a low-cost Wi-Fi chip found inside many smart plugs, bulbs, and hobby boards. The lookup names the chip maker, not the brand on the box.');
+  v('samsung', 'Samsung', 'gadget', ['samsung'], [['Samsung Electronics Co.,Ltd', '0000f0 0007ab 001247']],
+    'Most likely a phone, tablet, or smart TV.');
+  v('apple', 'Apple', 'gadget', ['apple'], [['Apple, Inc.', '001b63 f01898 000393']],
+    'An iPhone, iPad, Mac, or other Apple device.');
+  v('ring', 'Ring', 'gadget', ['ring llc'], [['Ring LLC', '187f88 242bd6 343ea4']],
+    'Most likely a video doorbell or a security camera.');
+  v('wyze', 'Wyze', 'gadget', ['wyze'], [['Wyze Labs Inc', '2caa8e 7c78b2 d03f27']],
+    'Most likely a low-cost smart camera or smart plug.');
+  v('irobot', 'iRobot', 'gadget', ['irobot'], [['iRobot Corporation', '501479 4cb9ea acf473']],
+    'A robot vacuum.');
+  v('tesla', 'Tesla', 'gadget', ['tesla'], [['Tesla,Inc.', '4cfcaa 98ed5c 0c298f']],
+    'Most likely a car, or a home battery or charger.');
+  v('vizio', 'Vizio', 'gadget', ['vizio'], [['Vizio, Inc', '00199d 006b9e']],
+    'A smart TV or sound bar.');
+  // Other common network adapter makers
+  v('cisco', 'Cisco', 'other', ['cisco systems'], [['Cisco Systems, Inc', '00000c 000142 000143']]);
+  v('intel', 'Intel', 'other', ['intel'], [['Intel Corporate', '001b21 0012f0 001302']]);
+  v('realtek', 'Realtek', 'other', ['realtek'], [['REALTEK SEMICONDUCTOR CORP.', '00e04c']]);
+
+  // Names that are too easy to mix up are never offered as choices for the same address
+  var CONFUSABLE = [['cisco', 'meraki']];
+
+  var ROUND_NAMES = ['Who Made This Device?', 'No Match', 'My Own Devices'];
+  var KIND_LABELS = { factory: 'Factory-assigned', 'private': 'Private', multicast: 'Multicast', broadcast: 'Broadcast' };
+  var MEANING_LABELS = { factory: 'Factory-assigned', 'private': 'Assigned by software', multicast: 'Group address' };
+
+  // Round 1: how each kind of device prints a MAC address
+  var SOURCES = {
+    unix: { style: 'colon-lower', caption: 'From a Mac or Linux computer (ifconfig)', before: 'ether ', after: '' },
+    windows: { style: 'hyphen', caption: 'From a Windows computer (ipconfig /all)', before: 'Physical Address. . . . . . . . . : ', after: '' },
+    cisco: { style: 'cisco', caption: 'From a Cisco switch (show mac address-table)', before: '  10    ', after: '    DYNAMIC     Gi1/0/' }
+  };
+
+  /* ---------- addresses ---------- */
+  function pairs(hex) { return hex.match(/.{1,2}/g) || []; }
+  function formatMac(hex, style) {
+    if (style === 'hyphen') return pairs(hex).join('-').toUpperCase();
+    if (style === 'cisco') return (hex.match(/.{1,4}/g) || []).join('.').toLowerCase();
+    if (style === 'colon-lower') return pairs(hex).join(':').toLowerCase();
+    return pairs(hex).join(':').toUpperCase();
+  }
+  // The first three bytes, written the same way as the full address
+  function formatOui(hex, style) {
+    var h = hex.slice(0, 6);
+    if (style === 'cisco') return (h.slice(0, 4) + '.' + h.slice(4)).toLowerCase();
+    return formatMac(h, style);
+  }
+  // The last three bytes, written the same way as the full address
+  function formatRest(hex, style) {
+    var h = hex.slice(6, 12);
+    if (style === 'cisco') return (h.slice(0, 2) + '.' + h.slice(2)).toLowerCase();
+    return formatMac(h, style);
+  }
+  function separators(style) {
+    if (style === 'cisco') return ['', '.', '', '.', ''];
+    var s = style === 'hyphen' ? '-' : ':';
+    return [s, s, s, s, s];
+  }
+  function byteText(hex, style) {
+    return pairs(hex).map(function (p) { return style === 'cisco' || style === 'colon-lower' ? p.toLowerCase() : p.toUpperCase(); });
+  }
+  // Wireshark writes a block as AA:BB:CC, AA:BB:CC:D0:00:00/28, or AA:BB:CC:DD:E0:00/36
+  function formatPrefix(p) {
+    var u = p.toUpperCase();
+    if (p.length === 7) return pairs(u + '00000').join(':') + '/28';
+    if (p.length === 9) return pairs(u + '000').join(':') + '/36';
+    return pairs(u).join(':');
+  }
+  function firstByte(hex) {
+    var n = parseInt(hex.slice(0, 2), 16);
+    return { hex: hex.slice(0, 2).toUpperCase(), value: n, second: hex.charAt(1).toUpperCase(), group: !!(n & 1), local: !!(n & 2) };
+  }
+  // factory, private (software-assigned), multicast (a group), or broadcast (everyone)
+  function addressKind(hex) {
+    if (hex.slice(0, 12) === 'ffffffffffff') return 'broadcast';
+    var f = firstByte(hex);
+    return f.group ? 'multicast' : f.local ? 'private' : 'factory';
+  }
+
+  /* ---------- bits (same rules as the Binary Byte Challenge) ---------- */
+  function placeValues(width) {
+    var out = [];
+    for (var i = width - 1; i >= 0; i--) out.push(Math.pow(2, i));
+    return out;
+  }
+  function toBits(value, width) {
+    return placeValues(width).map(function (p) { return (value & p) ? 1 : 0; });
+  }
+  function fromBits(bits) {
+    var pv = placeValues(bits.length), sum = 0;
+    for (var i = 0; i < bits.length; i++) if (bits[i]) sum += pv[i];
+    return sum;
+  }
+  function formatBits(bits) {
+    var s = bits.join('');
+    return s.length === 8 ? s.slice(0, 4) + ' ' + s.slice(4) : s;
+  }
+  function b2dTerms(bits) {
+    var pv = placeValues(bits.length), terms = [];
+    for (var i = 0; i < bits.length; i++) if (bits[i]) terms.push(pv[i]);
+    return terms;
+  }
+
+  /* ---------- the vendor list and lookups ---------- */
+  // json: { created_at, data: { "001422": "Dell Inc.", ... } }, the shape of Wireshark's vendor file
+  function buildIndex(json, minEntries) {
+    if (!json || typeof json !== 'object' || !json.data || typeof json.data !== 'object') {
+      throw new Error('The vendor file has an unexpected shape.');
+    }
+    var map = new Map(), parents = new Set(), keys = Object.keys(json.data);
+    for (var i = 0; i < keys.length; i++) {
+      var k = String(keys[i]).toLowerCase(), name = json.data[keys[i]];
+      if (!/^[0-9a-f]{6,9}$/.test(k) || typeof name !== 'string' || !name) continue;
+      map.set(k, name);
+      if (k.length > 6) parents.add(k.slice(0, 6));
+    }
+    if (map.size < (minEntries || 1)) throw new Error('The vendor file has too few entries.');
+    return { map: map, parents: parents, count: map.size, createdAt: typeof json.created_at === 'string' ? json.created_at : '', names: null };
+  }
+  // The built-in list: the address pool above, in the shape of Wireshark's file
+  function backupJson() {
+    var data = {};
+    VENDORS.forEach(function (vd) { vd.blocks.forEach(function (b) { data[b.oui] = b.name; }); });
+    return { created_at: POOL_CHECKED, data: data };
+  }
+  // What the student typed: an address, too few digits, or part of a company name
+  function parseQuery(raw) {
+    var s = String(raw == null ? '' : raw).trim();
+    if (!s) return { type: 'empty' };
+    var low = s.toLowerCase().replace(/^0x/, '');
+    var compact = low.replace(/[\s:.\-]/g, '');
+    if (compact && /^[0-9a-f]+$/.test(compact)) {
+      if (compact.length < 6) return { type: 'short', text: compact, plain: compact === low };
+      if (compact.length > 16) return { type: 'long' };
+      return { type: 'addr', hex: compact };
+    }
+    return { type: 'name', text: s };
+  }
+  // Blocks come in three sizes: 24 bits (6 hex digits), 28 bits (7), and 36 bits (9)
+  function lookupAddress(index, hex) {
+    var out = [], sizes = [6, 7, 9];
+    for (var i = 0; i < sizes.length; i++) {
+      if (hex.length < sizes[i]) continue;
+      var p = hex.slice(0, sizes[i]);
+      if (index.map.has(p)) out.push({ prefix: p, name: index.map.get(p) });
+    }
+    return { matches: out, split: index.parents.has(hex.slice(0, 6)) && out.length < 2 };
+  }
+  function searchName(index, text, limit) {
+    if (!index.names) {
+      index.names = [];
+      index.map.forEach(function (name, prefix) { index.names.push([prefix, name, name.toLowerCase()]); });
+      index.names.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+    }
+    var q = text.toLowerCase(), hits = [], total = 0;
+    for (var i = 0; i < index.names.length; i++) {
+      if (index.names[i][2].indexOf(q) === -1) continue;
+      total++;
+      if (hits.length < limit) hits.push({ prefix: index.names[i][0], name: index.names[i][1] });
+    }
+    return { matches: hits, total: total };
+  }
+  // One lookup, as the OUI Lookup box shows it
+  function lookup(index, raw, isBackup) {
+    var q = parseQuery(raw), s;
+    if (q.type === 'empty') return { type: 'empty' };
+    if (q.type === 'long') return { type: 'long' };
+    if (q.type === 'short') {
+      var res = { type: 'short' };
+      if (q.plain && q.text.length >= 3) { s = searchName(index, q.text, 8); if (s.total) res.names = s; }
+      return res;
+    }
+    if (q.type === 'name') {
+      if (q.text.length < 2) return { type: 'short' };
+      s = searchName(index, q.text, 8);
+      return { type: 'name', query: q.text, matches: s.matches, total: s.total };
+    }
+    var r = lookupAddress(index, q.hex), fb = firstByte(q.hex);
+    var out = { type: 'addr', hex: q.hex, matches: r.matches, split: r.split, unknown: false };
+    // The short built-in list cannot prove that a factory-style address has no owner
+    if (!r.matches.length && isBackup && !fb.group && !fb.local) out.unknown = true;
+    return out;
+  }
+  // The name to record for an address lookup: the most specific block, or no match
+  function lookupName(res) {
+    if (!res || res.type !== 'addr' || !res.matches.length) return '';
+    return res.matches[res.matches.length - 1].name;
+  }
+
+  /* ---------- random choices (repeatable from a seed) ---------- */
+  function makeRng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function roundRng(seed, round) { return makeRng(((seed >>> 0) * 31 + round * 7919) >>> 0); }
+  function pick(list, rng) { return list[Math.floor(rng() * list.length)]; }
+  function shuffle(list, rng) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1)), t = list[i];
+      list[i] = list[j];
+      list[j] = t;
+    }
+    return list;
+  }
+  function sample(list, n, rng) {
+    var copy = shuffle(list.slice(), rng), out = [];
+    for (var i = 0; i < n && copy.length; i++) out.push(copy[i % copy.length]);
+    return out;
+  }
+  function randHex(rng, n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += Math.floor(rng() * 16).toString(16);
+    return s;
+  }
+  function deviceHalf(rng) {
+    var h;
+    do { h = randHex(rng, 6); } while (h === '000000' || h === 'ffffff');
+    return h;
+  }
+  function hex2(n) { return ('0' + n.toString(16)).slice(-2); }
+  // A private address: the 2s bit of the first byte is on and the 1s bit is off
+  function privateAddress(rng, index) {
+    for (var t = 0; t < 40; t++) {
+      var first = ((0x22 + Math.floor(rng() * 0xDC)) & 0xFC) | 2;
+      var hex = hex2(first) + randHex(rng, 10);
+      if (!lookupAddress(index, hex).matches.length && !index.parents.has(hex.slice(0, 6))) return hex;
+    }
+    return 'da' + randHex(rng, 10);
+  }
+  function multicastAddress(rng, family) {
+    var f = family || (rng() < 0.5 ? 'IPv4' : 'IPv6');
+    if (f === 'IPv4') return { hex: '01005e' + hex2(Math.floor(rng() * 128)) + randHex(rng, 4), family: 'IPv4' };
+    return { hex: '3333' + randHex(rng, 8), family: 'IPv6' };
+  }
+
+  /* ---------- the address pool, checked against the list in use ---------- */
+  function usablePool(index) {
+    var vendors = [], skipped = [];
+    VENDORS.forEach(function (vd) {
+      var ok = [];
+      vd.blocks.forEach(function (b) {
+        var name = index.map.get(b.oui), low = name ? name.toLowerCase() : '';
+        var good = !!name && !index.parents.has(b.oui) && vd.match.some(function (m) { return low.indexOf(m) !== -1; });
+        if (good) ok.push({ oui: b.oui, name: name });
+        else skipped.push(vd.id + ' ' + b.oui);
+      });
+      if (ok.length) vendors.push({ id: vd.id, label: vd.label, role: vd.role, note: vd.note, blocks: ok });
+    });
+    return { vendors: vendors, skipped: skipped, index: index };
+  }
+  // Round 1 needs enough manufacturers for its addresses and their answer choices
+  function poolIsComplete(pool) { return pool.vendors.length >= 10; }
+  function confusable(a, b) {
+    return CONFUSABLE.some(function (g) { return g.indexOf(a) !== -1 && g.indexOf(b) !== -1; });
+  }
+
+  /* ---------- Round 1: Who Made This Device? ---------- */
+  function buildRound1(rng, pool) {
+    var n = SETTINGS.round1Addresses, items = [];
+    var order = ['unix', 'windows', 'cisco'].concat(shuffle(['unix', 'windows', 'cisco'], rng));
+    var vendors = sample(pool.vendors, n, rng);
+    for (var i = 0; i < n; i++) {
+      var key = order[i % order.length], src = SOURCES[key], vd = vendors[i], block = pick(vd.blocks, rng);
+      var hex = block.oui + deviceHalf(rng);
+      var others = shuffle(pool.vendors.filter(function (x) { return x.id !== vd.id && !confusable(x.id, vd.id); }), rng).slice(0, 3);
+      var options = shuffle([vd].concat(others).map(function (x) { return { id: x.id, label: x.label }; }), rng);
+      items.push({
+        hex: hex, source: key, style: src.style, caption: src.caption, before: src.before,
+        after: key === 'cisco' ? src.after + (1 + Math.floor(rng() * 24)) : src.after,
+        display: formatMac(hex, src.style), vendorId: vd.id, label: vd.label, name: block.name, options: options,
+        note: vd.role === 'computer' || vd.id === 'espressif' ? vd.note : ''   // worth explaining when the name is not the brand on the box
+      });
+    }
+    return { items: items };
+  }
+
+  /* ---------- Round 2: No Match ---------- */
+  function buildRound2(rng, pool) {
+    var blocks = [];
+    pool.vendors.forEach(function (vd) { vd.blocks.forEach(function (b) { blocks.push({ oui: b.oui, name: b.name, label: vd.label }); }); });
+    var big = blocks.filter(function (b) { return parseInt(b.oui.slice(0, 2), 16) >= 16; });
+    function factory(list) {
+      var b = pick(list.length ? list : blocks, rng);
+      return { kind: 'factory', hex: b.oui + deviceHalf(rng), name: b.name, label: b.label, family: '' };
+    }
+    function priv() { return { kind: 'private', hex: privateAddress(rng, pool.index), name: '', label: '', family: '' }; }
+    function multi(family) { var m = multicastAddress(rng, family); return { kind: 'multicast', hex: m.hex, name: '', label: '', family: m.family }; }
+    // Part 1: turn the first byte into binary and read its two special bits
+    var decode = [priv(), factory(big), multi('IPv4')];
+    decode.forEach(function (it) {
+      var f = firstByte(it.hex);
+      it.display = formatMac(it.hex, 'colon');
+      it.byteHex = f.hex;
+      it.target = f.value;
+      it.answerBits = toBits(f.value, 8);
+    });
+    // Part 2: sort by the second hex digit
+    var sort = shuffle([factory(blocks), factory(blocks), priv(), priv(), multi(''), { kind: 'broadcast', hex: 'ffffffffffff', name: '', label: '', family: '' }], rng);
+    sort.forEach(function (it) {
+      it.style = rng() < 0.5 ? 'colon' : 'hyphen';
+      it.display = formatMac(it.hex, it.style);
+      it.second = firstByte(it.hex).second;
+    });
+    return { decode: decode, sort: sort };
+  }
+  function explainDecode(it) {
+    if (it.kind === 'private') {
+      return 'The 2s bit is on, so software assigned this address and no manufacturer is listed for it. Phones, tablets, and laptops often use a private address like this on Wi-Fi, and some virtual machines get one too. Network texts call it a locally administered address, and they call the 2s bit the U/L bit (universal or local).';
+    }
+    if (it.kind === 'multicast') {
+      return 'The 1s bit is on, so this address is for a group of devices and no manufacturer is listed for it. Addresses that start with 01:00:5E carry IPv4 multicast traffic. Network texts call the 1s bit the I/G bit (individual or group).';
+    }
+    return 'Both special bits are off, so a factory assigned this address and the lookup can name the manufacturer: ' + it.name + '. Network texts call this a universally administered address, or a burned-in address.';
+  }
+  function explainSort(it) {
+    if (it.kind === 'broadcast') {
+      return 'All 48 bits are on. Every device on the local network accepts a frame sent to this address, so it belongs to no manufacturer.';
+    }
+    if (it.kind === 'multicast') {
+      return 'The second hex digit is ' + it.second + ', which is odd, so the 1s bit is on. This address is for a group of devices. Addresses that start with ' +
+        (it.family === 'IPv6' ? '33:33 carry IPv6' : '01:00:5E carry IPv4') + ' multicast traffic.';
+    }
+    if (it.kind === 'private') {
+      return 'The second hex digit is ' + it.second + ', so the 2s bit is on. Software assigned this address, so no manufacturer is listed. A phone that uses a private Wi-Fi address looks like this.';
+    }
+    return 'The second hex digit is ' + it.second + ', so both special bits are off. A factory assigned this address, and the lookup names ' + it.name + '.';
+  }
+
+  /* ---------- Round 3: My Own Devices ---------- */
+  // Keeps only the first three bytes, so a full address never stays on the page
+  function sanitizeOui(raw) {
+    var hex = String(raw == null ? '' : raw).toLowerCase().replace(/^\s*0x/, '').replace(/[^0-9a-f]/g, '');
+    return { hex: hex.slice(0, 6), valid: hex.length >= 6, trimmed: hex.length > 6 };
+  }
+  // match, private (software-assigned), group (cannot be a device's own address), none, or unknown (not in the built-in list)
+  function ownDeviceResult(index, hex6, isBackup) {
+    var res = lookup(index, hex6, isBackup), f = firstByte(hex6);
+    if (res.matches.length) return { kind: 'match', name: lookupName(res), second: f.second };
+    if (f.group) return { kind: 'group', name: '', second: f.second };
+    if (f.local) return { kind: 'private', name: '', second: f.second };
+    return { kind: res.unknown ? 'unknown' : 'none', name: '', second: f.second };
+  }
+  function wordCount(s) { return (String(s == null ? '' : s).trim().match(/\S+/g) || []).length; }
+
+  /* ---------- link settings ----------
+     ?play=practice&round=3  or  #practice-round3   opens the setup screen on that choice
+     ?list=backup            or  #backup            uses the built-in list and makes no outside request
+     ?seed=1234                                     gives every student who uses the link the same addresses */
+  function parseLink(search, hash) {
+    var out = {};
+    function apply(key, val) {
+      if (key === 'play' && (val === 'full' || val === 'practice')) out.play = val;
+      else if (key === 'round' && /^[123]$/.test(val)) out.round = Number(val);
+      else if (key === 'list' && (val === 'backup' || val === 'live')) out.list = val;
+      else if (key === 'seed' && /^\d{1,9}$/.test(val)) out.seed = Number(val);
+    }
+    String(search || '').replace(/^\?/, '').split('&').forEach(function (pair) {
+      if (!pair) return;
+      var bits = pair.split('='), key, val;
+      try {
+        key = decodeURIComponent(bits[0] || '').toLowerCase().trim();
+        val = decodeURIComponent((bits[1] || '').replace(/\+/g, ' ')).toLowerCase().trim();
+      } catch (e) { return; }
+      apply(key, val);
+    });
+    String(hash || '').replace(/^#/, '').toLowerCase().split('-').forEach(function (t) {
+      var m = /^round([123])$/.exec(t);
+      if (t === 'full' || t === 'practice') out.play = t;
+      else if (m) out.round = Number(m[1]);
+      else if (t === 'backup') out.list = 'backup';
+    });
+    if (out.round && !out.play) out.play = 'practice';
+    return out;
+  }
+
+  /* ---------- results ---------- */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function listDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    if (!m || !MONTHS[Number(m[2]) - 1]) return 'an unknown date';
+    return MONTHS[Number(m[2]) - 1] + ' ' + Number(m[3]) + ', ' + m[1];
+  }
+  function withCommas(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function listLine(list) {
+    if (list.backup) return 'Built-in list, copied from the Wireshark vendor list dated ' + listDate(list.createdAt);
+    return 'Wireshark vendor list dated ' + listDate(list.createdAt) + ' (' + withCommas(list.count) + ' entries)';
+  }
+  function accuracyText(firstTry, checks) { return checks ? Math.round((firstTry / checks) * 100) + '%' : 'None'; }
+  function activeText(ms) {
+    var min = Math.round(ms / 60000);
+    if (ms < 60000) return 'Under 1 minute';
+    return min + (min === 1 ? ' minute' : ' minutes');
+  }
+  // rec: { mode, practiceRound, date, list, rounds: {1..3: {done, checks, firstTry, misses}}, missed, bestStreak,
+  //        activeMs, devices: [{type, oui, result, expected}], reflection }
+  function buildSummary(rec) {
+    var rounds = [1, 2, 3].map(function (n) {
+      var r = rec.rounds[n] || {};
+      return { n: n, name: ROUND_NAMES[n - 1], done: !!r.done, checks: r.checks || 0, firstTry: r.firstTry || 0, misses: r.misses || 0 };
+    });
+    var doneCount = 0, checks = 0, firstTry = 0, misses = 0;
+    rounds.forEach(function (r) { if (r.done) doneCount++; checks += r.checks; firstTry += r.firstTry; misses += r.misses; });
+    var full = rec.mode === 'full', complete = full && doneCount === rounds.length, pr = rounds[(rec.practiceRound || 1) - 1] || rounds[0];
+    var status, completion, finished;
+    if (complete) { status = 'Complete: all three rounds finished'; completion = 'Complete'; finished = '3 of 3'; }
+    else if (full) { status = 'Incomplete: ' + doneCount + ' of 3 rounds finished'; completion = 'Incomplete'; finished = doneCount + ' of 3'; }
+    else {
+      status = 'Practice only: Round ' + pr.n + (pr.done ? ' finished' : ' not finished') + '. No completion credit.';
+      completion = 'Practice only';
+      finished = pr.done ? 'Round ' + pr.n : 'None';
+    }
+    return {
+      title: 'OUI Detective: Game Summary',
+      mode: full ? 'Full game' : 'Practice: Round ' + pr.n,
+      date: rec.date, status: status, complete: complete, completion: completion, finished: finished, full: full,
+      accuracy: accuracyText(firstTry, checks), firstTryText: checks ? firstTry + ' of ' + checks : 'None',
+      misses: misses, bestStreak: rec.bestStreak || 0, active: activeText(rec.activeMs || 0),
+      list: listLine(rec.list), rounds: rounds, missed: rec.missed || [],
+      devices: rec.devices || [], reflection: rec.reflection || ''
+    };
+  }
+  function statPairs(s) {
+    return [
+      ['Completion', s.completion],
+      ['Rounds finished', s.finished],
+      ['First-try accuracy', s.accuracy],
+      ['First-try answers', s.firstTryText],
+      ['Misses', String(s.misses)],
+      ['Best streak', String(s.bestStreak)],
+      ['Active time', s.active]
+    ];
+  }
+  // Everything the PDF prints, in order. Empty table cells are written as None.
+  function pdfData(s, name, footer) {
+    var none = function (n) { return n ? String(n) : 'None'; };
+    var shown = s.full ? s.rounds : s.rounds.filter(function (r) { return s.mode === 'Practice: Round ' + r.n; });
+    var sections = [
+      { type: 'pairs', title: 'Results', rows: statPairs(s) },
+      {
+        type: 'table', title: 'Rounds',
+        columns: [{ label: 'Round', w: 196 }, { label: 'Finished', w: 68 }, { label: 'Answers', w: 72 }, { label: 'First try', w: 72 }, { label: 'Misses', w: 60 }],
+        rows: shown.map(function (r) { return ['Round ' + r.n + ': ' + r.name, r.done ? 'Yes' : 'No', none(r.checks), r.checks ? String(r.firstTry) : 'None', none(r.misses)]; })
+      },
+      {
+        type: 'table', title: 'Items to review',
+        columns: [{ label: 'Item', w: 212 }, { label: 'Round', w: 56 }, { label: 'Correct answer', w: 160 }, { label: 'Misses', w: 52 }],
+        rows: s.missed.map(function (m) { return [m.item, String(m.round), m.answer, String(m.misses)]; }),
+        emptyText: s.firstTryText === 'None' ? 'No graded answers in this game.' : 'No misses. Every answer was right on the first try.'
+      }
+    ];
+    if (s.devices.length) {
+      sections.push({
+        type: 'table', title: 'Round 3: my own devices',
+        columns: [{ label: 'Device', w: 132 }, { label: 'First 3 bytes', w: 84 }, { label: 'Lookup result', w: 164 }, { label: 'As expected?', w: 108 }],
+        rows: s.devices.map(function (d) { return [d.type, d.oui, d.result, d.expected]; })
+      });
+    }
+    if (s.reflection) sections.push({ type: 'text', title: 'Round 3: reflection', paragraphs: [{ label: '', text: s.reflection }] });
+    return {
+      org: 'Central Piedmont Community College · Information Technology',
+      title: s.title,
+      footer: footer || 'Central Piedmont Community College',
+      info: [['Name', name || '______________________________'], ['Date', s.date], ['Mode', s.mode], ['Result', s.status]],
+      sections: sections
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     GAME SUMMARY PDF
+     A small PDF writer, so the page needs no outside library. It uses
+     Helvetica, a font every PDF reader has built in. That font covers
+     Western European letters; other letters lose their accent marks
+     (Nguyễn prints as Nguyen) and anything else prints as ?.
+     --------------------------------------------------------------- */
+  var HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,
+    278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,
+    667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,
+    333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var HELV_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,
+    556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,
+    722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,
+    611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+  var WIN_ANSI_EXTRA = { 8364: 128, 8218: 130, 402: 131, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 710: 136, 8240: 137,
+    352: 138, 8249: 139, 338: 140, 381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151,
+    732: 152, 8482: 153, 353: 154, 8250: 155, 339: 156, 382: 158, 376: 159 };
+  var PDF_COLOR = { ink: '0 0 0', white: '1 1 1', charcoal: '0.290 0.290 0.290', gold: '0.722 0.588 0.180', rule: '0.851 0.827 0.769' };
+
+  function winAnsiChar(ch) {
+    var c = ch.codePointAt(0);
+    if (c >= 32 && c <= 126) return ch;
+    if (c >= 160 && c <= 255) return String.fromCharCode(c);
+    if (WIN_ANSI_EXTRA[c]) return String.fromCharCode(WIN_ANSI_EXTRA[c]);
+    if (c >= 0x300 && c <= 0x36f) return '';
+    var base = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    if (base && base !== ch) return Array.from(base).map(winAnsiChar).join('');
+    return '?';
+  }
+  // Converts text to the single-byte WinAnsi code page the built-in fonts use
+  function winAnsi(str) {
+    var s = String(str == null ? '' : str).normalize('NFC')
+      .replace(/\s*→\s*/g, ' to ').replace(/−/g, '-').replace(/[   \t\r\n]/g, ' ');
+    return Array.from(s).map(winAnsiChar).join('');
+  }
+  function pdfWidth(enc, size, bold) {
+    var t = bold ? HELV_BOLD : HELV, w = 0;
+    for (var i = 0; i < enc.length; i++) {
+      var c = enc.charCodeAt(i);
+      w += (c >= 32 && c <= 126) ? t[c - 32] : 556;
+    }
+    return w * size / 1000;
+  }
+  function pdfString(enc) {
+    var out = '(';
+    for (var i = 0; i < enc.length; i++) {
+      var c = enc.charCodeAt(i);
+      if (c === 40 || c === 41 || c === 92) out += '\\' + enc.charAt(i);
+      else if (c < 32 || c > 126) out += '\\' + ('00' + c.toString(8)).slice(-3);
+      else out += enc.charAt(i);
+    }
+    return out + ')';
+  }
+  function pdfNum(n) { return String(Math.round(n * 100) / 100); }
+
+  // d comes from pdfData(). Returns the PDF file as bytes (US Letter).
+  function summaryPdf(d) {
+    var W = 612, H = 792, M = 54, BOTTOM = 72, ROW = 20;
+    var K = PDF_COLOR, pages = [], ops = null, y = 0;
+    function fitEnc(e, maxW, size, bold) {
+      if (pdfWidth(e, size, bold) <= maxW) return e;
+      while (e.length > 1 && pdfWidth(e + '...', size, bold) > maxW) e = e.slice(0, -1);
+      return e + '...';
+    }
+    function fit(s, maxW, size, bold) { return fitEnc(winAnsi(s), maxW, size, bold); }
+    function wrap(s, maxW, size, bold) {
+      var words = winAnsi(s).split(' '), lines = [], line = '';
+      for (var i = 0; i < words.length; i++) {
+        if (!words[i]) continue;
+        var t = line ? line + ' ' + words[i] : words[i];
+        if (!line || pdfWidth(t, size, bold) <= maxW) line = t;
+        else { lines.push(line); line = words[i]; }
+      }
+      lines.push(line);
+      return lines.map(function (ln) { return fitEnc(ln, maxW, size, bold); });
+    }
+    function text(e, x, yy, size, bold, color) {
+      ops.push('BT ' + (color || K.ink) + ' rg /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf 1 0 0 1 ' + pdfNum(x) + ' ' + pdfNum(yy) + ' Tm ' + pdfString(e) + ' Tj ET');
+    }
+    function rect(x, yy, w, h, color) { ops.push(color + ' rg ' + pdfNum(x) + ' ' + pdfNum(yy) + ' ' + pdfNum(w) + ' ' + pdfNum(h) + ' re f'); }
+    function rule(yy) { ops.push(K.rule + ' RG 0.75 w ' + M + ' ' + pdfNum(yy) + ' m ' + (W - M) + ' ' + pdfNum(yy) + ' l S'); }
+    function newPage() {
+      ops = [];
+      pages.push(ops);
+      if (pages.length === 1) {
+        rect(0, H - 96, W, 96, K.gold);
+        text(fit(String(d.org).toUpperCase(), W - 2 * M, 9, true), M, H - 36, 9, true);
+        text(fit(d.title, W - 2 * M, 20, true), M, H - 66, 20, true);
+        y = H - 96 - 26;
+      } else {
+        rect(0, H - 36, W, 36, K.gold);
+        text(fit(d.title + ' (continued)', W - 2 * M, 11, true), M, H - 23, 11, true);
+        y = H - 36 - 24;
+      }
+    }
+    function room(h, onBreak) { if (y - h < BOTTOM) { newPage(); if (onBreak) onBreak(); } }
+    // keep: space the heading needs below it, so a heading never sits alone at the bottom of a page
+    function heading(s, keep) {
+      room(34 + (keep || 0));
+      rect(M, y - 17, 4, 17, K.gold);
+      text(fit(s, W - 2 * M - 12, 13, true), M + 12, y - 13, 13, true);
+      y -= 28;
+    }
+    function para(s, size, bold) {
+      wrap(s, W - 2 * M, size, bold).forEach(function (ln) {
+        room(size + 5);
+        text(ln, M, y - size - 1, size, bold);
+        y -= size + 5;
+      });
+    }
+    function pairRows(rows) {
+      rule(y);
+      rows.forEach(function (pair) {
+        room(ROW);
+        text(fit(pair[0], 292, 10.5, true), M + 8, y - 14, 10.5, true);
+        text(fit(pair[1], W - M - (M + 310) - 8, 10.5, false), M + 310, y - 14, 10.5, false);
+        y -= ROW;
+        rule(y);
+      });
+    }
+    function table(title, cols, rows) {
+      var X = [], x = M + 8;
+      cols.forEach(function (c) { X.push(x); x += c.w; });
+      var head = function () {
+        rect(M, y - ROW, W - 2 * M, ROW, K.charcoal);
+        cols.forEach(function (c, i) { text(fit(c.label, c.w - 8, 10.5, true), X[i], y - 14, 10.5, true, K.white); });
+        y -= ROW;
+      };
+      head();
+      rows.forEach(function (r) {
+        room(ROW, function () { heading(title + ' (continued)', ROW * 2); head(); });
+        r.forEach(function (val, i) { text(fit(val, cols[i].w - 8, 10.5, false), X[i], y - 14, 10.5, false); });
+        y -= ROW;
+        rule(y);
+      });
+    }
+
+    newPage();
+    d.info.forEach(function (pair) {
+      var label = winAnsi(pair[0] + ': '), lw = pdfWidth(label, 11, true);
+      wrap(pair[1], W - 2 * M - lw, 11, false).forEach(function (ln, i) {
+        room(16);
+        if (i === 0) text(label, M, y - 12, 11, true);
+        text(ln, M + lw, y - 12, 11, false);
+        y -= 16;
+      });
+    });
+    d.sections.forEach(function (s, n) {
+      y -= n === 0 ? 10 : 18;
+      if (s.type === 'pairs') { heading(s.title, ROW * 2); pairRows(s.rows); }
+      else if (s.type === 'table') {
+        heading(s.title, ROW * 2);
+        if (s.rows.length) table(s.title, s.columns, s.rows);
+        else para(s.emptyText || 'None', 11, false);
+      } else {
+        heading(s.title, 40);
+        s.paragraphs.forEach(function (p, i) {
+          if (i) y -= 6;
+          if (p.label) para(p.label + ':', 10.5, true);
+          para(p.text || 'None', 11, false);
+        });
+      }
+    });
+    var total = pages.length;
+    pages.forEach(function (p, i) {
+      ops = p;
+      rect(0, 0, W, 40, K.charcoal);
+      rect(0, 40, W, 3, K.gold);
+      var pageLabel = winAnsi('Page ' + (i + 1) + ' of ' + total);
+      text(fit(d.footer, W - 2 * M - 90, 8.5, false), M, 16, 8.5, false, K.white);
+      text(pageLabel, W - M - pdfWidth(pageLabel, 8.5, false), 16, 8.5, false, K.white);
+    });
+
+    var objs = [];
+    objs[1] = '<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>';
+    objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    objs[5] = '<< /Title ' + pdfString(winAnsi(d.title)) + ' /Creator (OUI Detective) /Producer (OUI Detective) >>';
+    var kids = [];
+    pages.forEach(function (p, i) {
+      var pageObj = 6 + i * 2, contentObj = pageObj + 1, stream = p.join('\n');
+      objs[pageObj] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentObj + ' 0 R >>';
+      objs[contentObj] = '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream';
+      kids.push(pageObj + ' 0 R');
+    });
+    objs[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pages.length + ' >>';
+    var out = '%PDF-1.4\n%âãÏÓ\n', offsets = [], k;
+    for (k = 1; k < objs.length; k++) { offsets[k] = out.length; out += k + ' 0 obj\n' + objs[k] + '\nendobj\n'; }
+    var xref = out.length;
+    out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+    for (k = 1; k < objs.length; k++) out += ('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n';
+    out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R /Info 5 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    var bytes = new Uint8Array(out.length);
+    for (k = 0; k < out.length; k++) bytes[k] = out.charCodeAt(k) & 255;
+    return bytes;
+  }
+
+  return {
+    SETTINGS: SETTINGS, VENDORS: VENDORS, ROUND_NAMES: ROUND_NAMES, KIND_LABELS: KIND_LABELS,
+    MEANING_LABELS: MEANING_LABELS, POOL_CHECKED: POOL_CHECKED,
+    pairs: pairs, formatMac: formatMac, formatOui: formatOui, formatRest: formatRest, separators: separators, byteText: byteText,
+    formatPrefix: formatPrefix, firstByte: firstByte, addressKind: addressKind,
+    placeValues: placeValues, toBits: toBits, fromBits: fromBits, formatBits: formatBits, b2dTerms: b2dTerms,
+    buildIndex: buildIndex, backupJson: backupJson, parseQuery: parseQuery, lookupAddress: lookupAddress, searchName: searchName,
+    lookup: lookup, lookupName: lookupName,
+    makeRng: makeRng, roundRng: roundRng, privateAddress: privateAddress, multicastAddress: multicastAddress,
+    usablePool: usablePool, poolIsComplete: poolIsComplete,
+    buildRound1: buildRound1, buildRound2: buildRound2, explainDecode: explainDecode, explainSort: explainSort,
+    sanitizeOui: sanitizeOui, ownDeviceResult: ownDeviceResult, wordCount: wordCount,
+    parseLink: parseLink, listDate: listDate, listLine: listLine, accuracyText: accuracyText, activeText: activeText,
+    buildSummary: buildSummary, statPairs: statPairs, pdfData: pdfData,
+    summaryPdf: summaryPdf, winAnsi: winAnsi, pdfWidth: pdfWidth
+  };
+})();
+</script>
+
+<script>
+/* =================================================================
+   OUI DETECTIVE: PAGE AND GAME INTERFACE
+   ================================================================= */
+(() => {
+  'use strict';
+  const C = window.OUICore;
+  const S = C.SETTINGS;
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    shell: $('game'), badge: $('mode-badge'), info: $('game-info'),
+    setup: $('screen-setup'), form: $('setup-form'), bestLine: $('best-line'), linkNote: $('link-note'),
+    resume: $('resume-note'), resumeText: $('resume-text'), resumeGo: $('btn-resume'), resumeDrop: $('btn-discard'),
+    roundGroup: $('round-group'), listStatus: $('list-status'), playBtn: $('btn-play'),
+    play: $('screen-play'),
+    hudRound: $('hud-round'), hudAcc: $('hud-acc'), hudMisses: $('hud-misses'), hudStreak: $('hud-streak'), end: $('btn-end'),
+    progText: $('prog-text'), progBar: $('prog-bar'), progFill: $('prog-fill'),
+    head: $('round-head'), stage: $('stage'),
+    lookIn: $('lookup-input'), lookClear: $('lookup-clear'), lookOut: $('lookup-result'),
+    over: $('screen-over'), overTitle: $('over-title'), overBadge: $('over-badge'), overReason: $('over-reason'),
+    sumGrid: $('sum-grid'), missed: $('missed-wrap'), sumMeta: $('sum-meta'),
+    name: $('student-name'), download: $('btn-download'), exportNote: $('export-note'), again: $('btn-again'), settings: $('btn-settings'),
+    sr: $('sr-live')
+  };
+
+  const TOOL_LINK = '<a href="' + S.lookupToolUrl + '" target="_blank" rel="noopener noreferrer">Wireshark OUI Lookup Tool<span class="sr-only"> (opens in a new tab)</span></a>';
+  const HEADS = {
+    1: 'A MAC address is 12 hex digits in 6 pairs, and each pair is one byte. The first three bytes are the OUI of the manufacturer. The last three bytes identify the individual interface. Find the OUI in each address, look it up, and name the manufacturer.',
+    2: 'Some addresses have no manufacturer to find. The first byte of every MAC address carries two special bits: the bit in the 2s place and the bit in the 1s place. If the 2s bit is on, software assigned the address. If the 1s bit is on, the address is for a group of devices, not one device.',
+    3: 'Now use the lookup on equipment you own. Enter only the first three bytes of each address. That is all a lookup needs, and the rest of your address stays private.'
+  };
+  const NEXT_UP = {
+    2: 'Next up: Round 2, No Match. You find out why some addresses have no manufacturer.',
+    3: 'Next up: Round 3, My Own Devices. You look up equipment you own and write a short reflection.'
+  };
+  const DEVICE_TYPES = ['Windows computer', 'Mac', 'Chromebook', 'Linux computer', 'iPhone or iPad', 'Android phone or tablet', 'Game console', 'Smart TV or streaming device', 'Printer', 'Other'];
+  const EXPECTED = [
+    ['Yes', 'Yes, it names the brand on my device'],
+    ['No, a different company', 'No, it names a different company'],
+    ['No match found', 'It found no match'],
+    ['Not sure', 'I am not sure']
+  ];
+  const MEANINGS = [
+    { value: 'factory', text: 'A factory assigned this address, so the lookup can name the manufacturer' },
+    { value: 'private', text: 'Software assigned this address, so there is no manufacturer to find' },
+    { value: 'multicast', text: 'This address is for a group of devices, so there is no manufacturer to find' }
+  ];
+  const KINDS = [
+    { value: 'factory', text: 'Factory-assigned (the lookup can name the manufacturer)' },
+    { value: 'private', text: 'Private (software assigned it)' },
+    { value: 'multicast', text: 'Multicast (a group of devices)' },
+    { value: 'broadcast', text: 'Broadcast (every device on the local network)' }
+  ];
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (n) => Number(n).toLocaleString('en-US');
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reveal = (el) => { if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); };
+  // Moves keyboard focus and makes sure the control is on the screen, clear of the lookup box
+  const focusOn = (el) => { if (el) { el.focus({ preventScroll: true }); reveal(el); } };
+  // A table wider than its box scrolls sideways. This lets keyboard users reach such a box and scroll it.
+  function markScrollers() {
+    document.querySelectorAll('.table-container').forEach((box) => {
+      if (box.scrollWidth > box.clientWidth + 1) {
+        box.tabIndex = 0;
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', 'Table. Scroll sideways to see all of it.');
+      } else {
+        box.removeAttribute('tabindex');
+        box.removeAttribute('role');
+        box.removeAttribute('aria-label');
+      }
+    });
+  }
+
+  // Saved progress and the best accuracy live only in this browser. Storage can be missing, so every call is guarded.
+  const store = {
+    get(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* storage blocked */ } },
+    remove(key) { try { window.localStorage.removeItem(key); } catch (e) { /* storage blocked */ } }
+  };
+  // Saved games use version 3 keys: they hold three rounds, so saves from earlier versions are not read.
+  // The best score keeps its version 2 key: Round 3 has no graded answers, so the score still counts
+  // the same answers as the two-round game did.
+  const SAVE_KEY = 'oui-detective-save-v3';
+  const BEST_KEY = 'oui-detective-best-v2';
+
+  const state = {
+    screen: 'setup', mode: 'full', practiceRound: 1, seed: 0, round: 0, R: null,
+    stats: null, missed: [], streak: 0, bestStreak: 0,
+    devices: [], reflection: '',
+    activeMs: 0, looked: new Set(), timers: [], summary: null
+  };
+  const data = { ready: false, index: null, backup: false, reason: '' };
+  let pool = null;
+  let link = C.parseLink(location.search, location.hash);
+
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); state.timers.push(t); return t; };
+  const clearTimers = () => { state.timers.forEach(clearTimeout); state.timers = []; };
+
+  /* ---------- messages ---------- */
+  let srTimer = 0;
+  function announce(msg) {
+    clearTimeout(srTimer);
+    els.sr.textContent = '';
+    srTimer = setTimeout(() => { els.sr.textContent = msg; }, 60);
+  }
+  // Shows a message inside the current step and reads it to screen readers
+  function tell(id, msg, type) {
+    const el = $(id);
+    if (el) {
+      el.textContent = msg;
+      el.className = 'feedback' + (type ? ' is-' + type : '');
+    }
+    if (msg) announce(msg);
+  }
+
+  /* ---------- the vendor list ---------- */
+  function listStatus() {
+    const el = els.listStatus;
+    el.className = 'list-status';
+    if (!data.ready) { el.hidden = false; el.textContent = 'Getting the game ready. This can take up to ' + S.loadTimeoutSeconds + ' seconds.'; return; }
+    // Once the game is ready, the status is hidden: students do not see which list the lookup uses. The details stay
+    // in the hidden element for troubleshooting (a browser's Inspect tool shows them), and the PDF still names the list.
+    el.hidden = true;
+    const date = esc(C.listDate(data.index.createdAt));
+    if (!data.backup) {
+      el.classList.add('is-live');
+      el.innerHTML = '<strong>Ready</strong>The lookup is reading the Wireshark vendor list dated ' + date + ' (' + esc(fmt(data.index.count)) + ' entries).';
+      return;
+    }
+    el.classList.add('is-backup');
+    const why = data.reason === 'link' ? 'This link turns on the built-in list.'
+      : data.reason === 'changed' ? 'The Wireshark vendor list has changed too much for this game, so the game is using its built-in list.'
+      : inViewer() ? 'This Claude preview cannot reach outside sites, so the game is using its built-in list. On a course site it reads the Wireshark vendor list.'
+      : 'The Wireshark vendor list could not be reached from here, so the game is using its built-in list.';
+    el.innerHTML = '<strong>Ready, with the built-in list</strong>' + esc(why) + ' It was copied from the Wireshark list dated ' + date + ', and every round still works.';
+  }
+  function useIndex(index, isBackup, reason) {
+    const p = C.usablePool(index);
+    if (!isBackup && !C.poolIsComplete(p)) { useIndex(C.buildIndex(C.backupJson(), 1), true, 'changed'); return; }
+    pool = p;
+    data.index = index;
+    data.backup = isBackup;
+    data.reason = reason || '';
+    data.ready = true;
+    if (p.skipped.length && window.console) console.info('[OUI Detective] Blocks skipped because the vendor list changed: ' + p.skipped.join(', '));
+    listStatus();
+    // Students never see which list the lookup uses. Instructors can check it in the browser console (F12, Console tab).
+    if (window.console) console.info('[OUI Detective] Lookup list: ' + C.listLine({ backup: isBackup, createdAt: index.createdAt, count: index.count }) + '.');
+    els.playBtn.disabled = false;
+    updateSetup();
+  }
+  // Reads Wireshark's vendor file. If it cannot be read, the built-in list takes over.
+  async function loadList() {
+    data.ready = false;
+    els.playBtn.disabled = true;
+    listStatus();
+    if (link.list === 'backup') { useIndex(C.buildIndex(C.backupJson(), 1), true, 'link'); return; }
+    let timer = 0;
+    try {
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      if (ctl) timer = setTimeout(() => ctl.abort(), S.loadTimeoutSeconds * 1000);
+      const r = await fetch(S.vendorListUrl, { signal: ctl ? ctl.signal : undefined, credentials: 'omit' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const json = await r.json();
+      clearTimeout(timer);
+      useIndex(C.buildIndex(json, S.minimumListEntries), false, '');
+    } catch (e) {
+      clearTimeout(timer);
+      useIndex(C.buildIndex(C.backupJson(), 1), true, 'unreachable');
+    }
+  }
+
+  /* ---------- the OUI Lookup box ---------- */
+  function lineHTML(m) {
+    return '<span class="lr-line"><span class="lr-prefix">' + esc(C.formatPrefix(m.prefix)) + '</span> <span class="lr-name">' + esc(m.name) + '</span></span>';
+  }
+  function namesHTML(s) {
+    return s.matches.map(lineHTML).join('') + (s.total > s.matches.length ? '<span class="lr-note">and ' + esc(fmt(s.total - s.matches.length)) + ' more</span>' : '');
+  }
+  function lookupHTML(res) {
+    const tooShort = 'Type at least the first three bytes (six hex digits), or part of a company name.';
+    if (res.type === 'empty') return '<span class="lr-hint">Results appear here.</span>';
+    if (res.type === 'long') return 'That is too long for a MAC address. A MAC address has 12 hex digits.';
+    if (res.type === 'short') return esc(tooShort) + (res.names ? '<span class="lr-note">Company names that contain those letters:</span>' + namesHTML(res.names) : '');
+    if (res.type === 'name') {
+      if (!res.total) return 'No company name in the list contains “' + esc(res.query) + '”.';
+      return namesHTML(res);
+    }
+    if (res.matches.length) {
+      return res.matches.map(lineHTML).join('')
+        + (res.split ? '<span class="lr-note">This block is divided into smaller blocks. Type the full address to see which company has that part.</span>' : '');
+    }
+    // Worded so it does not say which vendor list the game loaded (students are not shown that)
+    if (res.unknown) return 'The game’s lookup has no entry for this block. Look it up with the ' + TOOL_LINK + '.';
+    return '<span class="lr-none">(no matches)</span>';
+  }
+  function showLookup(raw) {
+    const res = C.lookup(data.index, raw, data.backup);
+    els.lookOut.innerHTML = lookupHTML(res);
+    if (res.type === 'addr') {
+      state.looked.add(res.hex.slice(0, 6));
+      const r = ROUNDS[state.round];
+      if (state.screen === 'playing' && r && r.onLookup) r.onLookup(res);
+    }
+    return res;
+  }
+  function sendLookup(text) {
+    els.lookIn.value = text;
+    return showLookup(text);
+  }
+  function clearLookup() {
+    els.lookIn.value = '';
+    els.lookOut.innerHTML = lookupHTML({ type: 'empty' });
+  }
+
+  /* ---------- scoring ---------- */
+  const freshRound = () => ({ done: false, checks: 0, firstTry: 0, misses: 0 });
+  const freshStats = () => ({ 1: freshRound(), 2: freshRound(), 3: freshRound() });
+  const rs = () => state.stats[state.round];
+  const rng = () => C.roundRng(state.seed, state.round);
+  function totals() {
+    let checks = 0, firstTry = 0, misses = 0;
+    [1, 2, 3].forEach((n) => { const r = state.stats[n]; checks += r.checks; firstTry += r.firstTry; misses += r.misses; });
+    return { checks, firstTry, misses };
+  }
+  // A check is one graded answer. It passes when the student gets it right, however many tries that takes.
+  const newCheck = (item, answer) => ({ round: state.round, item, answer, misses: 0, done: false });
+  function miss(ch) {
+    if (ch.done) return;
+    ch.misses++;
+    rs().misses++;
+    state.streak = 0;
+    updateHUD();
+  }
+  function pass(ch) {
+    if (ch.done) return;
+    ch.done = true;
+    const r = rs();
+    r.checks++;
+    if (!ch.misses) {
+      r.firstTry++;
+      state.streak++;
+      state.bestStreak = Math.max(state.bestStreak, state.streak);
+    } else {
+      state.missed.push({ item: ch.item, round: ch.round, answer: ch.answer, misses: ch.misses });
+    }
+    updateHUD();
+  }
+  function updateHUD() {
+    const t = totals();
+    els.hudRound.textContent = state.mode === 'full' ? state.round + ' of 3' : String(state.round);
+    els.hudAcc.textContent = t.checks ? Math.round((t.firstTry / t.checks) * 100) + '%' : '–';
+    els.hudMisses.textContent = String(t.misses);
+    els.hudStreak.textContent = String(state.streak);
+  }
+  function setProgress(done, total, unit) {
+    const c = Math.min(done, total);
+    els.progText.textContent = c + ' of ' + total + ' ' + unit;
+    els.progFill.style.width = ((c / total) * 100).toFixed(1) + '%';
+    els.progBar.setAttribute('aria-valuemax', String(total));
+    els.progBar.setAttribute('aria-valuenow', String(c));
+    els.progBar.setAttribute('aria-valuetext', c + ' of ' + total + ' ' + unit + ' done');
+  }
+
+  /* ---------- answer choices ---------- */
+  function optionsHTML(opts, label) {
+    return '<div class="mc-options" role="group" aria-label="' + esc(label) + '">'
+      + opts.map((o, i) => '<button type="button" class="mc-option" data-v="' + esc(o.value) + '"><span class="mc-letter" aria-hidden="true">'
+        + 'ABCDEF'.charAt(i) + '</span><span class="mc-text">' + esc(o.text) + '</span></button>').join('')
+      + '</div>';
+  }
+  // Marks a choice right or wrong. Wrong choices stay on the screen, so the student can see what was tried.
+  function gradeOption(btn, ok) {
+    btn.classList.add(ok ? 'graded-correct' : 'graded-incorrect');
+    btn.setAttribute('aria-disabled', 'true');
+    btn.querySelector('.mc-text').insertAdjacentHTML('beforeend', '<span class="sr-only">' + (ok ? ' (correct)' : ' (not correct)') + '</span>');
+    if (ok) btn.parentNode.querySelectorAll('.mc-option').forEach((b) => b.setAttribute('aria-disabled', 'true'));
+  }
+  const liveOption = (e) => {
+    const b = e.target.closest('.mc-option');
+    return b && b.getAttribute('aria-disabled') !== 'true' ? b : null;
+  };
+  function shake(el) {
+    el.classList.remove('is-wrong');
+    void el.offsetWidth;
+    el.classList.add('is-wrong');
+    later(() => el.classList.remove('is-wrong'), 400);
+  }
+
+  /* ---------- Round 1: Who Made This Device? ---------- */
+  const R1 = {
+    start() {
+      state.R = C.buildRound1(rng(), pool);
+      state.R.i = 0;
+      this.show(false);
+    },
+    item() { return state.R.items[state.R.i]; },
+    show(moveFocus) {
+      const R = state.R, it = this.item(), n = R.items.length;
+      it.phase = 'select';
+      it.sel = new Set();
+      it.chOui = newCheck('OUI of ' + it.display, C.formatOui(it.hex, it.style));
+      it.chMaker = newCheck('Manufacturer of ' + it.display, it.label);
+      setProgress(R.i, n, 'addresses');
+      clearLookup();
+      const bytes = C.byteText(it.hex, it.style), seps = C.separators(it.style);
+      let chips = '';
+      bytes.forEach((b, i) => {
+        chips += '<button type="button" class="byte" data-i="' + i + '" aria-pressed="false"><span class="sr-only">Byte ' + (i + 1) + ': </span>' + esc(b) + '</button>';
+        if (i < 5 && seps[i]) chips += '<span class="byte-sep" aria-hidden="true">' + esc(seps[i]) + '</span>';
+      });
+      els.stage.innerHTML = '<div class="item-card">'
+        + '<p class="item-count">Address ' + (R.i + 1) + ' of ' + n + '</p>'
+        + '<p class="source-cap">' + esc(it.caption) + '</p>'
+        + '<p class="source-line">' + esc(it.before) + '<span class="addr-mark">' + esc(it.display) + '</span>' + esc(it.after) + '</p>'
+        + '<div class="step"><p class="step-text"><span class="step-tag">Step 1</span> Select the three bytes that make up the OUI.</p>'
+        + '<div class="byte-wrap"><div class="byte-row" id="r1-bytes" role="group" aria-label="Bytes of the address, left to right">' + chips + '</div></div>'
+        + '<p class="feedback" id="r1-fb1"></p></div>'
+        + '<div class="step" id="r1-step2" hidden><p class="step-text"><span class="step-tag">Step 2</span> Look up the address.</p>'
+        + '<button type="button" class="btn btn-primary" id="r1-look">Look Up ' + esc(it.display) + '</button></div>'
+        + '<div class="step" id="r1-step3" hidden><p class="step-text"><span class="step-tag">Step 3</span> Which manufacturer does the lookup name?</p>'
+        + optionsHTML(it.options.map((o) => ({ value: o.id, text: o.label })), 'Manufacturer choices')
+        + '<p class="feedback" id="r1-fb3"></p></div>'
+        + '<div class="explain is-good" id="r1-explain" hidden></div>'
+        + '<div class="btn-row item-actions"><button type="button" class="btn btn-primary" id="r1-next" hidden>' + (R.i + 1 < n ? 'Next Address' : 'Finish Round 1') + '</button></div>'
+        + '</div>';
+      if (moveFocus) {
+        focusOn(els.stage.querySelector('.byte'));
+        reveal(els.stage);
+        announce('Address ' + (R.i + 1) + ' of ' + n + '. ' + it.caption + '.');
+      }
+    },
+    onClick(e) {
+      const it = this.item();
+      const chip = e.target.closest('.byte');
+      if (chip && it.phase === 'select') { this.pickByte(it, chip); return; }
+      if (e.target.closest('#r1-look')) { sendLookup(it.display); return; }
+      const opt = liveOption(e);
+      if (opt && it.phase === 'answer') { this.answer(it, opt); return; }
+      if (e.target.closest('#r1-next')) {
+        state.R.i++;
+        if (state.R.i < state.R.items.length) this.show(true);
+        else finishRound();
+      }
+    },
+    pickByte(it, chip) {
+      const i = Number(chip.dataset.i);
+      if (i > 2) {
+        miss(it.chOui);
+        shake(chip);
+        tell('r1-fb1', it.chOui.misses >= S.missesBeforeHint ? 'Not that byte. Count from the left: the OUI is bytes 1, 2, and 3.'
+          : 'Not that byte. It is in the half that identifies the individual interface. The OUI is the first half.', 'bad');
+        return;
+      }
+      if (it.sel.has(i)) it.sel.delete(i); else it.sel.add(i);
+      chip.setAttribute('aria-pressed', it.sel.has(i) ? 'true' : 'false');
+      if (it.sel.size < 3) return;
+      pass(it.chOui);
+      it.phase = 'lookup';
+      els.stage.querySelectorAll('.byte').forEach((b) => { b.disabled = true; });
+      let msg = 'Correct. The OUI is ' + C.formatOui(it.hex, it.style) + '. The last three bytes, ' + C.formatRest(it.hex, it.style) + ', identify the individual interface.';
+      if (it.style === 'cisco') msg += ' Cisco equipment writes the 12 hex digits in three groups of four, so the OUI is the first group plus half of the second.';
+      tell('r1-fb1', msg, 'good');
+      $('r1-step2').hidden = false;
+      focusOn($('r1-look'));
+      if (state.looked.has(it.hex.slice(0, 6))) this.openAnswer(it);
+    },
+    openAnswer(it) {
+      it.phase = 'answer';
+      $('r1-step3').hidden = false;
+      reveal($('r1-step3'));
+    },
+    onLookup(res) {
+      const it = this.item();
+      if (it.phase === 'lookup' && res.hex.slice(0, 6) === it.hex.slice(0, 6)) this.openAnswer(it);
+    },
+    answer(it, opt) {
+      if (opt.dataset.v !== it.vendorId) {
+        miss(it.chMaker);
+        gradeOption(opt, false);
+        tell('r1-fb3', 'Not quite. Read the name in the OUI Lookup box again, then choose the manufacturer that matches it.', 'bad');
+        return;
+      }
+      pass(it.chMaker);
+      gradeOption(opt, true);
+      it.phase = 'done';
+      tell('r1-fb3', '', '');
+      const ex = $('r1-explain');
+      ex.innerHTML = '<p><strong>Correct.</strong> The block ' + esc(C.formatPrefix(it.hex.slice(0, 6))) + ' is registered to <strong>' + esc(it.name) + '</strong>.'
+        + (it.name.toLowerCase() === it.label.toLowerCase() ? '' : ' That is the registered company name for ' + esc(it.label) + '.') + '</p>'
+        + (it.note ? '<p>' + esc(it.note) + '</p>' : '');
+      ex.hidden = false;
+      $('r1-next').hidden = false;
+      setProgress(state.R.i + 1, state.R.items.length, 'addresses');
+      focusOn($('r1-next'));
+      reveal($('r1-next'));
+      announce('Correct. The block is registered to ' + it.name + '.');
+    }
+  };
+
+  /* ---------- Round 2: No Match ---------- */
+  const R2 = {
+    start() {
+      const R = state.R = C.buildRound2(rng(), pool);
+      R.i = 0;
+      R.total = R.decode.length + R.sort.length;
+      this.show(false);
+    },
+    cur() {
+      const R = state.R;
+      return R.i < R.decode.length ? { part: 1, it: R.decode[R.i], n: R.i + 1, of: R.decode.length }
+        : { part: 2, it: R.sort[R.i - R.decode.length], n: R.i - R.decode.length + 1, of: R.sort.length };
+    },
+    show(moveFocus) {
+      const R = state.R, c = this.cur(), it = c.it;
+      setProgress(R.i, R.total, 'addresses');
+      clearLookup();
+      const last = R.i + 1 >= R.total;
+      const nextBtn = '<div class="btn-row item-actions"><button type="button" class="btn btn-primary" id="r2-next" hidden>' + (last ? 'Finish Round 2' : 'Next Address') + '</button></div>';
+      if (c.part === 1) {
+        it.phase = 'lookup';
+        it.bits = [0, 0, 0, 0, 0, 0, 0, 0];
+        it.chBits = newCheck('First byte ' + it.byteHex + ' in binary', C.formatBits(it.answerBits));
+        it.chMeaning = newCheck('Meaning of first byte ' + it.byteHex, C.MEANING_LABELS[it.kind]);
+        const pv = C.placeValues(8);
+        els.stage.innerHTML = '<div class="item-card">'
+          + '<p class="item-count">Part 1 of 2: Read the first byte · Address ' + c.n + ' of ' + c.of + '</p>'
+          + '<p class="addr-big">' + esc(it.display) + '</p>'
+          + '<div class="step"><p class="step-text"><span class="step-tag">Step 1</span> Look up the address.</p>'
+          + '<button type="button" class="btn btn-primary" id="r2-look">Look Up ' + esc(it.display) + '</button>'
+          + '<p class="feedback" id="r2-fb1"></p></div>'
+          + '<div class="step" id="r2-step2" hidden><p class="step-text" id="r2-q2"><span class="step-tag">Step 2</span> The first byte is <span class="mono">' + esc(it.byteHex) + '</span>. In decimal, '
+          + esc(it.byteHex) + ' is ' + it.target + '. Highlight bits until they add up to ' + it.target + '.</p>'
+          + '<div class="byte-board"><div class="pv-header" aria-hidden="true">' + pv.map((p) => '<div class="pv-cell">' + p + '</div>').join('') + '</div>'
+          + '<div class="row" id="r2-row"><div class="row-grid" role="group" aria-label="Bits that make ' + it.target + '">'
+          + pv.map((p, i) => '<button type="button" class="bit" data-col="' + i + '" aria-pressed="false"><span class="sr-only">Place value ' + p + ': </span><span class="bit-digit">0</span></button>').join('')
+          + '</div></div><p class="row-cap" id="r2-cap">' + this.cap(it) + '</p></div>'
+          + '<p class="feedback" id="r2-fb2"></p></div>'
+          + '<div class="step" id="r2-step3" hidden><p class="step-text" id="r2-q3" tabindex="-1"></p>'
+          + optionsHTML(MEANINGS, 'What the first byte tells you')
+          + '<p class="feedback" id="r2-fb3"></p></div>'
+          + '<div class="explain is-good" id="r2-explain" hidden></div>' + nextBtn + '</div>';
+      } else {
+        it.phase = 'answer';
+        it.ch = newCheck('Type of ' + it.display, C.KIND_LABELS[it.kind]);
+        els.stage.innerHTML = '<div class="item-card">'
+          + '<p class="item-count">Part 2 of 2: Sort by the second hex digit · Address ' + c.n + ' of ' + c.of + '</p>'
+          + '<div class="plain-box shortcut"><p class="callout-title">Shortcut</p>'
+          + '<p class="callout-content">You do not need to convert every address. The second hex digit of the address tells you the same thing as the two special bits.</p>'
+          + '<div class="table-container"><table><thead><tr><th scope="col">Second hex digit</th><th scope="col">Type of address</th></tr></thead><tbody>'
+          + '<tr><td class="mono">0, 4, 8, C</td><td>Factory-assigned</td></tr>'
+          + '<tr><td class="mono">2, 6, A, E</td><td>Private: software assigned it</td></tr>'
+          + '<tr><td class="mono">1, 3, 5, 7, 9, B, D, F</td><td>Multicast: a group of devices</td></tr>'
+          + '<tr><td class="mono">FF:FF:FF:FF:FF:FF</td><td>Broadcast: every device on the local network</td></tr>'
+          + '</tbody></table></div></div>'
+          + '<p class="addr-big">' + esc(it.display) + '</p>'
+          + '<div class="step"><p class="step-text" id="r2-q"><span class="step-tag">Sort</span> What type of address is this? You can look it up to check.</p>'
+          + '<div class="btn-row" style="margin-bottom: var(--space-sm)"><button type="button" class="btn btn-small" id="r2-look">Look Up ' + esc(it.display) + '</button></div>'
+          + optionsHTML(KINDS, 'Type of address')
+          + '<p class="feedback" id="r2-fb"></p></div>'
+          + '<div class="explain is-good" id="r2-explain" hidden></div>' + nextBtn + '</div>';
+      }
+      markScrollers();
+      if (moveFocus) {
+        focusOn($('r2-look'));
+        reveal(els.stage);
+        announce((c.part === 1 ? 'Part 1. ' : 'Part 2. ') + 'Address ' + c.n + ' of ' + c.of + ': ' + it.display + '.');
+      }
+    },
+    cap(it) {
+      const terms = C.b2dTerms(it.bits), total = C.fromBits(it.bits);
+      const expr = terms.length > 1 ? terms.join(' + ') + ' = ' + total : String(total);
+      if (total === it.target) return '<span class="match">Total: ' + expr + '. That matches.</span>';
+      if (total > it.target) return '<span class="over">Total: ' + expr + '. That is ' + (total - it.target) + ' over ' + it.target + '.</span>';
+      return 'Total: ' + expr + ' · Target: ' + it.target + ' · ' + (it.target - total) + ' to go';
+    },
+    onClick(e) {
+      const c = this.cur(), it = c.it;
+      if (e.target.closest('#r2-look')) { sendLookup(it.display); return; }
+      const bit = e.target.closest('button.bit');
+      if (bit && c.part === 1 && it.phase === 'bits') { this.toggleBit(it, Number(bit.dataset.col)); return; }
+      const opt = liveOption(e);
+      if (opt && c.part === 1 && it.phase === 'meaning') { this.answerMeaning(it, opt); return; }
+      if (opt && c.part === 2 && it.phase === 'answer') { this.answerSort(it, opt); return; }
+      if (e.target.closest('#r2-next')) {
+        state.R.i++;
+        if (state.R.i < state.R.total) this.show(true);
+        else finishRound();
+      }
+    },
+    onLookup(res) {
+      const c = this.cur(), it = c.it;
+      if (c.part !== 1 || it.phase !== 'lookup' || res.hex.slice(0, 6) !== it.hex.slice(0, 6)) return;
+      it.phase = 'bits';
+      const name = C.lookupName(res);
+      tell('r2-fb1', name ? 'The lookup names ' + name + '. Step 2 shows why it could.' : 'The lookup found no manufacturer. Step 2 shows why.', 'info');
+      $('r2-step2').hidden = false;
+      reveal($('r2-step2'));
+    },
+    toggleBit(it, col) {
+      const pv = Math.pow(2, 7 - col), on = !it.bits[col];
+      it.bits[col] = on ? 1 : 0;
+      if (on && !(it.target & pv)) miss(it.chBits);
+      const btns = els.stage.querySelectorAll('button.bit');
+      btns[col].querySelector('.bit-digit').textContent = String(it.bits[col]);
+      btns[col].setAttribute('aria-pressed', on ? 'true' : 'false');
+      $('r2-cap').innerHTML = this.cap(it);
+      const total = C.fromBits(it.bits);
+      if (total !== it.target) {
+        announce('Total ' + total + ', target ' + it.target + '.');
+        if (it.chBits.misses >= S.missesBeforeHint && total > it.target) tell('r2-fb2', 'Work left to right. Highlight a place value only if it fits in what is left to make.', 'info');
+        return;
+      }
+      pass(it.chBits);
+      it.phase = 'meaning';
+      btns.forEach((b, i) => { b.disabled = true; if (i > 5) b.classList.add('is-flag'); });
+      $('r2-row').classList.add('is-solved');
+      const two = it.bits[6], one = it.bits[7];
+      tell('r2-fb2', it.byteHex + ' is ' + C.formatBits(it.bits) + ' in binary. The two outlined bits on the right are the 2s bit and the 1s bit.', 'good');
+      $('r2-q3').innerHTML = '<span class="step-tag">Step 3</span> The 2s bit is ' + two + ' and the 1s bit is ' + one + '. What does that tell you?';
+      $('r2-step3').hidden = false;
+      focusOn($('r2-q3'));
+      reveal($('r2-step3'));
+    },
+    answerMeaning(it, opt) {
+      if (opt.dataset.v !== it.kind) {
+        miss(it.chMeaning);
+        gradeOption(opt, false);
+        tell('r2-fb3', 'Not quite. A 2s bit of 1 means software assigned the address. A 1s bit of 1 means a group. Two 0s mean a factory assigned it.', 'bad');
+        return;
+      }
+      pass(it.chMeaning);
+      gradeOption(opt, true);
+      it.phase = 'done';
+      tell('r2-fb3', '', '');
+      this.finishItem(C.explainDecode(it));
+    },
+    answerSort(it, opt) {
+      if (opt.dataset.v !== it.kind) {
+        miss(it.ch);
+        gradeOption(opt, false);
+        tell('r2-fb', it.ch.misses >= S.missesBeforeHint ? 'Not quite. The second hex digit of this address is ' + it.second + '. Find that digit in the shortcut table.'
+          : 'Not quite. Check the second hex digit against the shortcut table.', 'bad');
+        return;
+      }
+      pass(it.ch);
+      gradeOption(opt, true);
+      it.phase = 'done';
+      tell('r2-fb', '', '');
+      this.finishItem(C.explainSort(it));
+    },
+    finishItem(text) {
+      const ex = $('r2-explain');
+      ex.innerHTML = '<p><strong>Correct.</strong> ' + esc(text) + '</p>';
+      ex.hidden = false;
+      $('r2-next').hidden = false;
+      setProgress(state.R.i + 1, state.R.total, 'addresses');
+      focusOn($('r2-next'));
+      reveal($('r2-next'));
+      announce('Correct. ' + text);
+    }
+  };
+
+  /* ---------- Round 3: My Own Devices ---------- */
+  const R3 = {
+    start() {
+      state.R = { devices: [this.blank()], shown: 1 };
+      setProgress(0, 2, 'steps');
+      els.stage.innerHTML = '<div class="item-card">'
+        + '<details class="keys-help" style="margin-top:0"><summary>How to find a MAC address</summary><ul>'
+        + '<li><strong>Windows:</strong> open Command Prompt and type <code>ipconfig /all</code>. Find Physical Address under your Wi-Fi or Ethernet adapter.</li>'
+        + '<li><strong>Mac:</strong> open Terminal and type <code>ifconfig</code>. Find the line that starts with <code>ether</code> under en0.</li>'
+        + '<li><strong>iPhone or iPad:</strong> open Settings, then Wi-Fi. Select the information button next to your network and find Wi-Fi Address.</li>'
+        + '<li><strong>Android:</strong> open Settings, then the details for your Wi-Fi network. Find MAC address.</li>'
+        + '<li><strong>Chromebook:</strong> open Settings, then Network, then your Wi-Fi network. Find MAC address.</li>'
+        + '<li><strong>Game console or TV:</strong> open the network settings and find MAC address.</li>'
+        + '</ul><p class="step-note">Menu names can differ on your version.</p></details>'
+        + '<div id="r3-devices">' + this.deviceHTML(0) + '</div>'
+        + '<div class="btn-row item-actions"><button type="button" class="btn" id="r3-add">Add a Second Device (Optional)</button></div>'
+        + '<div class="prompt-block"><span class="prompt-stage">Reflection</span>'
+        + '<label class="prompt-text" for="r3-text" style="display:block">What did you find out about your own devices, and where could you use an OUI lookup on the job? Write at least ' + S.reflectionMinWords + ' words.</label>'
+        + '<textarea class="prompt-textarea" id="r3-text" rows="5" maxlength="2500" aria-describedby="r3-count"></textarea>'
+        + '<p class="word-count" id="r3-count">0 words</p></div>'
+        + '<p class="step-warn" id="r3-warn" role="alert"></p>'
+        + '<div class="btn-row item-actions"><button type="button" class="btn btn-primary" id="r3-finish">Finish Round 3</button></div>'
+        + '</div>';
+      if (S.ownDevicesMax < 2) $('r3-add').hidden = true;
+    },
+    blank() { return { type: '', hex: '', kind: '', name: '', manual: '', expected: '' }; },
+    deviceHTML(k) {
+      const n = k + 1;
+      return '<div class="prompt-block own-device" data-k="' + k + '"><span class="prompt-stage">Device ' + n + '</span>'
+        + '<div class="field-group"><label class="field-label" for="r3-type-' + k + '">What kind of device is it?</label>'
+        + '<select class="field-input r3-type" id="r3-type-' + k + '"><option value="">Choose a device</option>' + DEVICE_TYPES.map((t) => '<option>' + esc(t) + '</option>').join('') + '</select></div>'
+        + '<div class="field-group"><label class="field-label" for="r3-oui-' + k + '">First three bytes of its MAC address</label>'
+        + '<input class="field-input mono r3-oui" id="r3-oui-' + k + '" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="3C-D9-2B" aria-describedby="r3-note-' + k + '">'
+        + '<p class="step-note" id="r3-note-' + k + '">Six hex digits. Do not enter the last three bytes.</p></div>'
+        + '<div class="btn-row"><button type="button" class="btn btn-primary r3-look">Look Up Device ' + n + '</button></div>'
+        + '<div class="explain r3-out" id="r3-out-' + k + '" tabindex="-1" hidden></div>'
+        + '<div class="field-group r3-manual" id="r3-manual-wrap-' + k + '" hidden><label class="field-label" for="r3-manual-' + k + '">Manufacturer shown by the Wireshark tool</label>'
+        + '<input class="field-input r3-manual-in" id="r3-manual-' + k + '" type="text" autocomplete="off" maxlength="80" aria-describedby="r3-manual-note-' + k + '">'
+        + '<p class="step-note" id="r3-manual-note-' + k + '">Type “no match” if it finds nothing.</p></div>'
+        + '<div class="field-group r3-exp-wrap" id="r3-exp-wrap-' + k + '" hidden><label class="field-label" for="r3-exp-' + k + '">Was this what you expected?</label>'
+        + '<select class="field-input r3-exp" id="r3-exp-' + k + '"><option value="">Choose an answer</option>' + EXPECTED.map((x) => '<option value="' + esc(x[0]) + '">' + esc(x[1]) + '</option>').join('') + '</select></div>'
+        + '</div>';
+    },
+    slot(el) { return Number(el.closest('.own-device').dataset.k); },
+    onClick(e) {
+      const R = state.R;
+      const look = e.target.closest('.r3-look');
+      if (look) { this.lookUp(this.slot(look)); return; }
+      if (e.target.closest('#r3-add')) {
+        if (R.shown >= S.ownDevicesMax) return;
+        R.devices.push(this.blank());
+        $('r3-devices').insertAdjacentHTML('beforeend', this.deviceHTML(R.shown));
+        R.shown++;
+        $('r3-add').hidden = true;
+        focusOn($('r3-type-' + (R.shown - 1)));
+        return;
+      }
+      if (e.target.closest('#r3-finish')) this.finish();
+    },
+    onChange(e) {
+      const R = state.R;
+      if (e.target.classList.contains('r3-type')) R.devices[this.slot(e.target)].type = e.target.value;
+      else if (e.target.classList.contains('r3-exp')) R.devices[this.slot(e.target)].expected = e.target.value;
+      this.progress();
+    },
+    onInput(e) {
+      const R = state.R, t = e.target;
+      if (t.id === 'r3-text') {
+        const n = C.wordCount(t.value);
+        $('r3-count').textContent = n + (n === 1 ? ' word' : ' words');
+        this.progress();
+        return;
+      }
+      if (t.classList.contains('r3-manual-in')) { R.devices[this.slot(t)].manual = t.value.trim(); this.progress(); return; }
+      if (!t.classList.contains('r3-oui')) return;
+      const k = this.slot(t), d = R.devices[k], s = C.sanitizeOui(t.value), note = $('r3-note-' + k);
+      // Privacy guard: anything past the first three bytes is removed as soon as it is typed or pasted
+      if (s.trimmed) {
+        t.value = C.formatMac(s.hex, 'hyphen');
+        note.textContent = 'Only the first three bytes are kept. The rest of your address was removed.';
+      }
+      if (d.hex && d.hex !== s.hex) {
+        d.hex = '';
+        d.kind = '';
+        d.name = '';
+        d.expected = '';
+        $('r3-out-' + k).hidden = true;
+        $('r3-manual-wrap-' + k).hidden = true;
+        $('r3-exp-wrap-' + k).hidden = true;
+        $('r3-exp-' + k).value = '';
+        this.progress();
+      }
+    },
+    onKey(e) {
+      if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('r3-oui')) {
+        e.preventDefault();
+        this.lookUp(this.slot(e.target));
+      }
+    },
+    lookUp(k) {
+      const R = state.R, d = R.devices[k], input = $('r3-oui-' + k), s = C.sanitizeOui(input.value), out = $('r3-out-' + k), note = $('r3-note-' + k);
+      if (!s.valid) {
+        note.textContent = 'Enter six hex digits, such as 3C-D9-2B. Hex digits are 0 to 9 and A to F.';
+        focusOn(input);
+        announce(note.textContent);
+        return;
+      }
+      const shown = C.formatMac(s.hex, 'hyphen');
+      input.value = shown;
+      sendLookup(shown);
+      const r = C.ownDeviceResult(data.index, s.hex, data.backup);
+      let html, accept = true, manual = false;
+      if (r.kind === 'match') {
+        html = '<p><strong class="mono">' + esc(C.formatPrefix(s.hex)) + '</strong> is registered to <strong>' + esc(r.name) + '</strong>.</p>'
+          + '<p>Is that the brand on your device? It is often a different company, because the network adapter inside a device can come from another manufacturer.</p>';
+      } else if (r.kind === 'private') {
+        html = '<p><strong>No match.</strong> The second hex digit is <strong class="mono">' + esc(r.second) + '</strong>, so software assigned this address.</p>'
+          + '<p>Your device is using a private address. That is normal on phones, tablets, and many laptops, and it makes a device harder to track.</p>';
+      } else if (r.kind === 'group') {
+        accept = false;
+        html = '<p>The second hex digit is <strong class="mono">' + esc(r.second) + '</strong>, which is odd. That marks a group address, and a device’s own address is never a group address. Check your typing and try again.</p>';
+      } else if (r.kind === 'unknown') {
+        manual = true;
+        html = '<p>The game’s lookup has no entry for this block. Open the ' + TOOL_LINK + ', look up your first three bytes there, and type the name it shows below.</p>';
+      } else {
+        html = '<p><strong>No match.</strong> Check your typing. If it is correct, the block may be newer than the lookup list, and you can continue.</p>';
+      }
+      out.innerHTML = html;
+      out.hidden = false;
+      d.hex = accept ? s.hex : '';
+      d.kind = accept ? r.kind : '';
+      d.name = r.name;
+      $('r3-manual-wrap-' + k).hidden = !manual;
+      $('r3-exp-wrap-' + k).hidden = !accept;
+      focusOn(out);
+      reveal(out);
+      this.progress();
+    },
+    // A device counts once it has a type, a lookup, and an answer about what the student expected
+    complete(d) { return !!(d.type && d.hex && d.expected && (d.kind !== 'unknown' || d.manual)); },
+    touched(d, k) { return !!(d.type || d.hex || C.sanitizeOui($('r3-oui-' + k).value).hex); },
+    progress() {
+      const R = state.R, words = C.wordCount($('r3-text').value);
+      setProgress((this.complete(R.devices[0]) ? 1 : 0) + (words >= S.reflectionMinWords ? 1 : 0), 2, 'steps');
+    },
+    result(d) {
+      if (d.kind === 'match') return d.name;
+      if (d.kind === 'private') return 'No match (private address)';
+      if (d.kind === 'unknown') return d.manual;
+      return 'No match';
+    },
+    finish() {
+      const R = state.R, warn = $('r3-warn'), text = $('r3-text'), problems = [];
+      let focusTo = null;
+      R.devices.forEach((d, k) => {
+        if (k > 0 && !this.touched(d, k)) return;
+        if (this.complete(d)) return;
+        problems.push('Finish Device ' + (k + 1) + ': choose the kind of device, look up its first three bytes, and answer the question that follows.');
+        if (!focusTo) focusTo = !d.type ? $('r3-type-' + k) : !d.hex ? $('r3-oui-' + k) : d.kind === 'unknown' && !d.manual ? $('r3-manual-' + k) : $('r3-exp-' + k);
+      });
+      const words = C.wordCount(text.value);
+      if (words < S.reflectionMinWords) {
+        problems.push('Write at least ' + S.reflectionMinWords + ' words in your reflection. You have ' + words + '.');
+        if (!focusTo) focusTo = text;
+      }
+      if (problems.length) {
+        warn.textContent = problems.join(' ');
+        focusOn(focusTo);
+        return;
+      }
+      warn.textContent = '';
+      state.devices = R.devices.filter((d) => this.complete(d)).map((d) => ({
+        type: d.type, oui: C.formatMac(d.hex, 'hyphen'), result: this.result(d), expected: d.expected
+      }));
+      state.reflection = text.value.trim();
+      finishRound();
+    }
+  };
+
+  const ROUNDS = { 1: R1, 2: R2, 3: R3 };
+
+  /* ---------- game flow ---------- */
+  function beginRound(n) {
+    state.round = n;
+    state.looked = new Set();
+    state.R = null;
+    els.info.textContent = 'Round ' + n + ': ' + C.ROUND_NAMES[n - 1];
+    els.head.innerHTML = '<h3 id="round-title" tabindex="-1">Round ' + n + ': ' + esc(C.ROUND_NAMES[n - 1]) + '</h3><p>' + esc(HEADS[n]) + '</p>';
+    clearLookup();
+    updateHUD();
+    ROUNDS[n].start();
+    focusOn($('round-title'));
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    announce('Round ' + n + ': ' + C.ROUND_NAMES[n - 1] + '.');
+  }
+  function startGame(opts) {
+    clearTimers();
+    const save = opts.resume || null;
+    Object.assign(state, {
+      mode: opts.mode, practiceRound: opts.round || 1,
+      seed: save ? save.seed : (opts.seed != null ? opts.seed : Math.floor(Math.random() * 1e9)),
+      stats: freshStats(), missed: [], streak: 0, bestStreak: 0,
+      devices: [], reflection: '', activeMs: 0, summary: null
+    });
+    let first = state.mode === 'full' ? 1 : state.practiceRound;
+    if (save) {
+      [1, 2, 3].forEach((n) => { state.stats[n] = save.stats[n]; });
+      state.missed = save.missed;
+      state.bestStreak = save.bestStreak;
+      state.activeMs = save.activeMs;
+      first = save.next;
+    } else if (state.mode === 'full') {
+      store.remove(SAVE_KEY);
+    }
+    state.screen = 'playing';
+    els.setup.hidden = true;
+    els.over.hidden = true;
+    els.play.hidden = false;
+    els.badge.textContent = state.mode === 'full' ? 'Full game' : 'Practice';
+    resetEndLabel();
+    beginRound(first);
+  }
+  function finishRound() {
+    const n = state.round, r = rs();
+    r.done = true;
+    const last = state.mode === 'practice' || n === 3;
+    if (state.mode === 'full') saveProgress();
+    const line = n === 3 ? 'Your devices and your reflection are saved for your summary.'
+      : 'First-try answers in this round: ' + r.firstTry + ' of ' + r.checks + '.';
+    els.head.innerHTML = '';
+    els.stage.innerHTML = '<div class="round-done"><h3 id="done-title" tabindex="-1">Round ' + n + ' complete</h3>'
+      + '<p>' + esc(line) + '</p>'
+      + (last ? '' : '<p class="lvl-next">' + esc(NEXT_UP[n + 1]) + '</p>')
+      + '<div class="btn-row"><button type="button" class="btn btn-primary" id="btn-next-round">' + (last ? 'See Your Results' : 'Next Round') + '</button></div></div>';
+    focusOn($('btn-next-round'));
+    reveal(els.stage);
+    announce('Round ' + n + ' complete. ' + line);
+  }
+  let endArmedAt = 0;
+  function resetEndLabel() {
+    endArmedAt = 0;
+    els.end.textContent = 'End Game';
+  }
+  function endClicked() {
+    if (state.screen !== 'playing') return;
+    if (Date.now() - endArmedAt < 3000) { endGame(); return; }
+    endArmedAt = Date.now();
+    els.end.textContent = 'Click Again to End';
+    announce('Select End Game again within 3 seconds to end this game.');
+    later(() => { if (Date.now() - endArmedAt >= 2900) resetEndLabel(); }, 3000);
+  }
+  function endGame() {
+    if (state.screen !== 'playing') return;
+    const endedIn = state.round, roundDone = rs().done;
+    state.screen = 'over';
+    clearTimers();
+    resetEndLabel();
+    const s = state.summary = C.buildSummary({
+      mode: state.mode, practiceRound: state.practiceRound, date: new Date().toLocaleString(),
+      list: { backup: data.backup, createdAt: data.index.createdAt, count: data.index.count },
+      rounds: state.stats, missed: state.missed, bestStreak: state.bestStreak, activeMs: state.activeMs,
+      devices: state.devices, reflection: state.reflection
+    });
+    let title, reason;
+    if (s.complete) {
+      title = 'Game complete';
+      reason = 'You finished all three rounds. Download your PDF below and submit it in Canvas for completion credit.';
+      store.remove(SAVE_KEY);
+      const t = totals(), pct = t.checks ? Math.round((t.firstTry / t.checks) * 100) : 0;
+      if (pct > getBest()) store.set(BEST_KEY, String(pct));
+    } else if (s.full) {
+      title = 'Game ended';
+      reason = 'You ended the game ' + (roundDone ? 'after Round ' : 'in Round ') + endedIn + '. Completion credit needs all three rounds.'
+        + (readSave() ? ' Your finished rounds are saved in this browser. Select Change Settings to resume.' : '');
+    } else {
+      title = roundDone ? 'Practice complete' : 'Practice ended';
+      reason = (roundDone ? 'You finished your practice of Round ' : 'You ended your practice of Round ') + endedIn + '. Practice does not count for completion credit.';
+    }
+    els.overTitle.textContent = title;
+    els.overReason.textContent = reason;
+    els.overBadge.hidden = !s.complete;
+    els.sumGrid.innerHTML = C.statPairs(s).map(([k, v]) => '<div class="sum-tile"><span class="k">' + esc(k) + '</span><span class="v">' + esc(v) + '</span></div>').join('');
+    els.missed.innerHTML = s.missed.length
+      ? '<div class="table-container"><table><thead><tr><th scope="col">Item</th><th scope="col">Round</th><th scope="col">Correct answer</th><th scope="col">Misses</th></tr></thead><tbody>'
+        + s.missed.map((m) => '<tr><td>' + esc(m.item) + '</td><td>' + esc(m.round) + '</td><td>' + esc(m.answer) + '</td><td>' + esc(m.misses) + '</td></tr>').join('')
+        + '</tbody></table></div>'
+      : '<p class="sum-none">' + (totals().checks ? 'No misses. Every answer was right on the first try.' : 'No graded answers yet.') + '</p>';
+    els.sumMeta.textContent = s.mode + ' · ' + s.date;
+    els.exportNote.textContent = '';
+    refreshExportButtons();
+    els.play.hidden = true;
+    els.over.hidden = false;
+    markScrollers();
+    els.badge.textContent = s.completion;
+    els.info.textContent = '';
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    focusOn(els.overTitle);
+    announce(title + '. ' + reason);
+  }
+
+  /* ---------- saved progress (Full game only, at the end of each round) ---------- */
+  const getBest = () => { const n = parseInt(store.get(BEST_KEY), 10); return Number.isFinite(n) ? n : 0; };
+  function saveProgress() {
+    const next = state.round + 1;
+    if (next > 3) { store.remove(SAVE_KEY); return; }
+    // Round 3 is the last round, so a save never holds device addresses or the reflection.
+    store.set(SAVE_KEY, JSON.stringify({
+      v: 3, seed: state.seed, next, stats: state.stats, missed: state.missed, bestStreak: state.bestStreak,
+      activeMs: state.activeMs, at: Date.now()
+    }));
+  }
+  const num = (x) => (Number.isFinite(x) && x >= 0 ? Math.floor(x) : 0);
+  const str = (x, max) => String(x == null ? '' : x).slice(0, max);
+  // Reads a saved game and rebuilds it field by field, so a damaged save can never break the page
+  function readSave() {
+    let s;
+    try { s = JSON.parse(store.get(SAVE_KEY) || 'null'); } catch (e) { return null; }
+    if (!s || s.v !== 3 || !(s.next >= 2 && s.next <= 3) || !s.stats || !Number.isFinite(s.seed)) return null;
+    const stats = {};
+    for (let n = 1; n <= 3; n++) {
+      const r = s.stats[n] || {};
+      stats[n] = { done: n < s.next && !!r.done, checks: num(r.checks), firstTry: num(r.firstTry), misses: num(r.misses) };
+      if (n < s.next && !stats[n].done) return null;
+      if (n >= s.next) stats[n] = freshRound();
+    }
+    const missed = (Array.isArray(s.missed) ? s.missed : []).slice(0, 200)
+      .map((m) => ({ item: str(m && m.item, 80), round: num(m && m.round), answer: str(m && m.answer, 80), misses: num(m && m.misses) }));
+    return { seed: s.seed >>> 0, next: s.next, stats, missed, bestStreak: num(s.bestStreak), activeMs: num(s.activeMs), at: num(s.at) };
+  }
+
+  /* ---------- setup screen ---------- */
+  function readForm() {
+    const picked = (name) => { const el = els.form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; };
+    return { mode: picked('play') === 'practice' ? 'practice' : 'full', round: Number(picked('round')) || 1 };
+  }
+  function updateSetup() {
+    const o = readForm();
+    els.roundGroup.hidden = o.mode !== 'practice';
+    if (o.mode === 'practice') {
+      els.bestLine.textContent = 'Practice does not count for completion credit.';
+    } else {
+      const b = getBest();
+      els.bestLine.textContent = b ? 'Best first-try accuracy in a Full game: ' + b + '%' : 'No finished Full game yet in this browser.';
+    }
+    const save = readSave();
+    els.resume.hidden = !save;
+    if (save) {
+      els.resumeText.textContent = 'You have a saved Full game in this browser. ' + (save.next === 2 ? 'Round 1 is finished.' : 'Rounds 1 and 2 are finished.')
+        + ' You can resume at Round ' + save.next + '.';
+    }
+    els.resumeGo.disabled = !data.ready;
+  }
+  function applyLink() {
+    if (!link.play && !link.round) return;
+    const pick = (name, val) => { const el = els.form.querySelector('input[name="' + name + '"][value="' + val + '"]'); if (el) el.checked = true; };
+    if (link.play) pick('play', link.play);
+    if (link.round) pick('round', link.round);
+    els.linkNote.hidden = false;
+  }
+  function showSetup() {
+    clearTimers();
+    state.screen = 'setup';
+    els.over.hidden = true;
+    els.play.hidden = true;
+    els.setup.hidden = false;
+    els.badge.textContent = 'Set up your game';
+    els.info.textContent = '';
+    updateSetup();
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    focusOn(els.playBtn);
+  }
+
+  /* ---------- the PDF ---------- */
+  function isoDate() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  // Inside Claude's artifact viewer, direct downloads are blocked; saving goes through its downloads capability.
+  const inViewer = () => !!(window.claude && typeof window.claude.use === 'function');
+  // A page shown inside another page (a frame) can be restricted by that outer page: it may block saved progress,
+  // downloads, and new tabs, and the browser does not tell this page which. "framed" is true inside any frame.
+  // "restricted" is true inside the strictest kind, where the browser gives this page no site identity at all.
+  const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+  const restricted = framed && window.origin === 'null' && !inViewer();
+  let downloadsNS = null;
+  if (inViewer()) {
+    try {
+      Promise.resolve(window.claude.use('downloads'))
+        .then((ns) => { downloadsNS = ns || null; refreshExportButtons(); })
+        .catch(() => { refreshExportButtons(); });
+    } catch (e) { /* no downloads here */ }
+  }
+  function refreshExportButtons() {
+    els.download.hidden = inViewer() && !downloadsNS;
+  }
+  function exportNote(msg) { els.exportNote.textContent = msg; }
+
+  els.download.addEventListener('click', async () => {
+    const s = state.summary;
+    if (!s) return;
+    const footerEl = document.querySelector('.module-footer .footer-text');
+    let bytes;
+    try { bytes = C.summaryPdf(C.pdfData(s, els.name.value.trim(), footerEl ? footerEl.textContent.trim() : '')); }
+    catch (e) { exportNote('The PDF could not be built here. Open this page in a regular browser tab and try again.'); return; }
+    const filename = 'oui-detective-summary-' + isoDate() + '.pdf';
+    if (downloadsNS) {
+      try {
+        await downloadsNS.save({ filename, data: bytes });
+        exportNote('PDF saved.');
+      } catch (err) {
+        const code = err && err.code;
+        if (code === 'declined') exportNote('Download canceled.');
+        else if (code === 'rate_limited') exportNote('A save prompt is already open. Finish it, then try again.');
+        else if (code === 'rejected_extension' || code === 'extension_not_enabled') exportNote('This view cannot save that file type. Open this page in a regular browser tab and try again.');
+        else { exportNote('Downloads are not available here. Open this page in a regular browser tab and try again.'); els.download.hidden = true; }
+      }
+      return;
+    }
+    if (inViewer()) { exportNote('Downloads are not available here. Open this page in a regular browser tab and try again.'); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      // Inside a frame the browser can block the download without telling this page, so the message says what to do
+      exportNote(framed ? 'PDF download started. If no file appears in your Downloads folder, this view is blocking downloads. Open the activity in its own browser tab to save a PDF.'
+        : 'PDF download started. Check your Downloads folder.');
+    } catch (e) {
+      exportNote('Downloads are blocked here. Open this page in a regular browser tab and try again.');
+    }
+  });
+
+  /* ---------- events ---------- */
+  // Play Game is an ordinary button with its own click handler. The setup choices are not a form, because some
+  // viewers (a sandboxed preview, some frames in a learning system) silently block every form submission.
+  function playClicked() {
+    if (!data.ready || state.screen !== 'setup') return;
+    const o = readForm();
+    startGame({ mode: o.mode, round: o.round, seed: link.seed });
+  }
+  els.form.addEventListener('change', updateSetup);
+  els.playBtn.addEventListener('click', playClicked);
+  // Enter on a play mode or round choice also starts the game, the way it would in a form
+  els.form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target && e.target.type === 'radio') { e.preventDefault(); playClicked(); }
+  });
+  els.resumeGo.addEventListener('click', () => {
+    const save = readSave();
+    if (save && data.ready) startGame({ mode: 'full', resume: save });
+    else updateSetup();
+  });
+  els.resumeDrop.addEventListener('click', () => {
+    store.remove(SAVE_KEY);
+    updateSetup();
+    focusOn(els.playBtn);
+  });
+
+  const forRound = (name) => (e) => {
+    const r = ROUNDS[state.round];
+    if (state.screen === 'playing' && r && r[name]) r[name](e);
+  };
+  els.stage.addEventListener('click', (e) => {
+    if (state.screen !== 'playing') return;
+    if (e.target.closest('#btn-next-round')) {
+      if (state.mode === 'practice' || state.round === 3) endGame();
+      else beginRound(state.round + 1);
+      return;
+    }
+    forRound('onClick')(e);
+  });
+  // Round 3 has lists and text boxes: their changes, typing, and the Enter key go to the round
+  els.stage.addEventListener('change', forRound('onChange'));
+  els.stage.addEventListener('input', forRound('onInput'));
+  els.stage.addEventListener('keydown', forRound('onKey'));
+
+  els.lookIn.addEventListener('input', () => { if (data.ready) showLookup(els.lookIn.value); });
+  els.lookClear.addEventListener('click', () => {
+    clearLookup();
+    focusOn(els.lookIn);
+  });
+  els.end.addEventListener('click', endClicked);
+  els.again.addEventListener('click', () => startGame({ mode: state.mode, round: state.practiceRound }));
+  els.settings.addEventListener('click', showSetup);
+
+  // Left and right arrows move between the byte buttons in Round 1 and the bits in Round 2
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const t = e.target;
+    if (!t || !t.classList || !(t.classList.contains('byte') || t.classList.contains('bit'))) return;
+    const group = t.closest('[role="group"]');
+    if (!group) return;
+    const btns = Array.from(group.querySelectorAll('button'));
+    const to = btns[btns.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1)];
+    if (to) { e.preventDefault(); to.focus({ preventScroll: true }); }
+  });
+
+  // Active time counts only while a round is on the screen and the page is visible
+  setInterval(() => { if (state.screen === 'playing' && !document.hidden) state.activeMs += 1000; }, 1000);
+
+  window.addEventListener('hashchange', () => {
+    if (state.screen !== 'setup') return;
+    link = C.parseLink(location.search, location.hash);
+    applyLink();
+    updateSetup();
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(markScrollers, 150); });
+
+  /* ---------- start up ---------- */
+  markScrollers();
+  applyLink();
+  updateSetup();
+  $('frame-note').hidden = !restricted;
+  loadList().catch((e) => {
+    // Not expected: loadList handles its own errors. If it ever fails, say so; do not leave Play Game switched off in silence.
+    els.listStatus.hidden = false;
+    els.listStatus.className = 'list-status is-backup';
+    els.listStatus.textContent = 'The game could not finish starting' + (e && e.message ? ' (' + String(e.message).slice(0, 140) + ')' : '')
+      + '. Reload the page. If this message returns, open the file in a different web browser.';
+  });
+  // The script is running, so the "game has not started" message is no longer needed
+  const startHelp = $('start-help');
+  if (startHelp) startHelp.remove();
+})();
+</script>
+</body>
+</html>

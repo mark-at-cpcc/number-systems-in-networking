@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hex Byte Match-Up Game</title>
+
+
+<style>
+/* Embedded copy of cpcc-course-design.css (CPCC course design, gold and charcoal)
+   from the ACT CE Core 1 course site. To keep this page in step with the course
+   site, you can replace this block with
+   <link rel="stylesheet" href="_design/cpcc-course-design.css"> */
+/* ==========================================================================
+   CPCC COURSE DESIGN — gold and charcoal
+   cpcc-course-design.css
+
+   Extracted from the CompTIA A+ Core 2 course pages: 80 pages,
+   9 embedded stylesheets merged into one file. Regenerate with
+   build_cpcc_css.py whenever the course styles change.
+
+   HOW TO USE
+     <link rel="stylesheet" href="cpcc-course-design.css">
+     <script src="cpcc-course-design.js" defer></script>
+   Every component is shown, with its markup, in
+   cpcc-course-design-reference.html.
+
+   FONTS
+     System fonts only. No web fonts are downloaded, so pages render the
+     same offline and in any LMS. To change the look, edit --font-heading,
+     --font-body, and --font-code in section 1.
+
+   COLORS
+     Every color is a variable in section 1. The variable names come from
+     the CPCC course template; the values are this course's gold and
+     charcoal palette. Change the values, not the names, to re-theme.
+
+   NEEDS cpcc-course-design.js
+     Collapsible Table of Contents (nav.toc), collapsible solution
+     (.solution-toggle), section navigator (.sn-nav), self-check and
+     graded question sets (.question-block / .mc-option), and the
+     reflection word counter. Without the script these components still
+     display, but do not open, close, or grade.
+
+   LMS NOTES
+     Brightspace: works linked as a file, or pasted into a page's <style>.
+     Canvas: Canvas Pages remove <style> blocks and linked stylesheets from
+     page content. Use it with HTML uploaded as a file, or at the account
+     level through the theme editor (administrator access).
+
+   CONFLICTS RESOLVED (18 rules were styled two ways)
+     The version used by the most pages is the base rule. The other
+     version is kept as a named variant class:
+     .module-header                       Unit 0 uses taller padding                                     -> .module-header--hero
+     .module-label                        Unit 0 label has no underline                                  -> .module-label--plain
+     .module-footer / .footer-text        Quiz, test, and NETLAB pages use a light footer                -> .module-footer--light
+     .callout-title / .callout-content    Course Schedule and browser-cache pages indent text past an icon -> .callout--icon
+     .objectives-box                      NETLAB pages use a flat pale background                        -> .objectives-box--plain
+     .key-concept::before                 NETLAB pages omit the key emoji                                -> .key-concept--plain
+     .lab-section, .lab-header, .lab-title NETLAB pages use a white card with a charcoal border           -> .lab-section--plain
+     .question-block                      Pre-assessment and ticket pages add a border for answer-state highlighting -> .question-block--stateful (the script adds it)
+     .summary-box h3                      NETLAB pages set the heading as a plain block                  -> .summary-box--plain
+     page-specific rules                  Course Schedule icons; reflection print-only layout            -> .callout--icon, .objectives-box--icon, body.page--print-summary
+     print: body, .course-container       Reflection pages remove margins and widen the container when printed -> merged into the base print rules
+   ========================================================================== */
+
+/* ======================================================================
+   1. Design tokens
+   ====================================================================== */
+:root {
+    --primary-dark: #4A4A4A;
+    --primary-main: #B8962E;
+    --primary-light: #D4AF56;
+    --primary-pale: #FBF3DF;
+    --accent-teal: #8A6F1F;
+    --accent-teal-light: #F3E9CE;
+    --accent-orange: #A9642A;
+    --accent-orange-light: #F5E2CE;
+    --accent-purple: #6B5B3A;
+    --accent-purple-light: #EFE6D2;
+    --accent-green: #4E7A51;
+    --accent-green-light: #DCEBDD;
+    --alert-warning: #B8862E;
+    --alert-warning-bg: #FBF0D9;
+    --alert-danger: #A13A3A;
+    --alert-danger-bg: #F6DEDE;
+    --alert-success: #3F6E42;
+    --alert-success-bg: #DCEBDD;
+    --alert-info: #6E5B2E;
+    --alert-info-bg: #F1E9D4;
+    --text-black: #000000;
+    --neutral-900: #000000;
+    --neutral-700: #000000;
+    --neutral-500: #5A5A5A;
+    --neutral-300: #D9D3C4;
+    --neutral-100: #FAF8F3;
+    --white: #ffffff;
+    --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-code: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, "Liberation Mono", monospace;
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+    --space-2xl: 3rem;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 2px rgba(74, 74, 74, 0.08);
+    --shadow-md: 0 4px 6px rgba(74, 74, 74, 0.12);
+    --shadow-lg: 0 10px 20px rgba(74, 74, 74, 0.15);
+}
+
+/* ======================================================================
+   2. Base elements and typography
+   ====================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+    font-family: var(--font-body), 'Segoe UI', Tahoma, Verdana, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text-black);
+    background: linear-gradient(135deg, var(--neutral-100) 0%, var(--white) 100%);
+    min-height: 100vh;
+    padding: var(--space-lg);
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--text-black);
+    line-height: 1.3;
+    margin-bottom: var(--space-md);
+}
+h1 { font-size: 2rem; font-weight: 800; }
+h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    padding-bottom: var(--space-sm);
+    border-bottom: 3px solid var(--primary-main);
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    margin-top: var(--space-lg);
+    padding-left: var(--space-sm);
+    border-left: 4px solid var(--primary-main);
+}
+h4 { font-size: 1.125rem; font-weight: 600; }
+p { margin-bottom: var(--space-md); }
+strong { font-weight: 700; color: var(--text-black); }
+em { font-style: italic; color: var(--text-black); }
+a {
+    color: var(--text-black);
+    text-decoration: none;
+    border-bottom: 2px solid var(--primary-main);
+    transition: all 0.2s ease;
+}
+a:hover { background: var(--primary-pale); border-bottom-color: var(--accent-teal); }
+ul, ol { margin-bottom: var(--space-md); padding-left: var(--space-lg); }
+li { margin-bottom: var(--space-sm); }
+ul li::marker { color: var(--accent-teal); }
+ol li::marker { color: var(--accent-teal); font-weight: 700; }
+code {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    background: var(--primary-pale);
+    color: var(--text-black);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+}
+pre {
+    background: #2E2E2E;
+    color: #f1ece0;
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    margin: var(--space-lg) 0;
+    position: relative;
+}
+pre::before {
+    content: 'STEPS';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary-main);
+    color: var(--text-black);
+    font-family: var(--font-heading);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: 0 var(--radius-md) 0 var(--radius-sm);
+}
+pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+thead { background: var(--primary-dark); color: var(--white); }
+th {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-align: left;
+    padding: var(--space-md) var(--space-lg);
+    color: var(--white);
+}
+td {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--neutral-300);
+    color: var(--text-black);
+}
+tbody tr:hover { background: var(--primary-pale); }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ======================================================================
+   3. Page layout: container, header, content area, footer
+   ====================================================================== */
+.course-container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+.module-header {
+    background: var(--primary-main);
+    color: var(--text-black);
+    padding: var(--space-lg) var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+.module-label {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: underline;
+    margin-bottom: var(--space-sm);
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.module-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.module-subtitle {
+    font-size: 1.125rem;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+    color: var(--text-black);
+}
+.content-area { padding: var(--space-xl); }
+.module-footer {
+    background: var(--primary-dark);
+    padding: var(--space-lg) var(--space-xl);
+    text-align: center;
+    border-top: 4px solid var(--primary-main);
+}
+.footer-text { font-size: 0.875rem; color: var(--white); margin: 0; }
+
+/* Variants — page layout */
+.module-header--hero { padding: var(--space-2xl) var(--space-xl); }
+.module-label--plain { text-decoration: none; }
+.module-footer--light { background: var(--neutral-100); border-top: 1px solid var(--neutral-300); }
+.module-footer--light .footer-text { color: var(--neutral-500); margin: 0 0 var(--space-md); }
+
+/* ======================================================================
+   4. Table of Contents (collapsible)
+   ====================================================================== */
+.toc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-xl);
+    background: var(--primary-pale);
+    border-bottom: 1px solid var(--neutral-300);
+}
+.toc-item {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+}
+.toc-item.current { background: var(--primary-main); }
+nav.toc.toc-collapsible { gap: 0; }
+nav.toc.toc-collapsible .toc-item {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                            padding-top 0.9s ease, padding-bottom 0.9s ease,
+                            border-width 0.9s ease, margin 0.9s ease;
+}
+nav.toc.toc-collapsible .toc-item.current {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    cursor: pointer;
+}
+nav.toc.toc-collapsible .toc-item.current::after {
+    content: ' \25BE Click to View';
+    font-size: 0.75em;
+}
+nav.toc.toc-collapsible.toc-expanded .toc-item {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    margin-bottom: var(--space-sm);
+}
+nav.toc.toc-collapsible.toc-expanded .toc-item.current::after { content: ' \25B4'; }
+nav.toc.toc-collapsible .toc-header {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    text-align: left;
+    color: var(--text-black);
+    text-decoration: underline;
+    background: var(--primary-main);
+    border-radius: var(--radius-md);
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                            padding-top 0.9s ease, padding-bottom 0.9s ease,
+                            border-width 0.9s ease, margin 0.9s ease;
+}
+nav.toc.toc-collapsible.toc-expanded .toc-header {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    padding-left: var(--space-md);
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--primary-main);
+    margin-bottom: var(--space-sm);
+}
+.solution-toggle.toc-expanded .solution-bar::after { content: ' \25B4'; }
+.solution-toggle.toc-expanded .solution-body { max-height: 4000px; opacity: 1; }
+
+/* The collapsible behavior applies once cpcc-course-design.js adds .toc-collapsible */
+
+/* ======================================================================
+   5. Content boxes, lists, tables, and code
+   ====================================================================== */
+.styled-list { list-style: none; padding-left: 0; }
+.styled-list li { position: relative; padding-left: var(--space-lg); margin-bottom: var(--space-sm); }
+.styled-list li::before {
+    content: '\25B8';
+    position: absolute;
+    left: 0;
+    color: var(--accent-teal);
+    font-weight: bold;
+}
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { position: relative; padding-left: 2rem; margin-bottom: var(--space-sm); }
+.checklist li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--accent-green-light);
+    color: var(--accent-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+.objectives-box {
+    background: linear-gradient(135deg, var(--primary-pale) 0%, var(--accent-teal-light) 100%);
+    border-left: 5px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.objectives-box h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    border-left: none;
+    padding-left: 0;
+}
+.objectives-box ol { margin-bottom: 0; }
+.tech-box {
+    background: var(--neutral-100);
+    border: 2px solid var(--neutral-500);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.tech-box .callout-title { padding-left: 0; color: var(--text-black); }
+.tech-box .callout-content { padding-left: 0; }
+.plain-box {
+    background: var(--primary-pale);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+}
+.plain-box .callout-title { padding-left: 0; color: var(--text-black); }
+.plain-box .callout-content { padding-left: 0; }
+.callout {
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+    position: relative;
+    overflow: hidden;
+}
+.callout::before {
+    position: absolute;
+    top: var(--space-md);
+    left: var(--space-md);
+    font-size: 1.5rem;
+}
+.callout-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+    color: var(--text-black);
+}
+.callout-content { ; }
+.callout-content p:last-child { margin-bottom: 0; }
+.callout-tip { background: var(--accent-green-light); border-left: 4px solid var(--accent-green); }
+.callout-warning { background: var(--alert-warning-bg); border-left: 4px solid var(--alert-warning); }
+.callout-danger { background: var(--alert-danger-bg); border-left: 4px solid var(--alert-danger); }
+.callout-info { background: var(--alert-info-bg); border-left: 4px solid var(--alert-info); }
+.key-concept {
+    background: linear-gradient(135deg, var(--accent-purple-light) 0%, var(--white) 100%);
+    border: 2px solid var(--accent-purple);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin: var(--space-xl) 0 var(--space-lg);
+    position: relative;
+}
+.key-concept::before {
+    content: 'KEY CONCEPT';
+    position: absolute;
+    top: -12px;
+    left: var(--space-lg);
+    background: var(--accent-purple);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+}
+.key-concept h4 { color: var(--text-black); margin-top: var(--space-sm); }
+.definition {
+    background: var(--neutral-100);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-md) 0;
+    border-left: 4px solid var(--accent-orange);
+}
+.definition-term {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: var(--text-black);
+    margin-bottom: var(--space-xs);
+}
+.definition-text { color: var(--text-black); margin-bottom: 0; }
+.table-container {
+    overflow-x: auto;
+    margin: var(--space-lg) 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+.references-section {
+    background: var(--neutral-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin: var(--space-xl) 0;
+    border-top: 3px solid var(--primary-main);
+}
+.references-section h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.references-section ul { padding-left: var(--space-lg); }
+.highlight {
+    background: linear-gradient(180deg, transparent 50%, var(--primary-light) 50%);
+    padding: 0 2px;
+}
+.progress-bar {
+    background: var(--neutral-300);
+    border-radius: var(--radius-xl);
+    height: 8px;
+    overflow: hidden;
+    margin: var(--space-lg) 0;
+}
+.progress-fill { background: var(--primary-main); height: 100%; border-radius: var(--radius-xl); }
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin-bottom: var(--space-xs);
+}
+.objectives-box--icon h3::before { content: '\1F3AF'; font-size: 1.25rem; }
+.callout--icon.callout-tip::before { content: '\1F4A1'; }
+.callout--icon.callout-warning::before { content: '\26A0\FE0F'; }
+.callout--icon.callout-danger::before { content: '\1F6A8'; }
+.callout--icon.callout-info::before { content: '\2139\FE0F'; }
+
+/* Variants — content boxes */
+.callout--icon .callout-title, .callout--icon .callout-content { padding-left: 2.5rem; }
+.objectives-box--plain { background: var(--primary-pale); }
+.key-concept--plain::before { content: 'KEY CONCEPT'; }
+
+/* ======================================================================
+   6. Labs, activities, and summaries
+   ====================================================================== */
+.activity-section {
+    background: linear-gradient(135deg, var(--accent-orange-light) 0%, var(--white) 100%);
+    border: 2px dashed var(--accent-orange);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.activity-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+.activity-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--accent-orange);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+.activity-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-black);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.activity-subtitle { font-size: 0.875rem; color: var(--neutral-500); margin: 0; }
+.lab-section {
+    background: linear-gradient(135deg, var(--accent-teal-light) 0%, var(--white) 100%);
+    border: 2px solid var(--accent-teal);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.lab-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-md);
+    border-bottom: 2px solid var(--accent-teal);
+}
+.lab-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--accent-teal);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+}
+.lab-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--text-black);
+    margin: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.lab-time {
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+.lab-time::before { content: '\23F1\FE0F'; }
+.lab-steps { counter-reset: lab-step; list-style: none; padding-left: 0; }
+.lab-steps li {
+    counter-increment: lab-step;
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: var(--space-lg);
+}
+.lab-steps li::before {
+    content: counter(lab-step);
+    position: absolute;
+    left: 0;
+    width: 2rem;
+    height: 2rem;
+    background: var(--accent-teal);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+}
+.summary-box {
+    background: var(--primary-dark);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.summary-box h3 {
+    color: var(--white);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    border-left: none;
+    padding-left: 0;
+}
+.summary-box h3::before { content: '\1F4CB'; }
+.summary-box ul { margin-bottom: 0; }
+.summary-box li { color: var(--white); }
+.summary-box li::marker { color: var(--primary-light); }
+
+/* Variants — labs */
+.lab-section--plain { background: var(--white); border-color: var(--primary-dark); }
+.lab-section--plain .lab-header { border-bottom-color: var(--primary-dark); }
+.lab-section--plain .lab-header { display: block; }
+.lab-section--plain .lab-title { font-size: 1.25rem; margin: var(--space-lg) 0 var(--space-md); }
+.summary-box--plain h3 { display: block; }
+.summary-box--plain h3::before { content: none; }
+
+/* ======================================================================
+   7. Assessments: questions, answer options, results
+   ====================================================================== */
+.assessment-section {
+    background: var(--primary-pale);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.assessment-header { text-align: center; margin-bottom: var(--space-xl); }
+.assessment-header h3 {
+    color: var(--text-black);
+    margin-top: 0;
+    border-left: none;
+    padding-left: 0;
+}
+.question-block {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+.question-number {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-black);
+    background: var(--primary-main);
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+.question-text { font-weight: 600; color: var(--text-black); margin-bottom: var(--space-md); }
+.answer-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    cursor: pointer;
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    color: var(--text-black);
+}
+.answer-option:hover { border-color: var(--primary-main); }
+.answer-option.selected { border-color: var(--primary-dark); background: var(--primary-pale); }
+.answer-option.correct { border-color: var(--accent-green); background: var(--accent-green-light); }
+.answer-option.incorrect { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.quiz-btn {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    padding: var(--space-sm) var(--space-xl);
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--primary-dark);
+    background: var(--primary-dark);
+    color: var(--white);
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-right: var(--space-sm);
+}
+.quiz-btn:hover { background: #333333; }
+.quiz-btn.secondary { background: var(--white); color: var(--primary-dark); }
+.quiz-btn.secondary:hover { background: var(--neutral-100); }
+#quizResults {
+    display:none;
+    background: var(--primary-pale);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-top: var(--space-lg);
+    text-align: center;
+    font-family: var(--font-heading);
+}
+#quizResults .score { font-size: 2rem; font-weight: 800; color: var(--text-black); }
+.mc-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+.mc-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    width: 100%;
+    text-align: left;
+    padding: var(--space-sm) var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    color: var(--text-black);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.mc-option:hover { border-color: var(--primary-main); background: var(--primary-pale); }
+.mc-option .mc-letter {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--neutral-100);
+    border: 2px solid var(--neutral-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-black);
+}
+.mc-option.selected {
+    border-color: var(--primary-main);
+    background: var(--primary-pale);
+    font-weight: 700;
+}
+.mc-option.selected .mc-letter { background: var(--primary-main); border-color: var(--primary-main); }
+.mc-option.graded-correct {
+    border-color: var(--alert-success);
+    background: var(--alert-success-bg);
+    font-weight: 700;
+}
+.mc-option.graded-correct .mc-letter {
+    background: var(--alert-success);
+    border-color: var(--alert-success);
+    color: var(--white);
+}
+.mc-option.graded-incorrect { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.mc-option.graded-incorrect .mc-letter {
+    background: var(--alert-danger);
+    border-color: var(--alert-danger);
+    color: var(--white);
+}
+.mc-option.graded-missed { border-color: var(--alert-success); border-style: dashed; }
+.question-block.unanswered-flag { border-color: var(--alert-warning); }
+.unanswered-note {
+    display: none;
+    margin-top: var(--space-sm);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--alert-warning);
+    font-family: var(--font-heading);
+}
+.question-block.unanswered-flag .unanswered-note { display: block; }
+.assessment-controls {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--neutral-300);
+}
+.btn-grade, .btn-reset {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 2px solid var(--primary-dark);
+}
+.btn-grade {
+    background: var(--primary-main);
+    color: var(--text-black);
+    border-color: var(--primary-main);
+    box-shadow: var(--shadow-sm);
+}
+.btn-grade:hover { background: var(--primary-light); }
+.btn-reset { background: var(--white); color: var(--text-black); }
+.btn-reset:hover { background: var(--neutral-100); }
+.results-summary {
+    display: none;
+    margin-top: var(--space-xl);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+}
+.results-summary.show { display: block; }
+.results-score {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: var(--space-sm);
+}
+.results-summary p { color: var(--white); margin-bottom: var(--space-sm); }
+.results-summary p:last-child { margin-bottom: 0; }
+
+/* Variant — questions whose answer state is shown by recoloring the border.
+   cpcc-course-design.js adds this class to every question it manages. */
+.question-block--stateful { border: 2px solid transparent; transition: border-color .15s ease; }
+
+/* ======================================================================
+   8. Forms and reflection fields
+   ====================================================================== */
+.reflection-form {
+    background: var(--primary-pale);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin: var(--space-xl) 0;
+}
+.field-group { margin-bottom: var(--space-lg); }
+.field-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-black);
+    margin-bottom: var(--space-xs);
+}
+.field-input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    color: var(--text-black);
+    background: var(--white);
+}
+.field-input:focus { outline: none; border-color: var(--primary-main); }
+.prompt-block {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-sm);
+}
+.prompt-stage {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-black);
+    background: var(--primary-main);
+    padding: 2px 10px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--space-sm);
+}
+.prompt-text { font-weight: 600; color: var(--text-black); margin-bottom: var(--space-md); }
+.prompt-textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: var(--space-md);
+    border: 2px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-black);
+    background: var(--white);
+    resize: vertical;
+}
+.prompt-textarea:focus {
+    outline: none;
+    border-color: var(--primary-main);
+    background: var(--primary-pale);
+}
+.word-count {
+    font-size: 0.85rem;
+    color: var(--neutral-500);
+    margin-top: var(--space-xs);
+    text-align: right;
+}
+.form-controls {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--neutral-300);
+}
+.btn-print {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: var(--space-md) var(--space-2xl);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 2px solid var(--primary-main);
+    background: var(--primary-main);
+    color: var(--text-black);
+    box-shadow: var(--shadow-sm);
+}
+.btn-print:hover { background: var(--primary-light); }
+.print-instructions {
+    display: none;
+    margin-top: var(--space-lg);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    background: var(--neutral-100);
+    border-left: 4px solid var(--primary-main);
+}
+.print-instructions.show { display: block; }
+.print-instructions p:last-child { margin-bottom: 0; }
+.empty-warning {
+    display: none;
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    background: var(--alert-warning-bg);
+    border-left: 4px solid var(--alert-warning);
+    font-weight: 700;
+}
+.empty-warning.show { display: block; }
+
+/* ======================================================================
+   9. Tickets: instruction block, ticket cards, collapsible solution
+   ====================================================================== */
+.instructions-card {
+    background: var(--neutral-100);
+    border: 2px solid var(--primary-dark);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--space-xl) var(--space-lg);
+    margin: 0 0 var(--space-xl);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.instructions-band, .ticket-band {
+    margin: 0 calc(-1 * var(--space-xl)) var(--space-lg);
+    padding: var(--space-md) var(--space-xl);
+    font-family: var(--font-heading);
+    font-weight: 800;
+}
+.instructions-band {
+    background: var(--primary-dark);
+    color: var(--white);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.instructions-card h3 { margin-top: var(--space-lg); }
+.instructions-card ol, .instructions-card ul { margin-bottom: var(--space-md); }
+.instructions-card li { margin-bottom: var(--space-sm); }
+.ticket-card {
+    background: var(--white);
+    border: 3px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    padding: 0 var(--space-xl) var(--space-lg);
+    margin: var(--space-xl) 0 calc(var(--space-xl) * 1.5);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+.ticket-band {
+    background: var(--primary-main);
+    color: var(--text-black);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.ticket-count { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+.ticket-title { font-size: 1.4rem; line-height: 1.25; }
+.ticket-meta { font-size: 0.85rem; font-weight: 600; }
+.solution-toggle { margin: var(--space-lg) 0; }
+.solution-bar {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--primary-main);
+    border: 2px solid var(--primary-main);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+.solution-bar::after { content: ' \25BE Click to View'; font-size: 0.75em; }
+.solution-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease, opacity 0.9s ease;
+}
+.solution-body > h3 { margin-top: var(--space-lg); }
+
+/* ======================================================================
+   10. Section navigator (accordion of guides)
+   ====================================================================== */
+.sn-nav {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-pale);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    margin: var(--space-lg) 0 var(--space-md);
+}
+.sn-header, .sn-current, .sn-item {
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--text-black);
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+}
+.sn-current { background: var(--primary-main); cursor: pointer; }
+.sn-current::after { content: ' \25BE Click to View'; font-size: 0.75em; }
+.sn-nav.sn-expanded .sn-current::after { content: ' \25B4'; }
+.sn-header { background: var(--primary-main); text-decoration: underline; }
+.sn-item { cursor: pointer; }
+.sn-item:hover { background: var(--primary-pale); }
+.sn-item.sn-selected { background: var(--primary-main); }
+.sn-header, .sn-item {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    border-width: 0;
+    transition: max-height 0.9s ease, opacity 0.9s ease,
+                                    padding-top 0.9s ease, padding-bottom 0.9s ease,
+                                    border-width 0.9s ease, margin 0.9s ease;
+}
+.sn-nav.sn-expanded .sn-header, .sn-nav.sn-expanded .sn-item {
+    max-height: 60px;
+    opacity: 1;
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+    border-width: 2px;
+    margin-bottom: var(--space-sm);
+}
+.sn-nav.sn-expanded .sn-header { order: -1; }
+.sn-panel {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease, opacity 0.9s ease;
+}
+.sn-panel.sn-open { opacity: 1; }
+.sn-panel-inner {
+    background: var(--white);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg) var(--space-xl);
+    margin-bottom: var(--space-lg);
+}
+.sn-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+.sn-btn {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-black);
+    background: var(--primary-main);
+    border: 2px solid var(--primary-main);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-lg);
+    cursor: pointer;
+}
+.sn-btn-secondary { background: var(--white); }
+
+/* ======================================================================
+   11. Utilities
+   ====================================================================== */
+.text-center { text-align: center; }
+.text-muted { color: var(--neutral-500); }
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.print-only { display: none; }
+
+/* ======================================================================
+   12. Other components from specialized pages
+   ====================================================================== */
+details.answer { margin-top: var(--space-sm); }
+details.answer summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text-black);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    border-bottom: 2px solid var(--primary-main);
+    display: inline-block;
+}
+details.answer .reveal {
+    margin-top: var(--space-sm);
+    padding: var(--space-md);
+    background: var(--accent-green-light);
+    border-radius: var(--radius-sm);
+    color: var(--text-black);
+}
+.section-divider {
+    border: none;
+    height: 6px;
+    margin: var(--space-2xl) 0;
+    background: linear-gradient(90deg, transparent 0%, var(--primary-main) 15%, var(--primary-light) 50%, var(--primary-main) 85%, transparent 100%);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+.pool-note {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--neutral-500);
+    margin-top: -0.75rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* ======================================================================
+   13. Responsive and print
+   ====================================================================== */
+@media (max-width: 768px) {
+    body { padding: var(--space-sm); }
+    .module-header { padding: var(--space-xl) var(--space-lg); }
+    .module-title { font-size: 1.75rem; }
+    .content-area { padding: var(--space-lg); }
+    h2 { font-size: 1.375rem; }
+    .lab-header, .activity-header { flex-direction: column; align-items: flex-start; }
+    .activity-header { flex-direction: column; align-items: flex-start; }
+    .assessment-controls { flex-direction: column; }
+    .btn-grade, .btn-reset { width: 100%; }
+    .form-controls { flex-direction: column; }
+    .btn-print { width: 100%; }
+}
+@media print {
+    body { background: white; padding: 0; }
+    .course-container { box-shadow: none; }
+    .toc { display: none; }
+    details.answer { display: none; }
+    .assessment-controls { display: none; }
+    body.page--print-summary .toc, body.page--print-summary .reflection-form, body.page--print-summary .plain-box, body.page--print-summary .callout, body.page--print-summary .table-container, body.page--print-summary .summary-box, body.page--print-summary .module-footer, body.page--print-summary .module-header {
+        display: none !important;
+    }
+    .print-only { display: block !important; }
+    body.page--print-summary .content-area { padding: 0; }
+    .print-only h2 { color: black; border-bottom: 3px solid black; padding-bottom: var(--space-sm); }
+    .print-only h3 {
+        color: black;
+        border-left: none;
+        padding-left: 0;
+        font-size: 1.1rem;
+        margin-top: var(--space-lg);
+    }
+    .print-only p { color: black; white-space: pre-wrap; }
+    .sn-nav, .sn-buttons { display: none; }
+    .sn-panel { max-height: none !important; opacity: 1 !important; }
+}
+@media print {
+    body { margin: 0; }
+    .course-container { max-width: 100%; }
+    .sn-nav, .sn-buttons { display: none; }
+    .sn-panel, .solution-body { max-height: none !important; opacity: 1 !important; }
+}
+
+/* ==========================================================================
+   PAGE ADJUSTMENTS: Hex Byte Match-Up Game
+   Additions on top of cpcc-course-design.css. Decorative icons are removed
+   per the course rule, and every color comes from the design tokens above.
+   ========================================================================== */
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 2px;
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+.lab-time::before { content: none; }
+.mono { font-family: var(--font-code); font-variant-numeric: tabular-nums; }
+.footer-text + .footer-text { margin-top: var(--space-xs); }
+kbd {
+    font-family: var(--font-code); font-size: 0.85em;
+    background: var(--white); border: 1px solid var(--neutral-500); border-bottom-width: 2px;
+    border-radius: var(--radius-sm); padding: 0 5px; color: var(--text-black);
+}
+
+/* ==========================================================================
+   HEX BYTE MATCH-UP GAME: GAME COMPONENTS (gold and charcoal)
+   Text on gold is always black. Gold alone never carries text on white.
+   ========================================================================== */
+.game-shell {
+    position: relative;
+    container-type: inline-size;
+    container-name: shell;
+    margin: var(--space-xl) 0;
+    border: 3px solid var(--primary-main);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    scroll-margin-top: var(--space-md);
+}
+.game-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--space-sm) var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--primary-dark);
+    color: var(--white);
+    border-bottom: 4px solid var(--primary-main);
+}
+h2.game-title { color: var(--white); margin: 0; padding: 0; border: 0; font-size: 1.375rem; }
+.game-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.game-badge {
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem;
+    background: var(--primary-main); color: var(--text-black);
+    padding: 2px 10px; border-radius: 999px;
+}
+.game-info { font-size: 0.875rem; color: var(--white); }
+.screen { padding: var(--space-lg); }
+
+/* Setup screen */
+.setup-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); margin-bottom: var(--space-lg); }
+.setup-intro { margin: 0; }
+.setup-top .best-line { margin-left: auto; text-align: right; font-weight: 700; }
+.opt-group { border: 0; margin: 0 0 var(--space-lg); padding: 0; min-width: 0; }
+.opt-group legend {
+    font-family: var(--font-heading); font-weight: 700; color: var(--text-black);
+    font-size: 1.0625rem; margin-bottom: var(--space-sm); padding: 0;
+}
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-sm); }
+.opt-card {
+    display: flex; gap: 10px; align-items: flex-start;
+    border: 2px solid var(--neutral-300); border-radius: var(--radius-md);
+    padding: 10px 12px; cursor: pointer; background: var(--white);
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.opt-card:hover { border-color: var(--primary-main); }
+.opt-card:has(input:checked) { border-color: var(--primary-dark); background: var(--primary-pale); }
+.opt-card:has(input:focus-visible) { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+.opt-card:has(input:disabled) { cursor: not-allowed; background: var(--neutral-100); }
+.opt-card input { margin-top: 5px; width: 18px; height: 18px; flex: none; accent-color: var(--primary-dark); }
+.opt-title { display: block; font-family: var(--font-heading); font-weight: 700; color: var(--text-black); line-height: 1.3; }
+.opt-desc { display: block; font-size: 0.9375rem; line-height: 1.45; color: var(--text-black); }
+.opt-card:has(input:disabled) .opt-title, .opt-card:has(input:disabled) .opt-desc { color: var(--neutral-500); }
+.opt-note { font-size: 0.9375rem; color: var(--text-black); margin: var(--space-sm) 0 0; }
+/* Timer and Play Game share one row: the switch on the left, Play Game on the right */
+.setup-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
+.setup-launch > .opt-group { flex: 1 1 320px; margin: 0; }
+.setup-actions { flex: 0 1 300px; display: flex; flex-direction: column; align-items: stretch; gap: var(--space-sm); text-align: center; }
+.btn.btn-play { min-height: 64px; padding: 14px 32px; font-size: 1.375rem; font-weight: 800; }
+@media (max-width: 640px) { .setup-actions { flex-basis: 100%; } }
+.best-line, .link-note { margin: 0; font-size: 0.9375rem; color: var(--text-black); }
+.link-note {
+    margin-top: var(--space-md); background: var(--alert-info-bg); border-left: 4px solid var(--alert-info);
+    padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md);
+}
+
+/* Buttons: gold with black text for the main action, white with charcoal for the rest */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 8px 18px;
+    border-radius: var(--radius-md); border: 2px solid var(--primary-dark);
+    background: var(--white); color: var(--text-black);
+    font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; line-height: 1.2;
+    cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { background: var(--neutral-100); }
+.btn-primary { background: var(--primary-main); border-color: var(--primary-main); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--primary-light); border-color: var(--primary-light); }
+.btn-small { min-height: 38px; padding: 6px 12px; font-size: 0.875rem; }
+.btn-quiet { border-color: var(--neutral-500); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* Heads-up display */
+.hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); }
+.hud-stats { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.stat { background: var(--primary-pale); border-bottom: 3px solid var(--primary-main); border-radius: var(--radius-md); padding: 4px 12px; min-width: 72px; }
+.stat-label { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-black); }
+.stat-value { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 1.25rem; line-height: 1.3; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.stat-value.bump { animation: bump 0.3s ease; }
+.hud-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.level-progress { margin: var(--space-md) 0 var(--space-sm); }
+.level-progress .progress-bar { margin: 0; height: 10px; }
+.level-progress .progress-label { color: var(--text-black); }
+.timer-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-sm); margin: var(--space-sm) 0 var(--space-md); }
+.timer-text { font-weight: 700; color: var(--text-black); font-size: 0.9375rem; font-variant-numeric: tabular-nums; min-width: 8.5em; }
+.timer-track { flex: 1 1 160px; height: 10px; background: var(--neutral-300); border-radius: 999px; overflow: hidden; }
+.timer-fill { height: 100%; width: 100%; background: var(--primary-dark); border-radius: 999px; }
+.timer-wrap.is-low .timer-fill { background: var(--alert-danger); }
+.timer-wrap.is-low .timer-text { color: var(--alert-danger); }
+
+/* Game Complete and pause windows */
+.overlay {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    padding: var(--space-lg);
+    background: rgba(46, 46, 46, 0.8);
+}
+.overlay-card { background: var(--white); border-top: 6px solid var(--primary-main); border-radius: var(--radius-lg); padding: var(--space-xl); max-width: 440px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); }
+.overlay-card h3 { margin-top: 0; color: var(--text-black); font-size: 1.5rem; border-left: none; padding-left: 0; }
+.overlay-card p { color: var(--text-black); }
+.lvl-next { background: var(--primary-pale); border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md); text-align: left; }
+.overlay-actions { justify-content: center; }
+
+/* End-of-game debrief */
+.sum-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+.sum-head h3 { margin: 0; color: var(--text-black); font-size: 1.625rem; }
+.sum-head h3:focus { outline: none; }
+.new-best { background: var(--primary-main); color: var(--text-black); border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 0.875rem; }
+.sum-reason { margin: var(--space-sm) 0 var(--space-md); color: var(--text-black); }
+.sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.sum-tile { background: var(--primary-pale); border-bottom: 3px solid var(--primary-main); border-radius: var(--radius-md); padding: 10px 12px; }
+.sum-tile .k { display: block; font-size: 0.8125rem; font-weight: 700; line-height: 1.3; color: var(--text-black); }
+.sum-tile .v { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 1.375rem; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.sum-sub { color: var(--text-black); margin: var(--space-lg) 0 var(--space-sm); }
+.sum-none { background: var(--alert-success-bg); border-left: 4px solid var(--alert-success); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); color: var(--text-black); }
+.sum-meta { font-size: 0.875rem; color: var(--neutral-500); margin-top: var(--space-sm); }
+.sum-export { border-top: 2px solid var(--neutral-300); margin-top: var(--space-lg); padding-top: var(--space-sm); }
+.name-field { display: flex; flex-direction: column; gap: 4px; max-width: 360px; margin: 0 0 var(--space-md); }
+.name-field label { font-weight: 700; color: var(--text-black); }
+.name-field input { min-height: 42px; border: 2px solid var(--neutral-500); border-radius: var(--radius-md); padding: 6px 10px; font: inherit; color: var(--text-black); background: var(--white); }
+.export-note { min-height: 1.5em; margin: var(--space-sm) 0 0; font-size: 0.9375rem; color: var(--text-black); }
+.over-actions { margin-top: var(--space-lg); }
+
+/* Timer switch */
+.switch {
+    position: relative; display: inline-flex; align-items: center; gap: 14px; cursor: pointer;
+    border: 2px solid var(--neutral-300); border-radius: var(--radius-md); padding: 10px 14px; background: var(--white);
+}
+.switch:hover { border-color: var(--primary-main); }
+.switch:has(input:checked) { border-color: var(--primary-dark); background: var(--primary-pale); }
+.switch:has(input:focus-visible) { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+.switch:has(input:disabled) { cursor: not-allowed; background: var(--neutral-100); border-color: var(--neutral-300); }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.switch-track {
+    position: relative; flex: none; width: 52px; height: 30px; border-radius: 999px;
+    border: 2px solid var(--primary-dark); background: var(--neutral-100); transition: background 0.15s ease;
+}
+.switch-thumb {
+    position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--primary-dark); transition: transform 0.15s ease;
+}
+.switch input:checked + .switch-track { background: var(--primary-main); }
+.switch input:checked + .switch-track .switch-thumb { transform: translateX(22px); }
+.switch input:disabled + .switch-track { border-color: var(--neutral-500); }
+.switch input:disabled + .switch-track .switch-thumb { background: var(--neutral-500); }
+.switch-state { font-weight: 800; min-width: 2.2em; }
+
+/* Motion */
+@keyframes rowIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes rowOut { to { opacity: 0; transform: scale(0.96); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes bump { 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@media (max-width: 600px) {
+    .game-shell { margin-left: calc(-1 * var(--space-lg) + 4px); margin-right: calc(-1 * var(--space-lg) + 4px); }
+    .lab-section { padding: var(--space-lg) var(--space-md); }
+}
+
+/* ==========================================================================
+   HEX BYTE MATCH-UP GAME: THE BOARD
+   Laid out like the prototype: tiles at the top, and below them the boxes,
+   each with its label underneath. The board uses the CPCC charcoal, so it
+   reads like the prototype's dark board. Every color comes from the tokens.
+   ========================================================================== */
+.hud { margin-bottom: var(--space-md); }
+
+/* Setup screen: two game choices */
+.setup-intro { margin: 0 0 var(--space-md); }
+.game-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.game-choices .choose-title { grid-column: 1 / -1; margin: 0; }
+@container shell (max-width: 560px) { .game-choices { grid-template-columns: minmax(0, 1fr); } }
+/* Each game is a column: its card, then its own Result window directly under it */
+.choice-col { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.choice-col > .choice { flex: 1 1 auto; }
+/* Where supported, the cards share one row and the Result windows share the next, so the two windows always line up */
+@supports (grid-template-rows: subgrid) {
+    .choice-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-sm); }
+}
+.choice { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); border: 2px solid var(--neutral-300); border-radius: var(--radius-md); background: var(--white); }
+.choice .btn-play { width: 100%; }
+.choice-desc { margin: 0; font-size: 0.9375rem; line-height: 1.45; color: var(--text-black); }
+/* The Result window uses the same look as the Time and Placed boxes above the board */
+.choice-result { display: flex; flex-direction: column; gap: 2px; padding: 6px var(--space-md) 8px; background: var(--primary-pale); border: 2px solid var(--neutral-300); border-bottom: 4px solid var(--primary-main); border-radius: var(--radius-md); }
+.choice-result-label { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; line-height: 1.4; color: var(--text-black); }
+.choice-best { margin: 0; font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 700; line-height: 1.4; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.choice-score { white-space: nowrap; }
+/* A link can choose a game: that game keeps the gold button, and the other becomes a plain button */
+.choice.is-other .btn-play { background: var(--white); border-color: var(--primary-dark); box-shadow: none; }
+.choice.is-other .btn-play:hover { background: var(--neutral-100); }
+.stat[hidden] { display: none; }
+
+.mu-wrap { container-type: inline-size; container-name: board; }
+.mu-board {
+    --mu-cols: 7;
+    --mu-rows: 3;
+    --mu-gap: 8px;
+    --mu-pad: var(--space-md);
+    --mu-bank-pad: 10px;
+    --mu-tile-h: 44px;
+    --mu-tile-x: 10px;
+    /* The longest tile is 9 characters of a monospace font (0.6 of the font size each), plus the tile's border and padding */
+    --mu-font: clamp(12px, calc(((100cqi - 2 * var(--mu-pad) - 2 * var(--mu-bank-pad) - 4px - (var(--mu-cols) - 1) * var(--mu-gap)) / var(--mu-cols) - var(--mu-tile-x)) / 5.4 - 0.5px), 16px);
+    background: var(--primary-dark);
+    border-radius: var(--radius-lg);
+    padding: var(--mu-pad);
+    color: var(--white);
+    -webkit-user-select: none;
+    user-select: none;
+}
+@container board (max-width: 740px) { .mu-board { --mu-cols: 5; --mu-rows: 5; } }
+@container board (max-width: 500px) {
+    .mu-board { --mu-cols: 3; --mu-rows: 7; --mu-gap: 5px; --mu-pad: 6px; --mu-bank-pad: 4px; --mu-tile-x: 6px; }
+    .mtile { padding: 4px 1px; }
+}
+
+.mu-grid { display: grid; grid-template-columns: repeat(var(--mu-cols), minmax(0, 1fr)); gap: var(--mu-gap); }
+
+/* The tiles area keeps its full size as tiles leave, so the boxes below never jump */
+.mu-bank {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid var(--neutral-500);
+    border-radius: var(--radius-md);
+    padding: var(--mu-bank-pad);
+    margin-bottom: var(--space-md);
+    transition: border-color 0.12s ease, background 0.12s ease;
+}
+.mu-bank.is-over { border-color: var(--primary-light); background: rgba(212, 175, 86, 0.2); }
+.mu-bank-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px var(--space-sm); min-height: 38px; margin-bottom: 6px; }
+.mu-bank-title { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; color: var(--white); }
+.mu-bank-count { font-weight: 600; margin-left: 4px; }
+.mu-bank-grid { align-content: start; min-height: calc(var(--mu-rows) * var(--mu-tile-h) + (var(--mu-rows) - 1) * var(--mu-gap)); }
+.btn.mu-return { min-height: 38px; background: var(--primary-main); border-color: var(--primary-main); }
+.btn.mu-return:hover { background: var(--primary-light); border-color: var(--primary-light); }
+
+/* Tiles */
+.mtile {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; min-width: 0; min-height: var(--mu-tile-h); padding: 4px 3px;
+    border: 2px solid var(--white); border-radius: var(--radius-md);
+    background: var(--white); color: var(--text-black);
+    font-family: var(--font-code); font-weight: 700; font-size: var(--mu-font); line-height: 1.2;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+    cursor: grab;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none; user-select: none;
+    transition: background 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.mtile:hover:not(:disabled):not([aria-pressed="true"]) { background: var(--primary-pale); }
+.mtile[aria-pressed="true"] { background: var(--primary-main); box-shadow: 0 0 0 3px var(--primary-light); }
+.mtile.is-dragging { opacity: 0.35; }
+.mtile:disabled { cursor: default; }
+.mu-board :focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+.mu-ghost {
+    position: fixed; left: 0; top: 0; z-index: 60; margin: 0;
+    pointer-events: none; opacity: 0.95;
+    background: var(--primary-pale); border-color: var(--primary-main);
+    box-shadow: var(--shadow-lg);
+}
+body.mu-dragging, body.mu-dragging * { cursor: grabbing !important; }
+
+/* Boxes, each with its label below */
+.mu-boxes { list-style: none; margin: 0; padding: 0; row-gap: calc(var(--mu-gap) + 6px); }
+.mu-cell { margin: 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+.mu-drop { display: flex; min-height: calc(var(--mu-tile-h) + 4px); padding: 2px; border-radius: var(--radius-md); }
+.mu-drop > * { flex: 1 1 auto; }
+.mslot {
+    width: 100%; min-height: var(--mu-tile-h); padding: 0;
+    border: 2px dashed var(--neutral-300); border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mslot:hover:not(:disabled), .mu-board.has-sel .mslot:not(:disabled) { border-color: var(--primary-light); }
+.mslot:hover:not(:disabled), .mu-drop.is-over .mslot { border-style: solid; border-color: var(--primary-light); background: rgba(212, 175, 86, 0.3); }
+.mslot:disabled { cursor: default; }
+.mu-drop.is-over .mtile { box-shadow: 0 0 0 3px var(--primary-light); }
+.mu-label {
+    display: block; text-align: center; white-space: nowrap;
+    font-family: var(--font-code); font-weight: 800; color: var(--white); line-height: 1.2;
+}
+.mu-label-hex { font-size: calc(var(--mu-font) * 1.45); }
+.mu-label-bin { font-size: calc(var(--mu-font) * 1.08); }
+
+/* Marks after Submit Answers: a ✓ or ✗ badge, never color alone */
+.mt-mark {
+    position: absolute; top: -9px; right: -9px; z-index: 1;
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--white);
+    display: none; align-items: center; justify-content: center;
+    font-family: var(--font-heading); font-size: 0.8125rem; font-weight: 800; line-height: 1; color: var(--white);
+}
+.mtile.is-right .mt-mark, .ans-box.is-right .mt-mark { display: flex; background: var(--alert-success); }
+.mtile.is-wrong .mt-mark, .ans-box.is-wrong .mt-mark { display: flex; background: var(--alert-danger); }
+.mtile.is-right { border-color: var(--accent-green); background: var(--accent-green-light); }
+.mtile.is-wrong { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.mu-board.is-marking .mu-bank .mtile, .mu-board.is-done .mu-bank .mtile { opacity: 0.4; }
+.mu-board.is-paused .mu-bank, .mu-board.is-paused .mu-boxes { visibility: hidden; }
+
+/* Submit Answers sits under the board, as in the prototype */
+.mu-submit-row { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); margin-top: var(--space-md); }
+.btn.mu-submit { min-height: 52px; min-width: 240px; padding: 10px 28px; font-size: 1.125rem; font-weight: 800; }
+.mu-status { margin: 0; min-height: 1.5em; max-width: 640px; text-align: center; font-weight: 600; color: var(--text-black); }
+.mu-status.is-info { background: var(--alert-info-bg); border-left: 4px solid var(--alert-info); border-radius: var(--radius-md); padding: 6px 12px; text-align: left; }
+
+/* Game Complete window */
+.overlay.overlay--top { align-items: flex-start; overflow-y: auto; padding-top: var(--space-xl); }
+.result-card { max-width: 480px; }
+.result-card h3 { margin-bottom: var(--space-md); }
+.result-card h3:focus { outline: none; }
+.res-grid { display: flex; justify-content: center; gap: var(--space-xl); margin-bottom: var(--space-sm); }
+.res-item[hidden] { display: none; }
+.res-k { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; color: var(--text-black); }
+.res-v { display: block; font-family: var(--font-heading); font-weight: 800; font-size: 2.5rem; line-height: 1.1; color: var(--text-black); font-variant-numeric: tabular-nums; }
+.res-small { font-size: 1.25rem; }
+.res-best { margin: 0 0 var(--space-md); font-size: 0.9375rem; }
+.res-actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-sm); max-width: 300px; margin: 0 auto; }
+.res-export { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 2px solid var(--neutral-300); text-align: left; }
+.res-export h4 { margin-bottom: var(--space-xs); }
+.res-export p { font-size: 0.9375rem; margin-bottom: var(--space-sm); }
+
+/* Show Answers: My Answers and Correct Answers */
+.answers { padding-top: var(--space-xs); }
+.ans-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); }
+.ans-head h3 { margin: 0; }
+.ans-head h3:focus { outline: none; }
+.ans-note { margin: var(--space-sm) 0; }
+.ans-wrap { container-type: inline-size; container-name: answers; background: var(--primary-dark); border-radius: var(--radius-lg); padding: var(--space-md) var(--space-md) var(--space-lg); }
+/* Read down each column, as in the prototype: each column is one row of the board */
+.ans-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 12px 20px; }
+@container answers (max-width: 700px) { .ans-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; } }
+@container answers (max-width: 420px) { .ans-list { grid-template-columns: minmax(0, 1fr); } }
+.ans-item { margin: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; }
+.ans-box {
+    position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 4px;
+    border: 2px solid var(--white); border-radius: var(--radius-md); background: var(--white); color: var(--text-black);
+    font-family: var(--font-code); font-weight: 700; font-size: 1rem; white-space: nowrap;
+}
+.ans-box.is-right { border-color: var(--accent-green); background: var(--accent-green-light); }
+.ans-box.is-wrong { border-color: var(--alert-danger); background: var(--alert-danger-bg); }
+.ans-box.is-empty { background: rgba(255, 255, 255, 0.1); border: 2px dashed var(--neutral-300); }
+.ans-label { min-width: 0; font-family: var(--font-code); font-weight: 800; color: var(--white); white-space: nowrap; font-size: 1.0625rem; }
+.ans-label.mu-label-hex { font-size: 1.375rem; }
+
+/* Tables on phones: tighter cells so every column stays in view */
+@media (max-width: 600px) {
+    .lab-section th, .lab-section td { padding: var(--space-sm) 10px; }
+}
+@media (max-width: 420px) {
+    .lab-section th, .lab-section td { padding: 6px 8px; font-size: 0.875rem; }
+}
+@media (max-width: 360px) {
+    .lab-section th, .lab-section td { padding: 6px 5px; font-size: 0.8125rem; }
+    .lab-section kbd { padding: 0 3px; }
+    /* The game cards and their Result windows keep matching side padding */
+    .choice, .choice-result { padding-left: 12px; padding-right: 12px; }
+}
+/* A table that still scrolls sideways can be reached and scrolled from the keyboard (set by the page script) */
+.table-container[tabindex]:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="course-container">
+
+    <!-- MODULE HEADER -->
+    <header class="module-header">
+        <div class="module-label">Module 4.C - Digital Learning Activity</div>
+        <h1 class="module-title">Hex Byte Match-Up Game</h1>
+        <p class="module-subtitle">Match each hexadecimal value with its 8-bit binary value. You will use these skills to read MAC addresses and IPv6 addresses.</p>
+    </header>
+
+    <main class="content-area" id="top">
+
+        <!-- LEARNING OBJECTIVES -->
+        <div class="objectives-box">
+            <h3 role="heading" aria-level="2">Learning Objectives</h3>
+            <p>After completing this activity, you will be able to:</p>
+            <ol>
+                <li>Identify the decimal value of each hexadecimal digit, from 0 through F</li>
+                <li>Convert two-digit hexadecimal numbers from 01 to FF into 8-bit binary</li>
+                <li>Convert 8-bit binary numbers into two-digit hexadecimal</li>
+            </ol>
+        </div>
+
+        <!-- HOW TO PLAY -->
+        <h2>How to Play</h2>
+        <div class="lab-section">
+            <div class="lab-header">
+                <div>
+                    <h3 class="lab-title">Game Instructions</h3>
+                    <p class="lab-time">Estimated Time: 10–15 minutes per session</p>
+                </div>
+            </div>
+
+            <p>This game provides you a fast, repeatable practice exercise matching bytes written in hexadecimal (hex) with the same bytes in binary. You are provided with either hex or binary data to be matched against the correct pair for a total of 21 pairs. Hex digits represent one group of four bits, with A to F being represented by decimal numbers of 10 to 15 respectively.</p>
+
+            <h4>Choose Your Interface</h4>
+            <ul class="checklist">
+                <li>Use a mouse, a touch screen, or a keyboard</li>
+                <li>Keep scratch paper nearby for your conversions</li>
+            </ul>
+
+            <ol class="lab-steps">
+                <li><strong>Choose Your Setup</strong><br>Choose Challenge Game or Practice Game. The Challenge Game has a clock that counts up from 0:00 until you submit, and your time goes on the results. The Practice Game has no clock, so you can take the time you need.</li>
+                <li><strong>Read the Board</strong><br>The top of the board holds 21 tiles. Below them are 21 empty boxes, each with a label under it. A box labeled in hex takes a binary tile, and a box labeled in binary takes a hex tile. Every tile has exactly one matching box, and each game deals 21 new values.</li>
+                <li><strong>Place the Tiles</strong><br>Drag each tile into the box above its match, or select a tile and then select a box. If you drop a tile on a box that is already filled, the tile that was there goes back to the top. If your tile came from another box, the two tiles trade places instead. No answers are marked until you submit.</li>
+                <li><strong>Submit Your Answers</strong><br>Select Submit Answers when you are ready. Then select Show Answers to compare My Answers with the Correct Answers.</li>
+                <li><strong>Submit Your Results</strong><br>When the game ends, review your results. Then download your PDF results for submission to the appropriate link in Canvas.</li>
+            </ol>
+
+            <h4>Controls</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Action</th><th scope="col">Mouse or touch</th><th scope="col">Keyboard</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Move a tile into a box</td><td>Drag the tile to the box, or select the tile and then the box. On a touch screen, hold the tile for a moment before you drag it.</td><td>Move to the tile, press <kbd>Enter</kbd>, move to the box, and press <kbd>Enter</kbd></td></tr>
+                        <tr><td>Move around the board</td><td>None</td><td>Arrow keys or <kbd>Tab</kbd></td></tr>
+                        <tr><td>Cancel a selection</td><td>Select the tile again</td><td><kbd>Shift</kbd></td></tr>
+                        <tr><td>Submit your answers</td><td>Submit Answers button</td><td>Move to Submit Answers and press <kbd>Enter</kbd></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Scoring</h4>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr><th scope="col">What happens</th><th scope="col">Result</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>A tile in its matching box</td><td>1 point</td></tr>
+                        <tr><td>A wrong tile or an empty box</td><td>0 points</td></tr>
+                        <tr><td>Your score</td><td>Points out of 21</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- ================= THE GAME ================= -->
+        <section class="game-shell" id="game" aria-labelledby="game-title">
+            <div class="game-bar">
+                <h2 class="game-title" id="game-title">Hex Byte Match-Up Game</h2>
+                <div class="game-meta">
+                    <span class="game-badge" id="mode-badge">Choose your game</span>
+                    <span class="game-info" id="game-info"></span>
+                </div>
+            </div>
+
+            <!-- SETUP SCREEN -->
+            <div class="screen screen-setup" id="screen-setup">
+                <p class="setup-intro">Drag and drop each tile into the box above its match. Choose a game to start.</p>
+                <div class="game-choices" role="group" aria-labelledby="choose-title">
+                    <h3 class="choose-title" id="choose-title">Choose Your Game</h3>
+                    <div class="choice-col">
+                        <div class="choice" id="choice-practice">
+                            <button type="button" class="btn btn-primary btn-play" id="btn-practice" aria-describedby="desc-practice best-practice">Practice Game</button>
+                            <p class="choice-desc" id="desc-practice">No clock. Take the time you need.</p>
+                        </div>
+                        <div class="choice-result" id="result-practice">
+                            <p class="choice-result-label">Result</p>
+                            <p class="choice-best" id="best-practice">No score yet in this browser.</p>
+                        </div>
+                    </div>
+                    <div class="choice-col">
+                        <div class="choice" id="choice-challenge">
+                            <button type="button" class="btn btn-primary btn-play" id="btn-challenge" aria-describedby="desc-challenge best-challenge">Challenge Game</button>
+                            <p class="choice-desc" id="desc-challenge">A clock counts up from 0:00 until you submit. Your highest result is retained under result, for continued practice.</p>
+                        </div>
+                        <div class="choice-result" id="result-challenge">
+                            <p class="choice-result-label">Result</p>
+                            <p class="choice-best" id="best-challenge">No score yet in this browser.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="link-note" id="link-note" hidden></p>
+            </div>
+
+            <!-- PLAY SCREEN -->
+            <div class="screen screen-play" id="screen-play" hidden>
+                <div id="play-main">
+                    <div class="hud">
+                        <div class="hud-stats">
+                            <div class="stat" id="stat-clock"><span class="stat-label">Time</span><span class="stat-value" id="hud-clock" role="timer">0:00</span></div>
+                            <div class="stat"><span class="stat-label" id="lbl-placed">Placed</span><span class="stat-value" id="hud-placed">0 of 21</span></div>
+                        </div>
+                        <div class="hud-actions">
+                            <button type="button" class="btn btn-small" id="btn-pause">Pause (P)</button>
+                        </div>
+                    </div>
+
+                    <div class="mu-wrap" id="board-wrap">
+                        <div class="mu-board" id="board">
+                            <div class="mu-bank" id="bank" role="group" aria-labelledby="bank-title">
+                                <div class="mu-bank-head">
+                                    <p class="mu-bank-title" id="bank-title">Tiles <span class="mu-bank-count" id="bank-count">21 left</span></p>
+                                    <button type="button" class="btn btn-small mu-return" id="btn-return" hidden>Return to Tiles</button>
+                                </div>
+                                <div class="mu-grid mu-bank-grid" id="bank-grid"></div>
+                            </div>
+                            <p class="sr-only" id="boxes-title">Boxes</p>
+                            <ol class="mu-grid mu-boxes" id="boxes" aria-labelledby="boxes-title"></ol>
+                        </div>
+                    </div>
+
+                    <div class="mu-submit-row">
+                        <button type="button" class="btn btn-primary mu-submit" id="btn-submit">Submit Answers</button>
+                        <p class="mu-status" id="play-status" role="status"></p>
+                    </div>
+                </div>
+
+                <!-- SHOW ANSWERS -->
+                <section class="answers" id="answers" aria-labelledby="ans-title" hidden>
+                    <div class="ans-head">
+                        <h3 id="ans-title" tabindex="-1">My Answers</h3>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-primary" id="btn-ans-toggle">Correct Answers</button>
+                            <button type="button" class="btn" id="btn-ans-back">Back to Results</button>
+                        </div>
+                    </div>
+                    <p class="ans-note" id="ans-note"></p>
+                    <div class="ans-wrap">
+                        <ol class="ans-list" id="ans-list"></ol>
+                    </div>
+                </section>
+
+                <!-- GAME COMPLETE WINDOW -->
+                <div class="overlay overlay--top" id="overlay-result" role="dialog" aria-modal="true" aria-labelledby="res-title" hidden>
+                    <div class="overlay-card result-card">
+                        <h3 id="res-title" tabindex="-1">Game Complete</h3>
+                        <div class="res-grid">
+                            <div class="res-item"><span class="res-k">Score</span><span class="res-v" id="res-score">0/21</span></div>
+                            <div class="res-item" id="res-time-wrap"><span class="res-k">Time</span><span class="res-v" id="res-time">0.0s</span></div>
+                        </div>
+                        <p class="res-best"><span class="new-best" id="new-best" hidden>New best score</span> <span id="res-best"></span></p>
+                        <div class="res-actions">
+                            <button type="button" class="btn btn-primary" id="btn-show">Show Answers</button>
+                            <button type="button" class="btn" id="btn-again">Start Again</button>
+                            <button type="button" class="btn" id="btn-settings">Change Game</button>
+                        </div>
+                        <div class="res-export">
+                            <h4>Save Your Results</h4>
+                            <p>Add your name, then download your results as a PDF to submit in Canvas.</p>
+                            <div class="name-field">
+                                <label for="student-name">Your name</label>
+                                <input id="student-name" type="text" autocomplete="name" maxlength="80">
+                            </div>
+                            <button type="button" class="btn" id="btn-download">Download Summary (PDF)</button>
+                            <p class="export-note" id="export-note" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAUSE WINDOW -->
+                <div class="overlay" id="overlay-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+                    <div class="overlay-card">
+                        <h3 id="pause-title">Paused</h3>
+                        <p>The board is hidden and the clock is stopped while the game is paused.</p>
+                        <button type="button" class="btn btn-primary" id="btn-resume">Resume</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sr-only" id="sr-live" aria-live="polite" aria-atomic="true"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="module-footer">
+        <p class="footer-text">© 2026 Central Piedmont Community College | Information Technology Division</p>
+    </footer>
+</div>
+
+<script id="hbm-core">
+/* =================================================================
+   HEX BYTE MATCH-UP GAME: GAME LOGIC
+   Pure functions only. Nothing in this block touches the page.
+   ================================================================= */
+var HBMCore = (function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+     GAME SETTINGS: instructors can tune the game here.
+     Save the file and reload the page.
+     --------------------------------------------------------------- */
+  var SETTINGS = {
+    pairs: 21,              // tiles and boxes on every board (the prototype uses 21)
+    binaryBoxes: 7,         // boxes labeled in binary, which take hex tiles; the other boxes are labeled in hex and take binary tiles
+    lowest: 1,              // smallest value dealt: 01 (00 is never used)
+    highest: 255,           // largest value dealt: FF
+    markSeconds: 0.09,      // time between the check marks after Submit Answers
+    touchHoldSeconds: 0.22  // on a touch screen, hold a tile this long before dragging it
+  };
+
+  // 74 becomes [0, 1, 0, 0, 1, 0, 1, 0]
+  function toBits(value) {
+    var out = [];
+    for (var p = 128; p >= 1; p >>= 1) out.push(value & p ? 1 : 0);
+    return out;
+  }
+  // 74 becomes "0100 1010"
+  function formatBits(value) {
+    var s = toBits(value).join('');
+    return s.slice(0, 4) + ' ' + s.slice(4);
+  }
+  // 74 becomes "4A"; 8 becomes "08"
+  function toHex(value) {
+    var s = Number(value).toString(16).toUpperCase();
+    return s.length < 2 ? '0' + s : s;
+  }
+  // For screen readers: one digit at a time, with a pause between the groups of four bits
+  function spokenValue(kind, value) {
+    if (kind === 'hex') return 'hex ' + toHex(value).split('').join(' ');
+    var b = toBits(value);
+    return 'binary ' + b.slice(0, 4).join(' ') + ', ' + b.slice(4).join(' ');
+  }
+  function shuffle(list, rand) {
+    rand = rand || Math.random;
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(rand() * (i + 1)), t = list[i];
+      list[i] = list[j];
+      list[j] = t;
+    }
+    return list;
+  }
+
+  /* ---------------------------------------------------------------
+     DEALING A BOARD
+     Each game picks new values. No value is used twice, so every tile
+     has exactly one box that matches it. A pair's tile and box share
+     the same id; the tile is in the right box when the ids match.
+     --------------------------------------------------------------- */
+  function deal(rand) {
+    rand = rand || Math.random;
+    var s = SETTINGS, pool = [], i;
+    var count = Math.max(1, Math.min(s.pairs, s.highest - s.lowest + 1));
+    for (i = s.lowest; i <= s.highest; i++) pool.push(i);
+    shuffle(pool, rand);
+    var values = pool.slice(0, count);
+    var binCount = Math.max(0, Math.min(s.binaryBoxes, count));
+    // The values are already in random order, so taking the first ones for binary boxes is a random choice too.
+    var pairs = values.map(function (v, k) {
+      var box = k < binCount ? 'bin' : 'hex';
+      return { id: 'p' + k, value: v, box: box, label: box === 'hex' ? toHex(v) : formatBits(v), tile: box === 'hex' ? formatBits(v) : toHex(v) };
+    });
+    var ids = pairs.map(function (p) { return p.id; });
+    return { pairs: pairs, bank: shuffle(ids.slice(), rand), boxes: shuffle(ids.slice(), rand) };
+  }
+
+  // boxes: box ids in board order. inBox: { box id: tile id }. An empty box counts as wrong.
+  function grade(boxes, inBox) {
+    var out = { right: 0, wrong: 0, empty: 0, total: boxes.length, items: [] };
+    boxes.forEach(function (b) {
+      var t = (inBox && inBox[b]) || null, ok = t === b;
+      if (!t) out.empty++;
+      else if (ok) out.right++;
+      else out.wrong++;
+      out.items.push({ box: b, tile: t, ok: ok });
+    });
+    return out;
+  }
+
+  // A higher score is better. In the timed game, a faster time breaks a tie.
+  function isBetter(result, best, timed) {
+    if (!best || !isFinite(best.score)) return true;
+    if (result.score !== best.score) return result.score > best.score;
+    return !!timed && isFinite(result.time) && (!isFinite(best.time) || result.time < best.time);
+  }
+
+  // Results time, like the prototype: 9.7s, or 1:05.3 past one minute
+  function formatTime(sec) {
+    var t = Math.floor(Math.max(0, Number(sec) || 0) * 10 + 1e-6) / 10;
+    if (t < 60) return t.toFixed(1) + 's';
+    var m = Math.floor(t / 60), s = Math.round((t - m * 60) * 10) / 10;
+    return m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+  }
+  // The clock during play: 0:05, 1:30
+  function clockText(sec) {
+    var t = Math.floor(Math.max(0, Number(sec) || 0)), m = Math.floor(t / 60), s = t - m * 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  // Link settings: ?game=challenge or ?game=practice, or the short codes #challenge and #practice.
+  // Older links still work: ?timer=on and #timed choose the Challenge Game; ?timer=off, #untimed, and #notimer choose the Practice Game.
+  function gameWord(val) {
+    if (val === 'practice' || val === 'untimed' || val === 'notimer') return 'practice';
+    if (val === 'challenge' || val === 'timed' || val === 'timer') return 'challenge';
+    return null;
+  }
+  function parseQuery(search) {
+    var out = {}, q = String(search || '').replace(/^\?/, '');
+    if (!q) return out;
+    q.split('&').forEach(function (pair) {
+      var bits = pair.split('='), key, val;
+      try {
+        key = decodeURIComponent(bits[0] || '').toLowerCase().trim();
+        val = decodeURIComponent((bits[1] || '').replace(/\+/g, ' ')).toLowerCase().trim();
+      } catch (e) { return; }
+      if ((key === 'game' || key === 'mode') && gameWord(val)) out.game = gameWord(val);
+      else if (key === 'timer' && (val === 'on' || val === 'off')) out.game = val === 'off' ? 'practice' : 'challenge';
+    });
+    return out;
+  }
+  function parseHash(hash) {
+    var out = {}, h = String(hash || '').replace(/^#/, '').toLowerCase();
+    if (gameWord(h)) out.game = gameWord(h);
+    return out;
+  }
+  function linkOptions(search, hash) {
+    var out = parseQuery(search), h = parseHash(hash);
+    for (var k in h) if (Object.prototype.hasOwnProperty.call(h, k)) out[k] = h[k];
+    return out;
+  }
+
+  /* ---------------------------------------------------------------
+     PRACTICE SUMMARY PDF
+     A small PDF writer, so the page needs no outside library. It uses
+     Helvetica, a font every PDF reader has built in. That font covers
+     Western European letters; other letters lose their accent marks
+     (Nguyễn prints as Nguyen) and anything else prints as ?.
+     --------------------------------------------------------------- */
+  var HELV = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,
+    278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,
+    667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,
+    333,500,278,556,500,722,500,500,500,334,260,334,584];
+  var HELV_BOLD = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,
+    556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,
+    722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,
+    611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+  var WIN_ANSI_EXTRA = { 8364: 128, 8218: 130, 402: 131, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 710: 136, 8240: 137,
+    352: 138, 8249: 139, 338: 140, 381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151,
+    732: 152, 8482: 153, 353: 154, 8250: 155, 339: 156, 382: 158, 376: 159 };
+  var PDF_COLOR = { ink: '0 0 0', white: '1 1 1', charcoal: '0.290 0.290 0.290', gold: '0.722 0.588 0.180', rule: '0.851 0.827 0.769' };
+
+  function winAnsiChar(ch) {
+    var c = ch.codePointAt(0);
+    if (c >= 32 && c <= 126) return ch;
+    if (c >= 160 && c <= 255) return String.fromCharCode(c);
+    if (WIN_ANSI_EXTRA[c]) return String.fromCharCode(WIN_ANSI_EXTRA[c]);
+    if (c >= 0x300 && c <= 0x36f) return '';
+    var base = ch.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    if (base && base !== ch) return Array.from(base).map(winAnsiChar).join('');
+    return '?';
+  }
+  // Converts text to the single-byte WinAnsi code page the built-in fonts use
+  function winAnsi(str) {
+    var s = String(str == null ? '' : str).normalize('NFC')
+      .replace(/\s*→\s*/g, ' to ').replace(/−/g, '-').replace(/[   \t\r\n]/g, ' ');
+    return Array.from(s).map(winAnsiChar).join('');
+  }
+  function pdfWidth(enc, size, bold) {
+    var t = bold ? HELV_BOLD : HELV, w = 0;
+    for (var i = 0; i < enc.length; i++) {
+      var c = enc.charCodeAt(i);
+      w += (c >= 32 && c <= 126) ? t[c - 32] : 556;
+    }
+    return w * size / 1000;
+  }
+  function pdfString(enc) {
+    var out = '(';
+    for (var i = 0; i < enc.length; i++) {
+      var c = enc.charCodeAt(i);
+      if (c === 40 || c === 41 || c === 92) out += '\\' + enc.charAt(i);
+      else if (c < 32 || c > 126) out += '\\' + ('00' + c.toString(8)).slice(-3);
+      else out += enc.charAt(i);
+    }
+    return out + ')';
+  }
+  function pdfNum(v) { return String(Math.round(v * 100) / 100); }
+
+  // d: { org, title, info: [[label, value]], statsTitle, stats: [[label, value]],
+  //      missedTitle, missedColumns: [4 labels], missed: [{prompt, type, answer, misses}],
+  //      emptyMissedText, footer }  Returns the PDF file as bytes (US Letter).
+  function summaryPdf(d) {
+    var W = 612, H = 792, M = 54, BOTTOM = 72, ROW = 20;
+    var K = PDF_COLOR, pages = [], ops = null, y = 0;
+    function fitEnc(e, maxW, size, bold) {
+      if (pdfWidth(e, size, bold) <= maxW) return e;
+      while (e.length > 1 && pdfWidth(e + '...', size, bold) > maxW) e = e.slice(0, -1);
+      return e + '...';
+    }
+    function fit(s, maxW, size, bold) { return fitEnc(winAnsi(s), maxW, size, bold); }
+    function wrap(s, maxW, size, bold) {
+      var words = winAnsi(s).split(' '), lines = [], line = '';
+      for (var i = 0; i < words.length; i++) {
+        var t = line ? line + ' ' + words[i] : words[i];
+        if (!line || pdfWidth(t, size, bold) <= maxW) line = t;
+        else { lines.push(line); line = words[i]; }
+      }
+      lines.push(line);
+      return lines.map(function (ln) { return fitEnc(ln, maxW, size, bold); });
+    }
+    function text(e, x, yy, size, bold, color) {
+      ops.push('BT ' + (color || K.ink) + ' rg /' + (bold ? 'F2' : 'F1') + ' ' + size + ' Tf 1 0 0 1 ' + pdfNum(x) + ' ' + pdfNum(yy) + ' Tm ' + pdfString(e) + ' Tj ET');
+    }
+    function rect(x, yy, w, h, color) { ops.push(color + ' rg ' + pdfNum(x) + ' ' + pdfNum(yy) + ' ' + pdfNum(w) + ' ' + pdfNum(h) + ' re f'); }
+    function rule(yy) { ops.push(K.rule + ' RG 0.75 w ' + M + ' ' + pdfNum(yy) + ' m ' + (W - M) + ' ' + pdfNum(yy) + ' l S'); }
+    function newPage() {
+      ops = [];
+      pages.push(ops);
+      if (pages.length === 1) {
+        rect(0, H - 96, W, 96, K.gold);
+        text(fit(String(d.org).toUpperCase(), W - 2 * M, 9, true), M, H - 36, 9, true);
+        text(fit(d.title, W - 2 * M, 20, true), M, H - 66, 20, true);
+        y = H - 96 - 26;
+      } else {
+        rect(0, H - 36, W, 36, K.gold);
+        text(fit(d.title + ' (continued)', W - 2 * M, 11, true), M, H - 23, 11, true);
+        y = H - 36 - 24;
+      }
+    }
+    function room(h, onBreak) { if (y - h < BOTTOM) { newPage(); if (onBreak) onBreak(); } }
+    function heading(s) {
+      room(34);
+      rect(M, y - 17, 4, 17, K.gold);
+      text(fit(s, W - 2 * M - 12, 13, true), M + 12, y - 13, 13, true);
+      y -= 28;
+    }
+
+    newPage();
+    d.info.forEach(function (pair) {
+      var label = winAnsi(pair[0] + ': '), lw = pdfWidth(label, 11, true);
+      wrap(pair[1], W - 2 * M - lw, 11, false).forEach(function (ln, i) {
+        room(16);
+        if (i === 0) text(label, M, y - 12, 11, true);
+        text(ln, M + lw, y - 12, 11, false);
+        y -= 16;
+      });
+    });
+    y -= 10;
+    heading(d.statsTitle);
+    rule(y);
+    d.stats.forEach(function (pair) {
+      room(ROW);
+      text(fit(pair[0], 292, 10.5, true), M + 8, y - 14, 10.5, true);
+      text(fit(pair[1], W - M - (M + 310) - 8, 10.5, false), M + 310, y - 14, 10.5, false);
+      y -= ROW;
+      rule(y);
+    });
+    y -= 18;
+    heading(d.missedTitle);
+    if (!d.missed.length) {
+      wrap(d.emptyMissedText, W - 2 * M, 11, false).forEach(function (ln) { room(16); text(ln, M, y - 12, 11, false); y -= 16; });
+    } else {
+      var X = [M + 8, M + 198, M + 328, M + 448], MAXW = [182, 122, 112, 48];
+      var head = function () {
+        rect(M, y - ROW, W - 2 * M, ROW, K.charcoal);
+        d.missedColumns.forEach(function (h, i) { text(fit(h, MAXW[i], 10.5, true), X[i], y - 14, 10.5, true, K.white); });
+        y -= ROW;
+      };
+      room(ROW * 2);
+      head();
+      d.missed.forEach(function (m) {
+        room(ROW, function () { heading(d.missedTitle + ' (continued)'); head(); });
+        [m.prompt, m.type, m.answer, String(m.misses)].forEach(function (v, i) { text(fit(v, MAXW[i], 10.5, false), X[i], y - 14, 10.5, false); });
+        y -= ROW;
+        rule(y);
+      });
+    }
+    var total = pages.length;
+    pages.forEach(function (p, i) {
+      ops = p;
+      rect(0, 0, W, 40, K.charcoal);
+      rect(0, 40, W, 3, K.gold);
+      var pageLabel = winAnsi('Page ' + (i + 1) + ' of ' + total);
+      text(fit(d.footer, W - 2 * M - 90, 8.5, false), M, 16, 8.5, false, K.white);
+      text(pageLabel, W - M - pdfWidth(pageLabel, 8.5, false), 16, 8.5, false, K.white);
+    });
+
+    var objs = [];
+    objs[1] = '<< /Type /Catalog /Pages 2 0 R /Lang (en-US) /ViewerPreferences << /DisplayDocTitle true >> >>';
+    objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    objs[5] = '<< /Title ' + pdfString(winAnsi(d.title)) + ' /Creator (Hex Byte Match-Up Game) /Producer (Hex Byte Match-Up Game) >>';
+    var kids = [];
+    pages.forEach(function (p, i) {
+      var pageObj = 6 + i * 2, contentObj = pageObj + 1, stream = p.join('\n');
+      objs[pageObj] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentObj + ' 0 R >>';
+      objs[contentObj] = '<< /Length ' + stream.length + ' >>\nstream\n' + stream + '\nendstream';
+      kids.push(pageObj + ' 0 R');
+    });
+    objs[2] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pages.length + ' >>';
+    var out = '%PDF-1.4\n%âãÏÓ\n', offsets = [], k;
+    for (k = 1; k < objs.length; k++) { offsets[k] = out.length; out += k + ' 0 obj\n' + objs[k] + '\nendobj\n'; }
+    var xref = out.length;
+    out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+    for (k = 1; k < objs.length; k++) out += ('0000000000' + offsets[k]).slice(-10) + ' 00000 n \n';
+    out += 'trailer\n<< /Size ' + objs.length + ' /Root 1 0 R /Info 5 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    var bytes = new Uint8Array(out.length);
+    for (k = 0; k < out.length; k++) bytes[k] = out.charCodeAt(k) & 255;
+    return bytes;
+  }
+
+  return {
+    summaryPdf: summaryPdf, winAnsi: winAnsi, pdfWidth: pdfWidth,
+    SETTINGS: SETTINGS, toBits: toBits, formatBits: formatBits, toHex: toHex, spokenValue: spokenValue,
+    shuffle: shuffle, deal: deal, grade: grade, isBetter: isBetter, formatTime: formatTime, clockText: clockText,
+    parseQuery: parseQuery, parseHash: parseHash, linkOptions: linkOptions
+  };
+})();
+</script>
+
+<script>
+/* =================================================================
+   HEX BYTE MATCH-UP GAME: PAGE AND GAME INTERFACE
+   ================================================================= */
+(() => {
+  'use strict';
+  const C = window.HBMCore;
+  const S = C.SETTINGS;
+  const $ = (id) => document.getElementById(id);
+
+  const els = {
+    shell: $('game'), badge: $('mode-badge'), info: $('game-info'),
+    setup: $('screen-setup'), linkNote: $('link-note'),
+    btnChallenge: $('btn-challenge'), btnPractice: $('btn-practice'), bestChallenge: $('best-challenge'), bestPractice: $('best-practice'),
+    choiceChallenge: $('choice-challenge'), choicePractice: $('choice-practice'),
+    playScreen: $('screen-play'), playMain: $('play-main'),
+    clockStat: $('stat-clock'), clock: $('hud-clock'), placedLabel: $('lbl-placed'), placed: $('hud-placed'), pause: $('btn-pause'),
+    board: $('board'), bank: $('bank'), bankGrid: $('bank-grid'), bankCount: $('bank-count'), returnBtn: $('btn-return'),
+    boxes: $('boxes'), submit: $('btn-submit'), status: $('play-status'), sr: $('sr-live'),
+    answers: $('answers'), ansTitle: $('ans-title'), ansNote: $('ans-note'), ansToggle: $('btn-ans-toggle'), ansBack: $('btn-ans-back'), ansList: $('ans-list'),
+    ovResult: $('overlay-result'), resTitle: $('res-title'), resScore: $('res-score'), resTimeWrap: $('res-time-wrap'), resTime: $('res-time'),
+    resBest: $('res-best'), newBest: $('new-best'), show: $('btn-show'), again: $('btn-again'), settings: $('btn-settings'),
+    name: $('student-name'), download: $('btn-download'), exportNote: $('export-note'),
+    ovPause: $('overlay-pause'), resume: $('btn-resume')
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const setInert = (el, on) => { el.inert = on; el.toggleAttribute('inert', on); };
+
+  // Best scores live only in this browser. Storage can be missing, so every call is guarded.
+  const store = {
+    get(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, val) { try { window.localStorage.setItem(key, val); } catch (e) { /* storage blocked */ } }
+  };
+  const bestKey = (timer) => 'hbm-best-v1-' + timer;
+  function getBest(timer) {
+    try {
+      const v = JSON.parse(store.get(bestKey(timer)));
+      return v && Number.isFinite(v.score) ? v : null;
+    } catch (e) { return null; }
+  }
+  const setBest = (timer, v) => store.set(bestKey(timer), JSON.stringify(v));
+
+  const state = {
+    screen: 'setup',        // setup, play, paused, marking, results, answers
+    timer: 'on',
+    deal: null, byId: {},
+    loc: {},                // tile id: box id, or null while the tile is in the tiles area
+    inBox: {},              // box id: tile id
+    sel: null, armed: false,
+    clockBase: 0, clockFrom: 0, running: false,
+    result: null, view: 'mine', linkChoice: null,
+    drag: null, suppress: null, timers: []
+  };
+  const timed = () => state.timer === 'on';
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); state.timers.push(t); return t; };
+  const clearTimers = () => { state.timers.forEach(clearTimeout); state.timers = []; };
+  const tileEl = new Map();
+  const boxEl = new Map();
+
+  const tileKind = (p) => (p.box === 'hex' ? 'bin' : 'hex');
+  const tileSpoken = (id) => { const p = state.byId[id]; return C.spokenValue(tileKind(p), p.value); };
+  const boxSpoken = (id) => { const p = state.byId[id]; return C.spokenValue(p.box, p.value); };
+  const placedCount = () => Object.keys(state.inBox).length;
+  const visibleBank = () => Array.from(els.bankGrid.querySelectorAll('.mtile'));
+
+  /* ---------- messages ---------- */
+  let srTimer = 0;
+  function announce(msg) {
+    clearTimeout(srTimer);
+    els.sr.textContent = '';
+    srTimer = setTimeout(() => { els.sr.textContent = msg; }, 60);
+  }
+  function status(msg, type) {
+    els.status.textContent = msg;
+    els.status.className = 'mu-status' + (type ? ' is-' + type : '');
+  }
+  // The Challenge Game has the clock (timer 'on'); the Practice Game has none (timer 'off').
+  const GAME = { on: 'Challenge Game', off: 'Practice Game' };
+  const scoreText = (best, timer) => best.score + '/' + S.pairs + (timer === 'on' && Number.isFinite(best.time) ? ' in ' + C.formatTime(best.time) : '');
+  function bestText(best, timer) {
+    if (!best) return 'No ' + GAME[timer] + 's yet in this browser.';
+    return 'Best ' + GAME[timer] + ' in this browser: ' + scoreText(best, timer);
+  }
+
+  /* ---------- setup screen ---------- */
+  // Each game's Result window sits under its own card, which names the game, so its best-score line is shorter.
+  // The score itself never breaks across two lines, so a narrow window wraps before it.
+  function cardBest(el, timer) {
+    const best = getBest(timer);
+    if (!best) { el.textContent = 'No score yet in this browser.'; return; }
+    const score = document.createElement('span');
+    score.className = 'choice-score';
+    score.textContent = scoreText(best, timer);
+    el.replaceChildren('Best in this browser: ', score);
+  }
+  function updateSetup() {
+    cardBest(els.bestChallenge, 'on');
+    cardBest(els.bestPractice, 'off');
+  }
+  // A link can choose a game: that game keeps the gold button, and the other becomes a plain button.
+  function markChoice(timer) {
+    els.choiceChallenge.classList.toggle('is-other', timer === 'off');
+    els.choicePractice.classList.toggle('is-other', timer === 'on');
+  }
+  const gameButton = (timer) => (timer === 'off' ? els.btnPractice : els.btnChallenge);
+
+  /* ---------- the board ---------- */
+  function tileName(id) {
+    const p = state.byId[id];
+    let name = (tileKind(p) === 'hex' ? 'Hex tile ' : 'Binary tile ') + tileSpoken(id).replace(/^(hex|binary) /, '');
+    const box = state.loc[id];
+    if (box) name += ', in the box for ' + boxSpoken(box);
+    const el = tileEl.get(id);
+    if (el && el.classList.contains('is-right')) name += ', right';
+    if (el && el.classList.contains('is-wrong')) name += ', wrong';
+    return name;
+  }
+  function updateTileName(id) {
+    tileEl.get(id).querySelector('.mt-name').textContent = tileName(id);
+  }
+  function buildBoard() {
+    els.bankGrid.innerHTML = '';
+    els.boxes.innerHTML = '';
+    tileEl.clear();
+    boxEl.clear();
+    state.loc = {};
+    state.inBox = {};
+    state.deal.bank.forEach((id) => {
+      const p = state.byId[id];
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mtile mtile-' + tileKind(p);
+      b.dataset.id = id;
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="sr-only mt-name"></span><span class="mtile-text" aria-hidden="true">' + esc(p.tile) + '</span><span class="mt-mark" aria-hidden="true"></span>';
+      tileEl.set(id, b);
+      els.bankGrid.appendChild(b);
+      state.loc[id] = null;
+    });
+    state.deal.boxes.forEach((id) => {
+      const p = state.byId[id];
+      const li = document.createElement('li');
+      li.className = 'mu-cell';
+      li.innerHTML = '<div class="mu-drop" data-box="' + id + '"><button type="button" class="mslot" data-box="' + id + '">'
+        + '<span class="sr-only">Box for ' + esc(boxSpoken(id)) + ', empty</span></button></div>'
+        + '<span class="mu-label mu-label-' + p.box + '" aria-hidden="true">' + esc(p.label) + '</span>';
+      els.boxes.appendChild(li);
+      boxEl.set(id, { li, drop: li.querySelector('.mu-drop'), slot: li.querySelector('.mslot') });
+    });
+    tileEl.forEach((el, id) => updateTileName(id));
+  }
+  // Tiles in the tiles area keep the order they were dealt in, as in the prototype.
+  function syncBank() {
+    const want = state.deal.bank.filter((id) => state.loc[id] == null);
+    const have = visibleBank().map((b) => b.dataset.id);
+    if (want.join() === have.join()) return;
+    want.forEach((id) => els.bankGrid.appendChild(tileEl.get(id)));
+  }
+  function syncBoxes(ids) {
+    ids.forEach((b) => {
+      if (!b) return;
+      const be = boxEl.get(b);
+      const t = state.inBox[b];
+      if (t) {
+        const el = tileEl.get(t);
+        if (el.parentNode !== be.drop) be.drop.appendChild(el);
+        be.slot.hidden = true;
+        be.drop.classList.add('is-filled');
+      } else {
+        be.slot.hidden = false;
+        be.drop.classList.remove('is-filled');
+      }
+    });
+  }
+  function updateCounts() {
+    const n = placedCount();
+    els.placed.textContent = n + ' of ' + S.pairs;
+    els.bankCount.textContent = (S.pairs - n) + ' left';
+  }
+
+  /* ---------- moving tiles: the prototype's rules ---------- */
+  // target is a box id, or 'bank' for the tiles area.
+  function moveTile(tileId, target) {
+    const from = state.loc[tileId];
+    if (target === 'bank') {
+      if (from == null) return null;
+      delete state.inBox[from];
+      state.loc[tileId] = null;
+      syncBoxes([from]);
+      syncBank();
+      [tileId].forEach(updateTileName);
+      return { type: 'return', tileId, box: from };
+    }
+    if (from === target) return null;
+    const other = state.inBox[target] || null;
+    if (from != null) delete state.inBox[from];
+    let type = from == null ? 'place' : 'move';
+    if (other) {
+      if (from != null) {
+        // From another box onto a filled box: the two tiles trade places.
+        state.inBox[from] = other;
+        state.loc[other] = from;
+        type = 'swap';
+      } else {
+        // From the tiles area onto a filled box: the tile that was there goes back to the tiles.
+        state.loc[other] = null;
+        type = 'bump';
+      }
+    }
+    state.inBox[target] = tileId;
+    state.loc[tileId] = target;
+    syncBoxes([target, from]);
+    syncBank();
+    [tileId, other].forEach((id) => { if (id) updateTileName(id); });
+    return { type, tileId, box: target, from, other };
+  }
+  function describe(r) {
+    const t = tileSpoken(r.tileId);
+    if (r.type === 'return') return t + ' went back to the tiles.';
+    if (r.type === 'swap') return t + ' and ' + tileSpoken(r.other) + ' traded places.';
+    const where = ' the box for ' + boxSpoken(r.box) + '.';
+    if (r.type === 'bump') return 'Placed ' + t + ' in' + where + ' ' + tileSpoken(r.other) + ' went back to the tiles.';
+    if (r.type === 'move') return 'Moved ' + t + ' to' + where;
+    return 'Placed ' + t + ' in' + where + ' ' + placedCount() + ' of ' + S.pairs + ' placed.';
+  }
+  // how: 'drag', 'click' (mouse or touch), or 'key'
+  function doMove(tileId, target, how) {
+    if (state.screen !== 'play') return;
+    const bankIdx = state.loc[tileId] == null ? visibleBank().indexOf(tileEl.get(tileId)) : -1;
+    const r = moveTile(tileId, target);
+    clearSel();
+    if (!r) return;
+    if (state.armed) resetSubmit();
+    status('');
+    updateCounts();
+    announce(describe(r));
+    if (how !== 'key') return;
+    // Keyboard: put focus where the next step starts.
+    if (r.type === 'return') { boxEl.get(r.box).slot.focus(); return; }
+    if (r.from == null) {
+      const vis = visibleBank();
+      const next = vis[Math.min(Math.max(bankIdx, 0), vis.length - 1)];
+      (next || els.submit).focus();
+      return;
+    }
+    tileEl.get(tileId).focus();
+  }
+
+  /* ---------- selecting: the way to play without dragging ---------- */
+  function select(id) {
+    state.sel = id;
+    tileEl.forEach((b, k) => b.setAttribute('aria-pressed', k === id ? 'true' : 'false'));
+    els.board.classList.add('has-sel');
+    const placed = state.loc[id] != null;
+    els.returnBtn.hidden = !placed;
+    status('Selected ' + state.byId[id].tile + '. Now select a box' + (placed ? ', or select Return to Tiles.' : '.'));
+  }
+  function clearSel() {
+    if (!state.sel) return;
+    state.sel = null;
+    tileEl.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    els.board.classList.remove('has-sel');
+    els.returnBtn.hidden = true;
+  }
+  els.board.addEventListener('click', (e) => {
+    // The mouse click that ends a drag is not a selection. Keyboard clicks (detail 0) are never held back.
+    const sup = state.suppress;
+    if (sup && e.detail > 0 && performance.now() < sup.until && sup.el.contains(e.target)) { state.suppress = null; return; }
+    if (state.screen !== 'play') return;
+    const how = e.detail === 0 ? 'key' : 'click';
+    if (e.target.closest('#btn-return')) {
+      if (state.sel && state.loc[state.sel] != null) doMove(state.sel, 'bank', how);
+      return;
+    }
+    const tile = e.target.closest('.mtile');
+    if (tile) {
+      const id = tile.dataset.id;
+      if (state.sel === id) { clearSel(); status('Selection canceled.'); return; }
+      // With a tile selected, choosing a filled box places the selected tile there.
+      if (state.sel && state.loc[id] != null) { doMove(state.sel, state.loc[id], how); return; }
+      select(id);
+      return;
+    }
+    const slot = e.target.closest('.mslot');
+    if (slot) {
+      if (!state.sel) { status('Select a tile first, then select a box.', 'info'); return; }
+      doMove(state.sel, slot.dataset.box, how);
+      return;
+    }
+    if (e.target.closest('.mu-bank') && state.sel && state.loc[state.sel] != null) doMove(state.sel, 'bank', how);
+  });
+
+  /* ---------- dragging: mouse, pen, and touch ---------- */
+  function targetAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el) return null;
+    const drop = el.closest('.mu-drop');
+    if (drop && els.boxes.contains(drop)) return drop.dataset.box;
+    if (el.closest('.mu-bank')) return 'bank';
+    return null;
+  }
+  function setOver(t, on) {
+    if (!t) return;
+    if (t === 'bank') els.bank.classList.toggle('is-over', on);
+    else boxEl.get(t).drop.classList.toggle('is-over', on);
+  }
+  function hover(d) {
+    const t = targetAt(d.x, d.y);
+    if (t === d.over) return;
+    setOver(d.over, false);
+    d.over = t;
+    setOver(t, true);
+  }
+  function moveGhost(d) {
+    d.ghost.style.transform = 'translate(' + (d.x - d.dx) + 'px, ' + (d.y - d.dy) + 'px)';
+    hover(d);
+  }
+  // While a tile is dragged near the top or bottom of the window, the page scrolls.
+  function autoScroll(d) {
+    if (state.drag !== d || !d.active) return;
+    const edge = 56, h = window.innerHeight;
+    let v = 0;
+    if (d.y < edge) v = -Math.ceil((edge - d.y) / 4);
+    else if (d.y > h - edge) v = Math.ceil((d.y - (h - edge)) / 4);
+    if (v) { window.scrollBy(0, v); hover(d); }
+    d.raf = requestAnimationFrame(() => autoScroll(d));
+  }
+  function startDrag(d) {
+    if (state.screen !== 'play' || state.drag !== d) return;
+    d.active = true;
+    clearTimeout(d.hold);
+    clearSel();
+    status('');
+    const g = d.el.cloneNode(true);
+    g.removeAttribute('data-id');
+    g.removeAttribute('aria-pressed');
+    g.classList.add('mu-ghost');
+    g.setAttribute('aria-hidden', 'true');
+    g.tabIndex = -1;
+    g.style.width = d.w + 'px';
+    g.style.height = d.h + 'px';
+    g.style.fontSize = getComputedStyle(d.el).fontSize;
+    document.body.appendChild(g);
+    d.ghost = g;
+    d.el.classList.add('is-dragging');
+    document.body.classList.add('mu-dragging');
+    try { d.el.setPointerCapture(d.pid); } catch (e) { /* the tile keeps working without capture */ }
+    moveGhost(d);
+    d.raf = requestAnimationFrame(() => autoScroll(d));
+  }
+  function endDrag(drop) {
+    const d = state.drag;
+    if (!d) return;
+    clearTimeout(d.hold);
+    cancelAnimationFrame(d.raf);
+    state.drag = null;
+    if (!d.active) return;
+    setOver(d.over, false);
+    if (d.ghost) d.ghost.remove();
+    d.el.classList.remove('is-dragging');
+    document.body.classList.remove('mu-dragging');
+    try { d.el.releasePointerCapture(d.pid); } catch (e) { /* already released */ }
+    // A drag can end with a click on the tile. That click must not also select the tile.
+    state.suppress = { el: d.el, until: performance.now() + 500 };
+    if (drop && d.over) doMove(d.id, d.over, 'drag');
+  }
+  const cancelDrag = () => endDrag(false);
+  // A new press starts a new action, so the click held back after a drag no longer applies.
+  document.addEventListener('pointerdown', () => { state.suppress = null; }, true);
+  els.board.addEventListener('pointerdown', (e) => {
+    if (state.screen !== 'play' || state.drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const tile = e.target.closest('.mtile');
+    if (!tile || tile.disabled) return;
+    const r = tile.getBoundingClientRect();
+    const d = {
+      id: tile.dataset.id, el: tile, pid: e.pointerId, type: e.pointerType,
+      x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
+      dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height,
+      active: false, hold: 0, raf: 0, over: null, ghost: null
+    };
+    state.drag = d;
+    // Touch: hold for a moment to drag. A quick swipe still scrolls the page, and a tap selects.
+    if (d.type === 'touch') d.hold = setTimeout(() => startDrag(d), S.touchHoldSeconds * 1000);
+  });
+  document.addEventListener('pointermove', (e) => {
+    const d = state.drag;
+    if (!d || e.pointerId !== d.pid) return;
+    d.x = e.clientX;
+    d.y = e.clientY;
+    if (!d.active) {
+      const far = Math.hypot(d.x - d.x0, d.y - d.y0);
+      if (d.type === 'touch') { if (far > 10) { clearTimeout(d.hold); state.drag = null; } return; }
+      if (far < 5) return;
+      startDrag(d);
+      if (!d.active) return;
+    }
+    e.preventDefault();
+    moveGhost(d);
+  });
+  document.addEventListener('pointerup', (e) => {
+    const d = state.drag;
+    if (!d || e.pointerId !== d.pid) return;
+    if (d.active) { d.x = e.clientX; d.y = e.clientY; hover(d); }
+    endDrag(true);
+  });
+  document.addEventListener('pointercancel', (e) => {
+    if (state.drag && e.pointerId === state.drag.pid) cancelDrag();
+  });
+  // Once a touch drag has started, the finger moves the tile, not the page.
+  document.addEventListener('touchmove', (e) => { if (state.drag && state.drag.active) e.preventDefault(); }, { passive: false });
+  els.board.addEventListener('contextmenu', (e) => { if (e.target.closest('.mtile')) e.preventDefault(); });
+
+  /* ---------- keyboard ---------- */
+  function boardTargets() {
+    return Array.from(els.board.querySelectorAll('.mtile, .mslot')).filter((b) => !b.hidden && !b.disabled && b.offsetParent !== null);
+  }
+  // Arrow keys move to the nearest tile or box in that direction.
+  function spatialMove(from, key) {
+    const r0 = from.getBoundingClientRect();
+    const cx = r0.left + r0.width / 2, cy = r0.top + r0.height / 2;
+    const across = key === 'ArrowLeft' || key === 'ArrowRight';
+    let best = null, bestScore = Infinity;
+    boardTargets().forEach((b) => {
+      if (b === from) return;
+      const r = b.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+      let main, cross;
+      if (key === 'ArrowRight') { main = dx; cross = Math.abs(dy); }
+      else if (key === 'ArrowLeft') { main = -dx; cross = Math.abs(dy); }
+      else if (key === 'ArrowDown') { main = dy; cross = Math.abs(dx); }
+      else { main = -dy; cross = Math.abs(dx); }
+      if (main <= 4) return;
+      if (across && cross > r0.height * 0.6) return;
+      const score = main + cross * 2;
+      if (score < bestScore) { best = b; bestScore = score; }
+    });
+    if (best) best.focus();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    const tag = t && t.tagName;
+    const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(t && t.isContentEditable);
+    const key = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (state.screen === 'paused') {
+      if (key === 'p' || key === 'Escape') { e.preventDefault(); resumeGame(); }
+      return;
+    }
+    if (state.screen !== 'play' || inField) return;
+    if (key === 'p') { if (timed()) { e.preventDefault(); pauseGame(); } return; }
+    if (key === 'Escape') {
+      if (state.drag) { e.preventDefault(); cancelDrag(); return; }
+      if (state.sel) { e.preventDefault(); clearSel(); status('Selection canceled.'); }
+      return;
+    }
+    if (key === 'Delete' || key === 'Backspace') {
+      const f = t && t.closest ? t.closest('.mtile') : null;
+      const id = f && state.loc[f.dataset.id] != null ? f.dataset.id : (state.sel && state.loc[state.sel] != null ? state.sel : null);
+      if (id) { e.preventDefault(); doMove(id, 'bank', 'key'); }
+      return;
+    }
+    if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+      const from = t && t.closest ? t.closest('.mtile, .mslot') : null;
+      if (!from || !els.board.contains(from)) return;
+      e.preventDefault();
+      spatialMove(from, key);
+    }
+  });
+
+  // Shift pressed and released on its own cancels a selection. Shift used with another key, such as Shift+Tab, does not.
+  let shiftAlone = false;
+  document.addEventListener('keydown', (e) => { shiftAlone = e.key === 'Shift' ? (e.repeat ? shiftAlone : true) : false; }, true);
+  document.addEventListener('pointerdown', () => { shiftAlone = false; }, true);
+  document.addEventListener('keyup', (e) => {
+    if (e.key !== 'Shift' || !shiftAlone) return;
+    shiftAlone = false;
+    if (state.screen !== 'play' || !state.sel) return;
+    clearSel();
+    status('Selection canceled.');
+  });
+
+  /* ---------- clock ---------- */
+  const clockNow = () => state.clockBase + (state.running ? (performance.now() - state.clockFrom) / 1000 : 0);
+  function startClock() { state.clockFrom = performance.now(); state.running = true; }
+  function stopClock() { if (state.running) { state.clockBase = clockNow(); state.running = false; } }
+  let lastClock = '';
+  function frame() {
+    requestAnimationFrame(frame);
+    if (state.screen !== 'play' || !timed()) return;
+    const txt = C.clockText(clockNow());
+    if (txt !== lastClock) { els.clock.textContent = txt; lastClock = txt; }
+  }
+
+  /* ---------- game flow ---------- */
+  function openOverlay(ov, focusEl) {
+    ov.hidden = false;
+    setInert(els.playMain, true);
+    if (focusEl) focusEl.focus({ preventScroll: true });
+  }
+  function closeOverlay(ov) {
+    ov.hidden = true;
+    if (els.ovResult.hidden && els.ovPause.hidden) setInert(els.playMain, false);
+  }
+  function resetSubmit() {
+    state.armed = false;
+    els.submit.textContent = 'Submit Answers';
+  }
+  function startGame(timer) {
+    clearTimers();
+    cancelDrag();
+    state.timer = timer === 'off' ? 'off' : 'on';
+    state.deal = C.deal();
+    state.byId = {};
+    state.deal.pairs.forEach((p) => { state.byId[p.id] = p; });
+    state.sel = null;
+    state.result = null;
+    state.view = 'mine';
+    buildBoard();
+    els.board.classList.remove('is-marking', 'is-done', 'is-paused', 'has-sel');
+    els.clockStat.hidden = !timed();
+    els.pause.hidden = !timed();
+    els.placedLabel.textContent = 'Placed';
+    els.clock.textContent = '0:00';
+    lastClock = '0:00';
+    els.submit.disabled = false;
+    els.returnBtn.hidden = true;
+    els.badge.textContent = GAME[state.timer];
+    els.info.textContent = S.pairs + ' pairs';
+    resetSubmit();
+    status('');
+    updateCounts();
+    closeOverlay(els.ovResult);
+    closeOverlay(els.ovPause);
+    els.answers.hidden = true;
+    els.playMain.hidden = false;
+    els.setup.hidden = true;
+    els.playScreen.hidden = false;
+    state.screen = 'play';
+    state.clockBase = 0;
+    state.running = false;
+    if (timed()) startClock();
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    const first = visibleBank()[0];
+    if (first) first.focus({ preventScroll: true });
+    announce('New ' + GAME[state.timer] + ': ' + S.pairs + ' tiles and ' + S.pairs + ' boxes. ' + (timed() ? 'The clock is running.' : 'There is no clock.'));
+  }
+  function pauseGame() {
+    if (state.screen !== 'play' || !timed()) return;
+    cancelDrag();
+    stopClock();
+    state.screen = 'paused';
+    els.board.classList.add('is-paused');
+    openOverlay(els.ovPause, els.resume);
+  }
+  function resumeGame() {
+    if (state.screen !== 'paused') return;
+    closeOverlay(els.ovPause);
+    els.board.classList.remove('is-paused');
+    state.screen = 'play';
+    startClock();
+    const first = boardTargets()[0];
+    if (first) first.focus({ preventScroll: true });
+  }
+  function submitClicked() {
+    if (state.screen !== 'play') return;
+    const empty = S.pairs - placedCount();
+    if (empty > 0 && !state.armed) {
+      state.armed = true;
+      els.submit.textContent = 'Submit Anyway';
+      status((empty === 1 ? '1 box is' : empty + ' boxes are') + ' still empty, and an empty box counts as wrong. Select Submit Anyway to submit now, or keep placing tiles.', 'info');
+      return;
+    }
+    gradeGame();
+  }
+  function markTile(item) {
+    const el = tileEl.get(item.tile);
+    el.classList.add(item.ok ? 'is-right' : 'is-wrong');
+    el.querySelector('.mt-mark').textContent = item.ok ? '✓' : '✗';
+    updateTileName(item.tile);
+  }
+  function gradeGame() {
+    cancelDrag();
+    clearSel();
+    stopClock();
+    resetSubmit();
+    state.screen = 'marking';
+    const r = C.grade(state.deal.boxes, state.inBox);
+    r.timer = state.timer;
+    r.time = timed() ? state.clockBase : null;
+    r.date = new Date().toLocaleString();
+    state.result = r;
+    if (timed()) els.clock.textContent = C.clockText(r.time);
+    els.board.classList.add('is-marking');
+    tileEl.forEach((b) => { b.disabled = true; });
+    boxEl.forEach((be) => { be.slot.disabled = true; });
+    els.submit.disabled = true;
+    els.returnBtn.hidden = true;
+    status('');
+    els.placedLabel.textContent = 'Correct';
+    els.placed.textContent = '0';
+    announce('Answers submitted. Checking your matches.');
+    // Each placed tile gets its mark in turn, as in the prototype, but quickly.
+    const placedItems = r.items.filter((it) => it.tile);
+    const step = reduceMotion() ? 0 : S.markSeconds * 1000;
+    let right = 0;
+    placedItems.forEach((it, i) => later(() => {
+      markTile(it);
+      if (it.ok) { right++; els.placed.textContent = String(right); }
+    }, step * (i + 1)));
+    later(showResults, step * (placedItems.length + 1) + (reduceMotion() ? 0 : 450));
+  }
+  function showResults() {
+    if (state.screen !== 'marking') return;
+    state.screen = 'results';
+    const r = state.result;
+    els.placed.textContent = String(r.right);
+    els.board.classList.remove('is-marking');
+    els.board.classList.add('is-done');
+    const prev = getBest(r.timer);
+    const mine = { score: r.right, time: r.time };
+    r.newBest = C.isBetter(mine, prev, r.timer === 'on');
+    if (r.newBest) setBest(r.timer, mine);
+    r.best = r.newBest ? mine : prev;
+    els.resScore.innerHTML = '<span class="res-big">' + r.right + '</span><span class="res-small">/' + r.total + '</span>';
+    els.resTimeWrap.hidden = r.timer !== 'on';
+    els.resTime.textContent = r.timer === 'on' ? C.formatTime(r.time) : '';
+    els.newBest.hidden = !r.newBest;
+    els.resBest.textContent = r.newBest ? '' : bestText(r.best, r.timer);
+    els.exportNote.textContent = '';
+    refreshExportButtons();
+    openOverlay(els.ovResult, els.resTitle);
+    announce('Game complete. Score ' + r.right + ' of ' + r.total + (r.timer === 'on' ? ', time ' + C.formatTime(r.time) : '') + '.');
+  }
+
+  /* ---------- show answers ---------- */
+  function renderAnswers() {
+    const mine = state.view === 'mine';
+    const r = state.result;
+    els.ansTitle.textContent = mine ? 'My Answers' : 'Correct Answers';
+    els.ansToggle.textContent = mine ? 'Correct Answers' : 'My Answers';
+    els.ansNote.textContent = mine
+      ? 'Score ' + r.right + '/' + r.total + '. ✓ marks a right answer and ✗ a wrong one. An empty box counts as wrong.'
+      : 'Every box with the tile that matches it.';
+    els.ansList.innerHTML = r.items.map((it) => {
+      const p = state.byId[it.box];
+      let cls, text, mark, said;
+      if (!mine) {
+        cls = 'is-right'; text = p.tile; mark = '✓'; said = 'correct answer ' + C.spokenValue(tileKind(p), p.value);
+      } else if (!it.tile) {
+        cls = 'is-empty'; text = ''; mark = ''; said = 'empty, wrong';
+      } else {
+        const t = state.byId[it.tile];
+        cls = it.ok ? 'is-right' : 'is-wrong'; text = t.tile; mark = it.ok ? '✓' : '✗';
+        said = 'your answer ' + C.spokenValue(tileKind(t), t.value) + ', ' + (it.ok ? 'right' : 'wrong');
+      }
+      return '<li class="ans-item"><span class="ans-box ' + cls + '" aria-hidden="true"><span class="ans-text">' + esc(text) + '</span><span class="mt-mark">' + mark + '</span></span>'
+        + '<span class="ans-label mu-label-' + p.box + '" aria-hidden="true">' + esc(p.label) + '</span>'
+        + '<span class="sr-only">Box for ' + esc(C.spokenValue(p.box, p.value)) + ': ' + esc(said) + '.</span></li>';
+    }).join('');
+  }
+  function showAnswers() {
+    if (state.screen !== 'results') return;
+    state.screen = 'answers';
+    state.view = 'mine';
+    closeOverlay(els.ovResult);
+    els.playMain.hidden = true;
+    els.answers.hidden = false;
+    renderAnswers();
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    els.ansTitle.focus({ preventScroll: true });
+  }
+  els.ansToggle.addEventListener('click', () => {
+    state.view = state.view === 'mine' ? 'correct' : 'mine';
+    renderAnswers();
+    announce(els.ansTitle.textContent + '.');
+  });
+  els.ansBack.addEventListener('click', () => {
+    if (state.screen !== 'answers') return;
+    els.answers.hidden = true;
+    els.playMain.hidden = false;
+    state.screen = 'results';
+    openOverlay(els.ovResult, els.show);
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- results PDF ---------- */
+  function pdfData(name) {
+    const r = state.result;
+    const timedGame = r.timer === 'on';
+    const stats = [
+      ['Score', r.right + '/' + r.total + ' (' + Math.round((r.right / r.total) * 100) + '%)'],
+      ['Right matches', String(r.right)],
+      ['Wrong matches', String(r.wrong)],
+      ['Empty boxes', String(r.empty)]
+    ];
+    if (timedGame) stats.push(['Time', C.formatTime(r.time)]);
+    stats.push(['Best ' + GAME[r.timer] + ' in this browser',
+      r.best ? r.best.score + '/' + r.total + (timedGame && Number.isFinite(r.best.time) ? ' in ' + C.formatTime(r.best.time) : '') : 'None']);
+    const missed = r.items.filter((it) => !it.ok).map((it) => {
+      const p = state.byId[it.box];
+      const t = it.tile ? state.byId[it.tile] : null;
+      return { prompt: p.label + (p.box === 'hex' ? ' (hex box)' : ' (binary box)'), type: t ? t.tile : 'None', answer: p.tile, misses: t ? 'Wrong' : 'Empty' };
+    });
+    const footerEl = document.querySelector('.module-footer .footer-text');
+    return {
+      org: 'Central Piedmont Community College · Information Technology',
+      title: 'Hex Byte Match-Up Game: Results Summary',
+      info: [['Name', name || '______________________________'], ['Date', r.date], ['Game', GAME[r.timer]],
+        ['Result', 'Submitted with ' + r.right + ' of ' + r.total + ' boxes matched correctly' + (timedGame ? ' in ' + C.formatTime(r.time) : '') + '.']],
+      statsTitle: 'Results',
+      stats,
+      missedTitle: 'Boxes to review',
+      missedColumns: ['Box', 'Your answer', 'Correct answer', 'Result'],
+      missed,
+      emptyMissedText: 'No misses. All ' + r.total + ' boxes were matched correctly.',
+      footer: footerEl ? footerEl.textContent.trim() : 'Central Piedmont Community College'
+    };
+  }
+  function isoDate() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  // Inside Claude's artifact viewer, direct downloads are blocked; saving goes through its downloads capability.
+  const inViewer = () => !!(window.claude && typeof window.claude.use === 'function');
+  let downloadsNS = null;
+  if (inViewer()) {
+    try {
+      Promise.resolve(window.claude.use('downloads'))
+        .then((ns) => { downloadsNS = ns || null; refreshExportButtons(); })
+        .catch(() => { refreshExportButtons(); });
+    } catch (e) { /* no downloads here */ }
+  }
+  const NO_DOWNLOADS = 'Downloads are not available in this view. Open this page in a regular browser tab to save your PDF.';
+  function exportNote(msg) { els.exportNote.textContent = msg; }
+  function refreshExportButtons() {
+    const blocked = inViewer() && !downloadsNS;
+    els.download.hidden = blocked;
+    if (blocked && state.screen === 'results') exportNote(NO_DOWNLOADS);
+    else if (!blocked && els.exportNote.textContent === NO_DOWNLOADS) exportNote('');
+  }
+  els.download.addEventListener('click', async () => {
+    if (!state.result) return;
+    let bytes;
+    try { bytes = C.summaryPdf(pdfData(els.name.value.trim())); }
+    catch (e) { exportNote('The PDF could not be built here. Open this page in a regular browser tab and try again.'); return; }
+    const filename = 'hex-match-up-results-' + isoDate() + '.pdf';
+    if (downloadsNS) {
+      try {
+        await downloadsNS.save({ filename, data: bytes });
+        exportNote('PDF saved.');
+      } catch (err) {
+        const code = err && err.code;
+        if (code === 'declined') exportNote('Download canceled.');
+        else if (code === 'rate_limited') exportNote('A save prompt is already open. Finish it, then try again.');
+        else if (code === 'rejected_extension' || code === 'extension_not_enabled') exportNote('This view cannot save that file type. Open this page in a regular browser tab and try again.');
+        else { exportNote('Downloads are not available here. Open this page in a regular browser tab and try again.'); els.download.hidden = true; }
+      }
+      return;
+    }
+    if (inViewer()) { exportNote(NO_DOWNLOADS); return; }
+    try {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      exportNote('PDF download started. Check your Downloads folder.');
+    } catch (e) {
+      exportNote('Downloads are blocked here. Open this page in a regular browser tab and try again.');
+    }
+  });
+
+  /* ---------- events ---------- */
+  els.btnChallenge.addEventListener('click', () => startGame('on'));
+  els.btnPractice.addEventListener('click', () => startGame('off'));
+  els.submit.addEventListener('click', submitClicked);
+  els.pause.addEventListener('click', pauseGame);
+  els.resume.addEventListener('click', resumeGame);
+  els.show.addEventListener('click', showAnswers);
+  els.again.addEventListener('click', () => startGame(state.timer));
+  els.settings.addEventListener('click', () => {
+    clearTimers();
+    cancelDrag();
+    state.screen = 'setup';
+    closeOverlay(els.ovResult);
+    closeOverlay(els.ovPause);
+    els.playScreen.hidden = true;
+    els.setup.hidden = false;
+    els.badge.textContent = 'Choose your game';
+    els.info.textContent = '';
+    updateSetup();
+    markChoice(state.linkChoice);
+    els.shell.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    gameButton(state.timer).focus({ preventScroll: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    if (state.screen === 'play' && timed()) pauseGame();
+    else cancelDrag();
+  });
+
+  /* ---------- tables on small screens ---------- */
+  // A table that is wider than a small screen scrolls sideways. This makes that region reachable from the keyboard.
+  function markScrollTables() {
+    document.querySelectorAll('.table-container').forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.tabIndex = 0;
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', 'Table. Scroll sideways to see every column.');
+      } else if (el.hasAttribute('tabindex')) {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    });
+  }
+
+  /* ---------- start up ---------- */
+  function applyLink(fromHashOnly) {
+    const link = fromHashOnly ? C.parseHash(location.hash) : C.linkOptions(location.search, location.hash);
+    if (!link.game) return false;
+    const timer = link.game === 'practice' ? 'off' : 'on';
+    state.linkChoice = timer;
+    markChoice(timer);
+    els.linkNote.textContent = 'Your link chose the ' + GAME[timer] + '. You can still choose the other game.';
+    els.linkNote.hidden = false;
+    return true;
+  }
+  updateSetup();
+  applyLink(false);
+  window.addEventListener('hashchange', () => { if (state.screen === 'setup') applyLink(true); });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(markScrollTables, 150); });
+  markScrollTables();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

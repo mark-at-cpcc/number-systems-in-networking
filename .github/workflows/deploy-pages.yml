@@ -1,0 +1,53 @@
+# Deploys the Number Systems in Networking course site to GitHub Pages using GitHub Actions.
+# Repository setting required: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+#
+# The repository is the site. Nothing is built: index.html reads the Markdown files in content/
+# in the learner's browser. This workflow checks the Markdown, and then publishes the files as they are.
+name: Deploy Number Systems in Networking
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # adds a "Run workflow" button for manual redeploys
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                # one deployment at a time; never cancel one in progress
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04   # pinned so a change of ubuntu-latest cannot change the deployment
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Check the course files
+        # Stops the deployment only when a content file cannot be displayed (a "High" finding).
+        # The site that is already published stays in place until the file is corrected.
+        # -B: Python writes no cache folder, so nothing extra is published with the site.
+        run: python3 -B tools/check_course.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+          include-hidden-files: true    # keeps .nojekyll in the published files
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
